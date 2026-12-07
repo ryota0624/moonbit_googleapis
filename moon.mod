@@ -1,6 +1,6 @@
 name = "ryota0624/googleapis"
 
-version = "0.4.1"
+version = "0.5.0"
 
 import {
   "mizchi/x@0.8.1",
