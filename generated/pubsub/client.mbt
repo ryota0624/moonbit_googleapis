@@ -11,9 +11,9 @@ pub struct PubsubService {
 ///|
 pub fn PubsubService::new(
   client : @core.GoogleClient,
-  base_url? : String = "https://pubsub.googleapis.com",
+  base_url~ : String = "https://pubsub.googleapis.com",
 ) -> PubsubService {
-  PubsubService::{ base_url, client }
+  PubsubService::{ base_url, client, }
 }
 
 ///|
@@ -23,8 +23,8 @@ pub async fn PubsubService::acknowledge(
   subscription : String,
   request : AcknowledgeRequest,
 ) -> Json raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + subscription + ":acknowledge"
   let url = self.base_url + path
@@ -34,7 +34,7 @@ pub async fn PubsubService::acknowledge(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -55,8 +55,8 @@ pub async fn PubsubService::commit_schema(
   name : String,
   request : CommitSchemaRequest,
 ) -> Schema raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + name + ":commit"
   let url = self.base_url + path
@@ -66,7 +66,7 @@ pub async fn PubsubService::commit_schema(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -86,16 +86,16 @@ pub async fn PubsubService::create_schema(
   self : PubsubService,
   parent : String,
   request : Schema,
-  schema_id? : String? = None,
+  schema_id~ : String? = None,
 ) -> Schema raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match schema_id {
     Some(v) => qp.push(("schemaId", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + parent + "/" + "schemas"
   let url = if qs.is_empty() {
@@ -109,7 +109,7 @@ pub async fn PubsubService::create_schema(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -130,8 +130,8 @@ pub async fn PubsubService::create_snapshot(
   name : String,
   request : CreateSnapshotRequest,
 ) -> Snapshot raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + name
   let url = self.base_url + path
@@ -141,7 +141,7 @@ pub async fn PubsubService::create_snapshot(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -162,8 +162,8 @@ pub async fn PubsubService::create_subscription(
   name : String,
   request : Subscription,
 ) -> Subscription raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + name
   let url = self.base_url + path
@@ -173,7 +173,7 @@ pub async fn PubsubService::create_subscription(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -194,8 +194,8 @@ pub async fn PubsubService::create_topic(
   name : String,
   request : Topic,
 ) -> Topic raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + name
   let url = self.base_url + path
@@ -205,7 +205,7 @@ pub async fn PubsubService::create_topic(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -227,8 +227,8 @@ pub async fn PubsubService::delete_schema(
 ) -> Json raise @http.HttpError {
   let path = "/" + "v1" + "/" + name
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -247,9 +247,9 @@ pub async fn PubsubService::delete_schema(
 pub async fn PubsubService::delete_schema_revision(
   self : PubsubService,
   name : String,
-  revision_id? : String? = None,
+  revision_id~ : String? = None,
 ) -> Schema raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match revision_id {
     Some(v) => qp.push(("revisionId", url_encode(v)))
     None => ()
@@ -261,8 +261,8 @@ pub async fn PubsubService::delete_schema_revision(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -284,8 +284,8 @@ pub async fn PubsubService::delete_snapshot(
 ) -> Json raise @http.HttpError {
   let path = "/" + "v1" + "/" + snapshot
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -307,8 +307,8 @@ pub async fn PubsubService::delete_subscription(
 ) -> Json raise @http.HttpError {
   let path = "/" + "v1" + "/" + subscription
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -330,8 +330,8 @@ pub async fn PubsubService::delete_topic(
 ) -> Json raise @http.HttpError {
   let path = "/" + "v1" + "/" + topic
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -352,8 +352,8 @@ pub async fn PubsubService::detach_subscription(
   subscription : String,
   request : DetachSubscriptionRequest,
 ) -> DetachSubscriptionResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + subscription + ":detach"
   let url = self.base_url + path
@@ -363,7 +363,7 @@ pub async fn PubsubService::detach_subscription(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -382,9 +382,9 @@ pub async fn PubsubService::detach_subscription(
 pub async fn PubsubService::get_schema(
   self : PubsubService,
   name : String,
-  view? : String? = None,
+  view~ : String? = None,
 ) -> Schema raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match view {
     Some(v) => qp.push(("view", url_encode(v)))
     None => ()
@@ -396,8 +396,8 @@ pub async fn PubsubService::get_schema(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -419,8 +419,8 @@ pub async fn PubsubService::get_snapshot(
 ) -> Snapshot raise @http.HttpError {
   let path = "/" + "v1" + "/" + snapshot
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -442,8 +442,8 @@ pub async fn PubsubService::get_subscription(
 ) -> Subscription raise @http.HttpError {
   let path = "/" + "v1" + "/" + subscription
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -465,8 +465,8 @@ pub async fn PubsubService::get_topic(
 ) -> Topic raise @http.HttpError {
   let path = "/" + "v1" + "/" + topic
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -485,11 +485,11 @@ pub async fn PubsubService::get_topic(
 pub async fn PubsubService::list_schema_revisions(
   self : PubsubService,
   name : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
-  view? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
+  view~ : String? = None,
 ) -> ListSchemaRevisionsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -509,8 +509,8 @@ pub async fn PubsubService::list_schema_revisions(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -529,11 +529,11 @@ pub async fn PubsubService::list_schema_revisions(
 pub async fn PubsubService::list_schemas(
   self : PubsubService,
   parent : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
-  view? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
+  view~ : String? = None,
 ) -> ListSchemasResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -553,8 +553,8 @@ pub async fn PubsubService::list_schemas(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -573,10 +573,10 @@ pub async fn PubsubService::list_schemas(
 pub async fn PubsubService::list_snapshots(
   self : PubsubService,
   project : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
 ) -> ListSnapshotsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -592,8 +592,8 @@ pub async fn PubsubService::list_snapshots(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -612,10 +612,10 @@ pub async fn PubsubService::list_snapshots(
 pub async fn PubsubService::list_subscriptions(
   self : PubsubService,
   project : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
 ) -> ListSubscriptionsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -631,8 +631,8 @@ pub async fn PubsubService::list_subscriptions(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -651,10 +651,10 @@ pub async fn PubsubService::list_subscriptions(
 pub async fn PubsubService::list_topic_snapshots(
   self : PubsubService,
   topic : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
 ) -> ListTopicSnapshotsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -670,8 +670,8 @@ pub async fn PubsubService::list_topic_snapshots(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -690,10 +690,10 @@ pub async fn PubsubService::list_topic_snapshots(
 pub async fn PubsubService::list_topic_subscriptions(
   self : PubsubService,
   topic : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
 ) -> ListTopicSubscriptionsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -709,8 +709,8 @@ pub async fn PubsubService::list_topic_subscriptions(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -729,10 +729,10 @@ pub async fn PubsubService::list_topic_subscriptions(
 pub async fn PubsubService::list_topics(
   self : PubsubService,
   project : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
 ) -> ListTopicsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -748,8 +748,8 @@ pub async fn PubsubService::list_topics(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -770,8 +770,8 @@ pub async fn PubsubService::modify_ack_deadline(
   subscription : String,
   request : ModifyAckDeadlineRequest,
 ) -> Json raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + subscription + ":modifyAckDeadline"
   let url = self.base_url + path
@@ -781,7 +781,7 @@ pub async fn PubsubService::modify_ack_deadline(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -802,8 +802,8 @@ pub async fn PubsubService::modify_push_config(
   subscription : String,
   request : ModifyPushConfigRequest,
 ) -> Json raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + subscription + ":modifyPushConfig"
   let url = self.base_url + path
@@ -813,7 +813,7 @@ pub async fn PubsubService::modify_push_config(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -834,8 +834,8 @@ pub async fn PubsubService::publish(
   topic : String,
   request : PublishRequest,
 ) -> PublishResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + topic + ":publish"
   let url = self.base_url + path
@@ -845,7 +845,7 @@ pub async fn PubsubService::publish(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -866,8 +866,8 @@ pub async fn PubsubService::pull(
   subscription : String,
   request : PullRequest,
 ) -> PullResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + subscription + ":pull"
   let url = self.base_url + path
@@ -877,7 +877,7 @@ pub async fn PubsubService::pull(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -898,8 +898,8 @@ pub async fn PubsubService::rollback_schema(
   name : String,
   request : RollbackSchemaRequest,
 ) -> Schema raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + name + ":rollback"
   let url = self.base_url + path
@@ -909,7 +909,7 @@ pub async fn PubsubService::rollback_schema(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -930,8 +930,8 @@ pub async fn PubsubService::seek(
   subscription : String,
   request : SeekRequest,
 ) -> SeekResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + subscription + ":seek"
   let url = self.base_url + path
@@ -941,7 +941,7 @@ pub async fn PubsubService::seek(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -962,8 +962,8 @@ pub async fn PubsubService::update_snapshot(
   snapshot_name : String,
   request : UpdateSnapshotRequest,
 ) -> Snapshot raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + snapshot_name
   let url = self.base_url + path
@@ -973,7 +973,7 @@ pub async fn PubsubService::update_snapshot(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -994,8 +994,8 @@ pub async fn PubsubService::update_subscription(
   subscription_name : String,
   request : UpdateSubscriptionRequest,
 ) -> Subscription raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + subscription_name
   let url = self.base_url + path
@@ -1005,7 +1005,7 @@ pub async fn PubsubService::update_subscription(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1026,8 +1026,8 @@ pub async fn PubsubService::update_topic(
   topic_name : String,
   request : UpdateTopicRequest,
 ) -> Topic raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + topic_name
   let url = self.base_url + path
@@ -1037,7 +1037,7 @@ pub async fn PubsubService::update_topic(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1058,8 +1058,8 @@ pub async fn PubsubService::validate_message(
   parent : String,
   request : ValidateMessageRequest,
 ) -> ValidateMessageResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + parent + "/" + "schemas:validateMessage"
   let url = self.base_url + path
@@ -1069,7 +1069,7 @@ pub async fn PubsubService::validate_message(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1090,8 +1090,8 @@ pub async fn PubsubService::validate_schema(
   parent : String,
   request : ValidateSchemaRequest,
 ) -> ValidateSchemaResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + parent + "/" + "schemas:validate"
   let url = self.base_url + path
@@ -1101,7 +1101,7 @@ pub async fn PubsubService::validate_schema(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,

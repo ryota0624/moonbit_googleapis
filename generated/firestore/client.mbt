@@ -11,9 +11,9 @@ pub struct FirestoreService {
 ///|
 pub fn FirestoreService::new(
   client : @core.GoogleClient,
-  base_url? : String = "https://firestore.googleapis.com",
+  base_url~ : String = "https://firestore.googleapis.com",
 ) -> FirestoreService {
-  FirestoreService::{ base_url, client }
+  FirestoreService::{ base_url, client, }
 }
 
 ///|
@@ -23,8 +23,8 @@ pub async fn FirestoreService::batch_get_documents(
   database : String,
   request : BatchGetDocumentsRequest,
 ) -> Array[BatchGetDocumentsResponse] raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + database + "/" + "documents:batchGet"
   let url = self.base_url + path
@@ -34,7 +34,7 @@ pub async fn FirestoreService::batch_get_documents(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -50,7 +50,7 @@ pub async fn FirestoreService::batch_get_documents(
         "expected JSON array for server-streaming response",
       )
   }
-  let items : Array[BatchGetDocumentsResponse] = Array::new()
+  let items : Array[BatchGetDocumentsResponse] = []
   for el in arr {
     let item : BatchGetDocumentsResponse = @json.from_json(el) catch {
       e => raise @http.HttpError::network_message(e.to_string())
@@ -67,8 +67,8 @@ pub async fn FirestoreService::batch_write(
   database : String,
   request : BatchWriteRequest,
 ) -> BatchWriteResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + database + "/" + "documents:batchWrite"
   let url = self.base_url + path
@@ -78,7 +78,7 @@ pub async fn FirestoreService::batch_write(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -99,8 +99,8 @@ pub async fn FirestoreService::begin_transaction(
   database : String,
   request : BeginTransactionRequest,
 ) -> BeginTransactionResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + database + "/" + "documents:beginTransaction"
   let url = self.base_url + path
@@ -110,7 +110,7 @@ pub async fn FirestoreService::begin_transaction(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -131,8 +131,8 @@ pub async fn FirestoreService::commit(
   database : String,
   request : CommitRequest,
 ) -> CommitResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + database + "/" + "documents:commit"
   let url = self.base_url + path
@@ -142,7 +142,7 @@ pub async fn FirestoreService::commit(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -163,16 +163,16 @@ pub async fn FirestoreService::create_document(
   parent : String,
   collection_id : String,
   request : Document,
-  document_id? : String? = None,
+  document_id~ : String? = None,
 ) -> Document raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match document_id {
     Some(v) => qp.push(("documentId", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + parent + "/" + collection_id
   let url = if qs.is_empty() {
@@ -186,7 +186,7 @@ pub async fn FirestoreService::create_document(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -208,8 +208,8 @@ pub async fn FirestoreService::delete_document(
 ) -> Json raise @http.HttpError {
   let path = "/" + "v1" + "/" + name
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -230,8 +230,8 @@ pub async fn FirestoreService::execute_pipeline(
   database : String,
   request : ExecutePipelineRequest,
 ) -> Array[ExecutePipelineResponse] raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + database + "/" + "documents:executePipeline"
   let url = self.base_url + path
@@ -241,7 +241,7 @@ pub async fn FirestoreService::execute_pipeline(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -257,7 +257,7 @@ pub async fn FirestoreService::execute_pipeline(
         "expected JSON array for server-streaming response",
       )
   }
-  let items : Array[ExecutePipelineResponse] = Array::new()
+  let items : Array[ExecutePipelineResponse] = []
   for el in arr {
     let item : ExecutePipelineResponse = @json.from_json(el) catch {
       e => raise @http.HttpError::network_message(e.to_string())
@@ -272,10 +272,10 @@ pub async fn FirestoreService::execute_pipeline(
 pub async fn FirestoreService::get_document(
   self : FirestoreService,
   name : String,
-  read_time? : String? = None,
-  transaction? : String? = None,
+  read_time~ : String? = None,
+  transaction~ : String? = None,
 ) -> Document raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match read_time {
     Some(v) => qp.push(("readTime", url_encode(v)))
     None => ()
@@ -291,8 +291,8 @@ pub async fn FirestoreService::get_document(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -313,8 +313,8 @@ pub async fn FirestoreService::list_collection_ids(
   parent : String,
   request : ListCollectionIdsRequest,
 ) -> ListCollectionIdsResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + parent + ":listCollectionIds"
   let url = self.base_url + path
@@ -324,7 +324,7 @@ pub async fn FirestoreService::list_collection_ids(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -344,14 +344,14 @@ pub async fn FirestoreService::list_documents(
   self : FirestoreService,
   parent : String,
   collection_id : String,
-  order_by? : String? = None,
-  page_size? : Int? = None,
-  page_token? : String? = None,
-  read_time? : String? = None,
-  show_missing? : Bool? = None,
-  transaction? : String? = None,
+  order_by~ : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
+  read_time~ : String? = None,
+  show_missing~ : Bool? = None,
+  transaction~ : String? = None,
 ) -> ListDocumentsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match order_by {
     Some(v) => qp.push(("orderBy", url_encode(v)))
     None => ()
@@ -383,8 +383,8 @@ pub async fn FirestoreService::list_documents(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -405,8 +405,8 @@ pub async fn FirestoreService::listen(
   database : String,
   request : ListenRequest,
 ) -> Array[ListenResponse] raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + database + "/" + "documents:listen"
   let url = self.base_url + path
@@ -416,7 +416,7 @@ pub async fn FirestoreService::listen(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -432,7 +432,7 @@ pub async fn FirestoreService::listen(
         "expected JSON array for server-streaming response",
       )
   }
-  let items : Array[ListenResponse] = Array::new()
+  let items : Array[ListenResponse] = []
   for el in arr {
     let item : ListenResponse = @json.from_json(el) catch {
       e => raise @http.HttpError::network_message(e.to_string())
@@ -449,8 +449,8 @@ pub async fn FirestoreService::partition_query(
   parent : String,
   request : PartitionQueryRequest,
 ) -> PartitionQueryResponse raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + parent + ":partitionQuery"
   let url = self.base_url + path
@@ -460,7 +460,7 @@ pub async fn FirestoreService::partition_query(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -481,8 +481,8 @@ pub async fn FirestoreService::rollback(
   database : String,
   request : RollbackRequest,
 ) -> Json raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + database + "/" + "documents:rollback"
   let url = self.base_url + path
@@ -492,7 +492,7 @@ pub async fn FirestoreService::rollback(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -513,8 +513,8 @@ pub async fn FirestoreService::run_aggregation_query(
   parent : String,
   request : RunAggregationQueryRequest,
 ) -> Array[RunAggregationQueryResponse] raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + parent + ":runAggregationQuery"
   let url = self.base_url + path
@@ -524,7 +524,7 @@ pub async fn FirestoreService::run_aggregation_query(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -540,7 +540,7 @@ pub async fn FirestoreService::run_aggregation_query(
         "expected JSON array for server-streaming response",
       )
   }
-  let items : Array[RunAggregationQueryResponse] = Array::new()
+  let items : Array[RunAggregationQueryResponse] = []
   for el in arr {
     let item : RunAggregationQueryResponse = @json.from_json(el) catch {
       e => raise @http.HttpError::network_message(e.to_string())
@@ -557,8 +557,8 @@ pub async fn FirestoreService::run_query(
   parent : String,
   request : RunQueryRequest,
 ) -> Array[RunQueryResponse] raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + parent + ":runQuery"
   let url = self.base_url + path
@@ -568,7 +568,7 @@ pub async fn FirestoreService::run_query(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -584,7 +584,7 @@ pub async fn FirestoreService::run_query(
         "expected JSON array for server-streaming response",
       )
   }
-  let items : Array[RunQueryResponse] = Array::new()
+  let items : Array[RunQueryResponse] = []
   for el in arr {
     let item : RunQueryResponse = @json.from_json(el) catch {
       e => raise @http.HttpError::network_message(e.to_string())
@@ -601,8 +601,8 @@ pub async fn FirestoreService::update_document(
   document_name : String,
   request : Document,
 ) -> Document raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + document_name
   let url = self.base_url + path
@@ -612,7 +612,7 @@ pub async fn FirestoreService::update_document(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -633,8 +633,8 @@ pub async fn FirestoreService::write(
   database : String,
   request : WriteRequest,
 ) -> Array[WriteResponse] raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + database + "/" + "documents:write"
   let url = self.base_url + path
@@ -644,7 +644,7 @@ pub async fn FirestoreService::write(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -660,7 +660,7 @@ pub async fn FirestoreService::write(
         "expected JSON array for server-streaming response",
       )
   }
-  let items : Array[WriteResponse] = Array::new()
+  let items : Array[WriteResponse] = []
   for el in arr {
     let item : WriteResponse = @json.from_json(el) catch {
       e => raise @http.HttpError::network_message(e.to_string())

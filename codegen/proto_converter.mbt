@@ -2,13 +2,13 @@
 fn normalize_proto_url(url : String) -> String {
   let chars = url.to_array()
   let n = chars.length()
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   let mut i = 0
   while i < n {
     if chars[i] == '{' {
       b.write_char('{')
       i = i + 1
-      let name_b = StringBuilder::new()
+      let name_b = StringBuilder()
       while i < n && chars[i] != '=' && chars[i] != '}' {
         name_b.write_char(chars[i])
         i = i + 1
@@ -37,7 +37,7 @@ fn short_type_name(full_name : String) -> String {
   if parts.is_empty() {
     full_name
   } else {
-    parts[parts.length() - 1].to_string()
+    parts[parts.length() - 1].to_owned()
   }
 }
 
@@ -164,7 +164,7 @@ fn proto_message_to_schema(
   msg : ProtoMessage,
   package_name : String,
 ) -> JsonSchema {
-  let props : Map[String, JsonSchema] = Map::new()
+  let props : Map[String, JsonSchema] = Map([])
   match msg.field {
     Some(fields) =>
       for f in fields {
@@ -220,7 +220,7 @@ fn is_map_entry_schema(name : String, schema : JsonSchema) -> Bool {
 
 ///|
 fn post_process_map_schemas(schemas : Map[String, JsonSchema]) -> Unit {
-  let entry_schemas : Map[String, JsonSchema] = Map::new()
+  let entry_schemas : Map[String, JsonSchema] = Map([])
   schemas.each((name, sch) => {
     if is_map_entry_schema(name, sch) {
       entry_schemas.set(name, sch)
@@ -232,7 +232,7 @@ fn post_process_map_schemas(schemas : Map[String, JsonSchema]) -> Unit {
   schemas.each((_name, sch) => {
     match sch.properties {
       Some(props) => {
-        let replacements : Array[(String, JsonSchema)] = Array::new()
+        let replacements : Array[(String, JsonSchema)] = []
         props.each((field_name, field_schema) => {
           if field_schema.type_ == Some("array") {
             match field_schema.items {
@@ -349,11 +349,11 @@ fn build_rest_method(
     .unwrap_or("")
     .has_prefix("." + package_name + ".")
   let path_names = path_param_names_ordered(url)
-  let path_name_set_ : Map[String, Unit] = Map::new()
+  let path_name_set_ : Map[String, Unit] = Map([])
   for p in path_names {
     path_name_set_.set(p, ())
   }
-  let params : Map[String, MethodParameter] = Map::new()
+  let params : Map[String, MethodParameter] = Map([])
   for p in path_names {
     params.set(p, MethodParameter::{
       type_: Some("string"),
@@ -422,16 +422,17 @@ fn build_rest_method(
                 match props.get(bf) {
                   Some(field_sch) =>
                     match field_sch.ref_ {
-                      Some(r) => Some(MethodMedia::{ ref_: Some(r) })
-                      None => Some(MethodMedia::{ ref_: Some(input_type_name) })
+                      Some(r) => Some(MethodMedia::{ ref_: Some(r), })
+                      None =>
+                        Some(MethodMedia::{ ref_: Some(input_type_name), })
                     }
-                  None => Some(MethodMedia::{ ref_: Some(input_type_name) })
+                  None => Some(MethodMedia::{ ref_: Some(input_type_name), })
                 }
-              None => Some(MethodMedia::{ ref_: Some(input_type_name) })
+              None => Some(MethodMedia::{ ref_: Some(input_type_name), })
             }
-          None => Some(MethodMedia::{ ref_: Some(input_type_name) })
+          None => Some(MethodMedia::{ ref_: Some(input_type_name), })
         }
-      None => Some(MethodMedia::{ ref_: Some(input_type_name) })
+      None => Some(MethodMedia::{ ref_: Some(input_type_name), })
     }
   }
 
@@ -440,7 +441,7 @@ fn build_rest_method(
     !output_in_pkg {
     None
   } else {
-    Some(MethodMedia::{ ref_: Some(output_type_name) })
+    Some(MethodMedia::{ ref_: Some(output_type_name), })
   }
 
   Some(RestMethod::{
@@ -462,7 +463,7 @@ fn parse_package_name_version(package_name : String) -> (String, String) {
   if n == 0 {
     return ("api", "v1")
   }
-  let last = parts[n - 1].to_string()
+  let last = parts[n - 1].to_owned()
   let version = if last.has_prefix("v") &&
     last.length() > 1 &&
     last[1].to_int() >= 48 &&
@@ -475,15 +476,15 @@ fn parse_package_name_version(package_name : String) -> (String, String) {
   let skip = ["google", "cloud", "devtools", "apps"]
   let mut start = 0
   while start < version_idx {
-    if skip.contains(parts[start].to_string()) {
+    if skip.contains(parts[start].to_owned()) {
       start = start + 1
     } else {
       break
     }
   }
-  let name_parts : Array[String] = Array::new()
+  let name_parts : Array[String] = []
   for i in start..<version_idx {
-    name_parts.push(parts[i].to_string())
+    name_parts.push(parts[i].to_owned())
   }
   let name = name_parts.join("_")
   (if name.is_empty() { "api" } else { name }, version)
@@ -501,10 +502,10 @@ pub fn proto_package_to_rest_description(
     )
   }
 
-  let schemas : Map[String, JsonSchema] = Map::new()
+  let schemas : Map[String, JsonSchema] = Map([])
   let mut default_host = "googleapis.com"
-  let rpc_methods_to_generate : Array[ProtoRpcMethod] = Array::new()
-  let methods : Map[String, RestMethod] = Map::new()
+  let rpc_methods_to_generate : Array[ProtoRpcMethod] = []
+  let methods : Map[String, RestMethod] = Map([])
   let mut title = ""
   let mut has_http_annotated_method = false
 
@@ -566,8 +567,8 @@ pub fn proto_package_to_rest_description(
     }
   }
 
-  let resources : Map[String, RestResource] = Map::new()
-  resources.set("", RestResource::{ methods: Some(methods), resources: None })
+  let resources : Map[String, RestResource] = Map([])
+  resources.set("", RestResource::{ methods: Some(methods), resources: None, })
 
   let (api_name, api_version) = parse_package_name_version(package_name)
   RestDescription::{

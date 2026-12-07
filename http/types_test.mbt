@@ -1,16 +1,10 @@
 ///|
 test "HttpMethod show" {
-  inspect(@http.parse_http_method("GET").unwrap().to_string(), content="GET")
-  inspect(@http.parse_http_method("POST").unwrap().to_string(), content="POST")
-  inspect(@http.parse_http_method("PUT").unwrap().to_string(), content="PUT")
-  inspect(
-    @http.parse_http_method("DELETE").unwrap().to_string(),
-    content="DELETE",
-  )
-  inspect(
-    @http.parse_http_method("PATCH").unwrap().to_string(),
-    content="PATCH",
-  )
+  inspect(@http.parse_http_method("GET").unwrap(), content="GET")
+  inspect(@http.parse_http_method("POST").unwrap(), content="POST")
+  inspect(@http.parse_http_method("PUT").unwrap(), content="PUT")
+  inspect(@http.parse_http_method("DELETE").unwrap(), content="DELETE")
+  inspect(@http.parse_http_method("PATCH").unwrap(), content="PATCH")
 }
 
 ///|
@@ -25,7 +19,7 @@ test "HttpRequest construction" {
   )
   inspect(req.url, content="https://example.com/api")
   inspect(req.method_, content="POST")
-  inspect(req.body, content="Some(\"{}\")")
+  assert_eq(req.body, Some("{}"))
 }
 
 ///|

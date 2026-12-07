@@ -16,14 +16,14 @@ fn append_pct_byte(b : StringBuilder, byte : Byte) -> Unit {
 
 ///|
 fn url_encode(s : String) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder()
   for c in s.iter() {
     if is_unreserved(c) {
       out.write_char(c)
     } else if c.is_ascii() {
       append_pct_byte(out, c.to_int().to_byte())
     } else {
-      let buf = @buffer.new()
+      let buf = Buffer()
       buf.write_char_utf8(c)
       for byte in buf.to_bytes().iter() {
         append_pct_byte(out, byte)
@@ -38,7 +38,7 @@ fn build_query_string(params : Array[(String, String)]) -> String {
   if params.is_empty() {
     return ""
   }
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   for i in 0..<params.length() {
     let (k, v) = params[i]
     if i > 0 {

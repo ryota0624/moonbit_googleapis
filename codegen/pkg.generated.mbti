@@ -30,13 +30,15 @@ pub fn proto_package_to_rest_description(ProtoImage, String) -> RestDescription 
 pub fn to_snake_case(String) -> String
 
 // Errors
+#derive(@debug.Debug)
 pub suberror ParseError {
   JsonSyntax(String)
   WrongJsonType(String)
-} derive(@debug.Debug)
+}
 pub impl Show for ParseError
 
 // Types and methods
+#derive(@json.FromJson)
 pub struct HttpRule {
   get : String?
   post : String?
@@ -45,13 +47,15 @@ pub struct HttpRule {
   delete : String?
   body : String?
   additional_bindings : Array[HttpRule]?
-} derive(@json.FromJson)
+}
 
+#derive(Eq, @debug.Debug)
 pub enum InputFormat {
   Proto
   Discovery
-} derive(Eq, @debug.Debug)
+}
 
+#derive(@json.FromJson)
 pub struct JsonSchema {
   id : String?
   type_ : String?
@@ -59,71 +63,82 @@ pub struct JsonSchema {
   properties : Map[String, JsonSchema]?
   items : JsonSchema?
   ref_ : String?
-} derive(@json.FromJson)
+}
 
+#derive(@json.FromJson)
 pub struct MethodMedia {
   ref_ : String?
-} derive(@json.FromJson)
+}
 
+#derive(@json.FromJson)
 pub struct MethodParameter {
   type_ : String?
   description : String?
   required : Bool?
   location : String?
   repeated : Bool?
-} derive(@json.FromJson)
+}
 
+#derive(@json.FromJson)
 pub struct ProtoEnum {
   name : String?
-} derive(@json.FromJson)
+}
 
+#derive(@json.FromJson)
 pub struct ProtoField {
   name : String?
   label : String?
   type_ : String?
   type_name : String?
   json_name : String?
-  oneof_index : Int?
-} derive(@json.FromJson)
+  oneof_index : Int32?
+}
 
+#derive(@json.FromJson)
 pub struct ProtoFile {
   name : String?
   package_ : String?
   message_type : Array[ProtoMessage]?
   service : Array[ProtoService]?
   enum_type : Array[ProtoEnum]?
-} derive(@json.FromJson)
+}
 
+#derive(@json.FromJson)
 pub struct ProtoImage {
   file : Array[ProtoFile]
-} derive(@json.FromJson)
+}
 
+#derive(@json.FromJson)
 pub struct ProtoMessage {
   name : String?
   field : Array[ProtoField]?
   nested_type : Array[ProtoMessage]?
   enum_type : Array[ProtoEnum]?
   oneof_decl : Array[ProtoOneofDecl]?
-} derive(@json.FromJson)
+}
 
+#derive(@json.FromJson)
 pub struct ProtoOneofDecl {
   name : String?
-} derive(@json.FromJson)
+}
 
+#derive(@json.FromJson)
 pub struct ProtoRpcMethod {
   name : String?
   input_type : String?
   output_type : String?
   server_streaming : Bool?
-  options : Map[String, Json]?
-} derive(@json.FromJson)
+  options : Map[String, @json.Json]?
+}
 
+#derive(@json.FromJson)
 pub struct ProtoService {
   name : String?
   methods : Array[ProtoRpcMethod]?
-  options : Map[String, Json]?
-} derive(@json.FromJson)
+  options : Map[String, @json.Json]?
+}
 
+#derive(@json.FromJson)
 pub struct RestDescription {
   name : String
   version : String
@@ -132,8 +147,9 @@ pub struct RestDescription {
   base_url : String
   schemas : Map[String, JsonSchema]?
   resources : Map[String, RestResource]?
-} derive(@json.FromJson)
+}
 
+#derive(@json.FromJson)
 pub struct RestMethod {
   id : String
   path : String
@@ -143,14 +159,14 @@ pub struct RestMethod {
   request : MethodMedia?
   response : MethodMedia?
   server_streaming : Bool?
-} derive(@json.FromJson)
+}
 
+#derive(@json.FromJson)
 pub struct RestResource {
   methods : Map[String, RestMethod]?
   resources : Map[String, RestResource]?
-} derive(@json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

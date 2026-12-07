@@ -2,6 +2,7 @@
 package "ryota0624/googleapis/generated/clouderrorreporting"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "ryota0624/googleapis/core",
   "ryota0624/googleapis/http",
@@ -16,38 +17,47 @@ pub struct ClouderrorreportingService {
   base_url : String
   client : @core.GoogleClient
 }
+pub async fn ClouderrorreportingService::delete_events(Self, String) -> DeleteEventsResponse raise @http.HttpError
 pub async fn ClouderrorreportingService::get_group(Self, String) -> ErrorGroup raise @http.HttpError
+pub async fn ClouderrorreportingService::list_events(Self, String, group_id? : String?, page_size? : Int32?, page_token? : String?) -> ListEventsResponse raise @http.HttpError
+pub async fn ClouderrorreportingService::list_group_stats(Self, String, alignment? : String?, alignment_time? : String?, group_id? : Array[String]?, order? : String?, page_size? : Int32?, page_token? : String?, timed_count_duration? : String?) -> ListGroupStatsResponse raise @http.HttpError
 pub fn ClouderrorreportingService::new(@core.GoogleClient, base_url? : String) -> Self
-pub async fn ClouderrorreportingService::projects_events_report(Self, String, ReportedErrorEvent) -> ReportErrorEventResponse raise @http.HttpError
+pub async fn ClouderrorreportingService::report_error_event(Self, String, ReportedErrorEvent) -> ReportErrorEventResponse raise @http.HttpError
 pub async fn ClouderrorreportingService::update_group(Self, String, ErrorGroup) -> ErrorGroup raise @http.HttpError
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteEventsRequest {
   project_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteEventsResponse {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ErrorContext {
   http_request : HttpRequestContext?
   user : String?
   report_location : SourceLocation?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ErrorEvent {
   event_time : String?
   service_context : ServiceContext?
   message : String?
   context : ErrorContext?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ErrorGroup {
   name : String?
   group_id : String?
   tracking_issues : Array[TrackingIssue]?
   resolution_status : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ErrorGroupStats {
   group : ErrorGroup?
   count : String?
@@ -56,38 +66,43 @@ pub(all) struct ErrorGroupStats {
   first_seen_time : String?
   last_seen_time : String?
   affected_services : Array[ServiceContext]?
-  num_affected_services : Int?
+  num_affected_services : Int32?
   representative : ErrorEvent?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetGroupRequest {
   group_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct HttpRequestContext {
   method_ : String?
   url : String?
   user_agent : String?
   referrer : String?
-  response_status_code : Int?
+  response_status_code : Int32?
   remote_ip : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListEventsRequest {
   project_name : String?
   group_id : String?
   service_filter : ServiceContextFilter?
   time_range : QueryTimeRange?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListEventsResponse {
   error_events : Array[ErrorEvent]?
   next_page_token : String?
   time_range_begin : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListGroupStatsRequest {
   project_name : String?
   group_id : Array[String]?
@@ -97,68 +112,78 @@ pub(all) struct ListGroupStatsRequest {
   alignment : String?
   alignment_time : String?
   order : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListGroupStatsResponse {
   error_group_stats : Array[ErrorGroupStats]?
   next_page_token : String?
   time_range_begin : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct QueryTimeRange {
   period : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ReportErrorEventRequest {
   project_name : String?
   event : ReportedErrorEvent?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ReportErrorEventResponse {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ReportedErrorEvent {
   event_time : String?
   service_context : ServiceContext?
   message : String?
   context : ErrorContext?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ServiceContext {
   service : String?
   version : String?
   resource_type : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ServiceContextFilter {
   service : String?
   version : String?
   resource_type : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SourceLocation {
   file_path : String?
-  line_number : Int?
+  line_number : Int32?
   function_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TimedCount {
   count : String?
   start_time : String?
   end_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TrackingIssue {
   url : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateGroupRequest {
   group : ErrorGroup?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

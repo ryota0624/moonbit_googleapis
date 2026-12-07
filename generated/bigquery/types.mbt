@@ -1,108 +1,73 @@
 ///|
 /// Schema ArrowSchema
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ArrowSchema {
   serialized_schema : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ArrowRecordBatch
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ArrowRecordBatch {
   serialized_record_batch : String?
   row_count : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ArrowSerializationOptions
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ArrowSerializationOptions {
   buffer_compression : String?
   picos_timestamp_precision : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AvroSchema
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AvroSchema {
   schema : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AvroRows
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AvroRows {
   serialized_binary_rows : String?
   row_count : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AvroSerializationOptions
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AvroSerializationOptions {
   enable_display_name_attribute : Bool?
   picos_timestamp_precision : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ProtoSchema
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ProtoSchema {
   proto_descriptor : Json?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ProtoRows
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ProtoRows {
   serialized_rows : Array[String]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TableSchema
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TableSchema {
   fields : Array[TableFieldSchema]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TableFieldSchema
+#derive(Eq, Debug, FromJson(rename_fields="camelCase", fields(type_(rename="type"))), ToJson(rename_fields="camelCase", fields(type_(rename="type"))))
 pub(all) struct TableFieldSchema {
   name : String?
   type_ : String?
@@ -115,26 +80,18 @@ pub(all) struct TableFieldSchema {
   default_value_expression : String?
   timestamp_precision : Json?
   range_element_type : FieldElementType?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase", fields(type_(rename="type"))),
-  ToJson(rename_fields="camelCase", fields(type_(rename="type"))),
-)
+}
 
 ///|
 /// Schema FieldElementType
+#derive(Eq, Debug, FromJson(rename_fields="camelCase", fields(type_(rename="type"))), ToJson(rename_fields="camelCase", fields(type_(rename="type"))))
 pub(all) struct FieldElementType {
   type_ : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase", fields(type_(rename="type"))),
-  ToJson(rename_fields="camelCase", fields(type_(rename="type"))),
-)
+}
 
 ///|
 /// Schema ReadSession
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ReadSession {
   name : String?
   expire_time : String?
@@ -149,26 +106,18 @@ pub(all) struct ReadSession {
   estimated_total_physical_file_size : String?
   estimated_row_count : String?
   trace_id : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TableModifiers
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TableModifiers {
   snapshot_time : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TableReadOptions
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TableReadOptions {
   selected_fields : Array[String]?
   row_restriction : String?
@@ -176,26 +125,18 @@ pub(all) struct TableReadOptions {
   avro_serialization_options : AvroSerializationOptions?
   sample_percentage : Double?
   response_compression_codec : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ReadStream
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ReadStream {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema WriteStream
+#derive(Eq, Debug, FromJson(rename_fields="camelCase", fields(type_(rename="type"))), ToJson(rename_fields="camelCase", fields(type_(rename="type"))))
 pub(all) struct WriteStream {
   name : String?
   type_ : String?
@@ -204,75 +145,51 @@ pub(all) struct WriteStream {
   table_schema : TableSchema?
   write_mode : String?
   location : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase", fields(type_(rename="type"))),
-  ToJson(rename_fields="camelCase", fields(type_(rename="type"))),
-)
+}
 
 ///|
 /// Schema CreateReadSessionRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateReadSessionRequest {
   parent : String?
   read_session : ReadSession?
-  max_stream_count : Int?
-  preferred_min_stream_count : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  max_stream_count : Int32?
+  preferred_min_stream_count : Int32?
+}
 
 ///|
 /// Schema ReadRowsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ReadRowsRequest {
   read_stream : String?
   offset : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ThrottleState
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ThrottleState {
-  throttle_percent : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  throttle_percent : Int32?
+}
 
 ///|
 /// Schema StreamStats
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct StreamStats {
   progress : Progress?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Progress
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Progress {
   at_response_start : Double?
   at_response_end : Double?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ReadRowsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ReadRowsResponse {
   avro_rows : AvroRows?
   arrow_record_batch : ArrowRecordBatch?
@@ -282,231 +199,146 @@ pub(all) struct ReadRowsResponse {
   avro_schema : AvroSchema?
   arrow_schema : ArrowSchema?
   uncompressed_byte_size : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema SplitReadStreamRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct SplitReadStreamRequest {
   name : String?
   fraction : Double?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema SplitReadStreamResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct SplitReadStreamResponse {
   primary_stream : ReadStream?
   remainder_stream : ReadStream?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateWriteStreamRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateWriteStreamRequest {
   parent : String?
   write_stream : WriteStream?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AppendRowsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AppendRowsRequest {
   write_stream : String?
   offset : Json?
   proto_rows : ProtoData?
   arrow_rows : ArrowData?
   trace_id : String?
-  missing_value_interpretations : Array[MissingValueInterpretationsEntry]?
+  missing_value_interpretations : Map[String, String]?
   default_missing_value_interpretation : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ArrowData
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ArrowData {
   writer_schema : ArrowSchema?
   rows : ArrowRecordBatch?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ProtoData
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ProtoData {
   writer_schema : ProtoSchema?
   rows : ProtoRows?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
-
-///|
-/// Schema MissingValueInterpretationsEntry
-pub(all) struct MissingValueInterpretationsEntry {
-  key : String?
-  value : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AppendRowsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AppendRowsResponse {
   append_result : AppendResult?
   error : Json?
   updated_schema : TableSchema?
   row_errors : Array[RowError]?
   write_stream : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AppendResult
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AppendResult {
   offset : Json?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetWriteStreamRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetWriteStreamRequest {
   name : String?
   view : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema BatchCommitWriteStreamsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct BatchCommitWriteStreamsRequest {
   parent : String?
   write_streams : Array[String]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema BatchCommitWriteStreamsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct BatchCommitWriteStreamsResponse {
   commit_time : String?
   stream_errors : Array[StorageError]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema FinalizeWriteStreamRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct FinalizeWriteStreamRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema FinalizeWriteStreamResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct FinalizeWriteStreamResponse {
   row_count : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema FlushRowsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct FlushRowsRequest {
   write_stream : String?
   offset : Json?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema FlushRowsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct FlushRowsResponse {
   offset : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema StorageError
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct StorageError {
   code : String?
   entity : String?
   error_message : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema RowError
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct RowError {
   index : String?
   code : String?
   message : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}

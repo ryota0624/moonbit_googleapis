@@ -2,6 +2,7 @@
 package "ryota0624/googleapis/generated/storage"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "ryota0624/googleapis/core",
   "ryota0624/googleapis/http",
@@ -12,11 +13,13 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AdvanceRelocateBucketOperationRequest {
   ttl : String?
   expire_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AnywhereCache {
   kind : String?
   id : String?
@@ -31,55 +34,58 @@ pub(all) struct AnywhereCache {
   admission_policy : String?
   pending_update : Bool?
   ingest_on_write : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AnywhereCaches {
   kind : String?
   next_page_token : String?
   items : Array[AnywhereCache]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Bucket {
   acl : Array[BucketAccessControl]?
-  billing : Json?
-  cors : Array[Json]?
-  custom_placement_config : Json?
+  billing : @json.Json?
+  cors : Array[@json.Json]?
+  custom_placement_config : @json.Json?
   default_event_based_hold : Bool?
   default_object_acl : Array[ObjectAccessControl]?
-  encryption : Json?
+  encryption : @json.Json?
   etag : String?
-  hierarchical_namespace : Json?
-  iam_configuration : Json?
+  hierarchical_namespace : @json.Json?
+  iam_configuration : @json.Json?
   id : String?
-  ip_filter : Json?
+  ip_filter : @json.Json?
   kind : String?
-  labels : Json?
-  lifecycle : Json?
-  autoclass : Json?
+  labels : @json.Json?
+  lifecycle : @json.Json?
+  autoclass : @json.Json?
   location : String?
   location_type : String?
-  logging : Json?
+  logging : @json.Json?
   generation : String?
   metageneration : String?
   name : String?
-  owner : Json?
+  owner : @json.Json?
   project_number : String?
-  retention_policy : Json?
-  object_retention : Json?
+  retention_policy : @json.Json?
+  object_retention : @json.Json?
   rpo : String?
   self_link : String?
-  soft_delete_policy : Json?
+  soft_delete_policy : @json.Json?
   storage_class : String?
   time_created : String?
   updated : String?
   soft_delete_time : String?
   hard_delete_time : String?
-  versioning : Json?
-  website : Json?
+  versioning : @json.Json?
+  website : @json.Json?
   satisfies_p_z_s : Bool?
   satisfies_p_z_i : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BucketAccessControl {
   bucket : String?
   domain : String?
@@ -89,32 +95,37 @@ pub(all) struct BucketAccessControl {
   etag : String?
   id : String?
   kind : String?
-  project_team : Json?
+  project_team : @json.Json?
   role : String?
   self_link : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BucketAccessControls {
   items : Array[BucketAccessControl]?
   kind : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BucketStorageLayout {
   bucket : String?
-  custom_placement_config : Json?
-  hierarchical_namespace : Json?
+  custom_placement_config : @json.Json?
+  hierarchical_namespace : @json.Json?
   kind : String?
   location : String?
   location_type : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  rapid_cache_info : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Buckets {
   items : Array[Bucket]?
   kind : String?
   next_page_token : String?
   unreachable_ : Array[String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BulkRestoreObjectsRequest {
   allow_overwrite : Bool?
   soft_deleted_after_time : String?
@@ -123,35 +134,25 @@ pub(all) struct BulkRestoreObjectsRequest {
   copy_source_acl : Bool?
   created_after_time : String?
   created_before_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct Channel {
-  address : String?
-  expiration : String?
-  id : String?
-  kind : String?
-  params : Json?
-  payload : Bool?
-  resource_id : String?
-  resource_uri : String?
-  token : String?
-  type_ : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ComposeRequest {
   destination : Object?
   kind : String?
-  source_objects : Array[Json]?
+  source_objects : Array[@json.Json]?
   delete_source_objects : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Expr {
   description : String?
   expression : String?
   location : String?
   title : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Folder {
   bucket : String?
   id : String?
@@ -161,43 +162,49 @@ pub(all) struct Folder {
   self_link : String?
   create_time : String?
   update_time : String?
-  pending_rename_info : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  pending_rename_info : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Folders {
   items : Array[Folder]?
   kind : String?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GoogleLongrunningListOperationsResponse {
   next_page_token : String?
   operations : Array[GoogleLongrunningOperation]?
   kind : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GoogleLongrunningOperation {
   done : Bool?
   error : GoogleRpcStatus?
-  metadata : Json?
+  metadata : @json.Json?
   name : String?
-  response : Json?
+  response : @json.Json?
   self_link : String?
   kind : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GoogleRpcStatus {
-  code : Int?
-  details : Array[Json]?
+  code : Int32?
+  details : Array[@json.Json]?
   message : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct HmacKey {
   kind : String?
   metadata : HmacKeyMetadata?
   secret : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct HmacKeyMetadata {
   access_id : String?
   etag : String?
@@ -209,14 +216,16 @@ pub(all) struct HmacKeyMetadata {
   state : String?
   time_created : String?
   updated : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct HmacKeysMetadata {
   items : Array[HmacKeyMetadata]?
   kind : String?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ManagedFolder {
   bucket : String?
   id : String?
@@ -226,16 +235,19 @@ pub(all) struct ManagedFolder {
   self_link : String?
   create_time : String?
   update_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  rapid_cache_config : RapidCacheConfig?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ManagedFolders {
   items : Array[ManagedFolder]?
   kind : String?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Notification {
-  custom_attributes : Json?
+  custom_attributes : @json.Json?
   etag : String?
   event_types : Array[String]?
   id : String?
@@ -244,25 +256,27 @@ pub(all) struct Notification {
   payload_format : String?
   self_link : String?
   topic : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Notifications {
   items : Array[Notification]?
   kind : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Object {
   acl : Array[ObjectAccessControl]?
   bucket : String?
   cache_control : String?
-  component_count : Int?
+  component_count : Int32?
   content_disposition : String?
   content_encoding : String?
   content_language : String?
   content_type : String?
   crc32c : String?
   custom_time : String?
-  customer_encryption : Json?
+  customer_encryption : @json.Json?
   etag : String?
   event_based_hold : Bool?
   generation : String?
@@ -271,14 +285,14 @@ pub(all) struct Object {
   kms_key_name : String?
   md5_hash : String?
   media_link : String?
-  metadata : Json?
-  contexts : Json?
+  metadata : @json.Json?
+  contexts : @json.Json?
   restore_token : String?
   metageneration : String?
   name : String?
-  owner : Json?
+  owner : @json.Json?
   retention_expiration_time : String?
-  retention : Json?
+  retention : @json.Json?
   self_link : String?
   size : String?
   storage_class : String?
@@ -290,8 +304,10 @@ pub(all) struct Object {
   hard_delete_time : String?
   time_storage_class_updated : String?
   updated : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  zonal_availability_info : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ObjectAccessControl {
   bucket : String?
   domain : String?
@@ -303,44 +319,98 @@ pub(all) struct ObjectAccessControl {
   id : String?
   kind : String?
   object : String?
-  project_team : Json?
+  project_team : @json.Json?
   role : String?
   self_link : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ObjectAccessControls {
   items : Array[ObjectAccessControl]?
   kind : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ObjectCustomContextPayload {
   value : String?
   create_time : String?
   update_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  extended_data_type_url : String?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct ObjectFullContext {
+  kind : String?
+  type_ : String?
+  key : String?
+  value : String?
+  create_time : String?
+  update_time : String?
+  extended_data : @json.Json?
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Objects {
   items : Array[Object]?
   kind : String?
   next_page_token : String?
   prefixes : Array[String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Policy {
-  bindings : Array[Json]?
+  bindings : Array[@json.Json]?
   etag : String?
   kind : String?
   resource_id : String?
-  version : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  version : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct RapidCache {
+  kind : String?
+  id : String?
+  self_link : String?
+  bucket : String?
+  rapid_cache_id : String?
+  zone : String?
+  state : String?
+  create_time : String?
+  update_time : String?
+  ttl : String?
+  admission_policy : String?
+  pending_update : Bool?
+  ingest_on_write : Bool?
+  cache_type : String?
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct RapidCacheConfig {
+  policies : @json.Json?
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct RapidCachePolicy {
+  rapid_cache_id : String?
+  ingest_on_write : String?
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct RapidCaches {
+  kind : String?
+  next_page_token : String?
+  items : Array[RapidCache]?
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RelocateBucketRequest {
   destination_location : String?
-  destination_custom_placement_config : Json?
+  destination_custom_placement_config : @json.Json?
   validate_only : Bool?
   destination_kms_key_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RewriteResponse {
   done : Bool?
   kind : String?
@@ -348,12 +418,13 @@ pub(all) struct RewriteResponse {
   resource : Object?
   rewrite_token : String?
   total_bytes_rewritten : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ServiceAccount {
   email_address : String?
   kind : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 pub struct StorageService {
   base_url : String
@@ -362,22 +433,21 @@ pub struct StorageService {
 pub async fn StorageService::anywhere_caches_disable(Self, String, String) -> AnywhereCache raise @http.HttpError
 pub async fn StorageService::anywhere_caches_get(Self, String, String) -> AnywhereCache raise @http.HttpError
 pub async fn StorageService::anywhere_caches_insert(Self, String, AnywhereCache) -> GoogleLongrunningOperation raise @http.HttpError
-pub async fn StorageService::anywhere_caches_list(Self, String, page_size? : Int?, page_token? : String?) -> AnywhereCaches raise @http.HttpError
-pub async fn StorageService::anywhere_caches_pause(Self, String, String) -> AnywhereCache raise @http.HttpError
+pub async fn StorageService::anywhere_caches_list(Self, String, page_size? : Int32?, page_token? : String?) -> AnywhereCaches raise @http.HttpError
 pub async fn StorageService::anywhere_caches_resume(Self, String, String) -> AnywhereCache raise @http.HttpError
 pub async fn StorageService::anywhere_caches_update(Self, String, String, AnywhereCache) -> GoogleLongrunningOperation raise @http.HttpError
-pub async fn StorageService::bucket_access_controls_delete(Self, String, String, user_project? : String?) -> Json raise @http.HttpError
+pub async fn StorageService::bucket_access_controls_delete(Self, String, String, user_project? : String?) -> @json.Json raise @http.HttpError
 pub async fn StorageService::bucket_access_controls_get(Self, String, String, user_project? : String?) -> BucketAccessControl raise @http.HttpError
 pub async fn StorageService::bucket_access_controls_insert(Self, String, BucketAccessControl, user_project? : String?) -> BucketAccessControl raise @http.HttpError
 pub async fn StorageService::bucket_access_controls_list(Self, String, user_project? : String?) -> BucketAccessControls raise @http.HttpError
 pub async fn StorageService::bucket_access_controls_patch(Self, String, String, BucketAccessControl, user_project? : String?) -> BucketAccessControl raise @http.HttpError
 pub async fn StorageService::bucket_access_controls_update(Self, String, String, BucketAccessControl, user_project? : String?) -> BucketAccessControl raise @http.HttpError
-pub async fn StorageService::buckets_delete(Self, String, if_metageneration_match? : String?, if_metageneration_not_match? : String?, user_project? : String?) -> Json raise @http.HttpError
+pub async fn StorageService::buckets_delete(Self, String, if_metageneration_match? : String?, if_metageneration_not_match? : String?, user_project? : String?) -> @json.Json raise @http.HttpError
 pub async fn StorageService::buckets_get(Self, String, generation? : String?, if_metageneration_match? : String?, if_metageneration_not_match? : String?, projection? : String?, soft_deleted? : Bool?, user_project? : String?) -> Bucket raise @http.HttpError
-pub async fn StorageService::buckets_get_iam_policy(Self, String, options_requested_policy_version? : Int?, user_project? : String?) -> Policy raise @http.HttpError
+pub async fn StorageService::buckets_get_iam_policy(Self, String, options_requested_policy_version? : Int32?, user_project? : String?) -> Policy raise @http.HttpError
 pub async fn StorageService::buckets_get_storage_layout(Self, String, prefix? : String?) -> BucketStorageLayout raise @http.HttpError
 pub async fn StorageService::buckets_insert(Self, Bucket, enable_object_retention? : Bool?, predefined_acl? : String?, predefined_default_object_acl? : String?, project? : String?, projection? : String?, user_project? : String?) -> Bucket raise @http.HttpError
-pub async fn StorageService::buckets_list(Self, max_results? : Int?, page_token? : String?, prefix? : String?, project? : String?, projection? : String?, return_partial_success? : Bool?, soft_deleted? : Bool?, user_project? : String?) -> Buckets raise @http.HttpError
+pub async fn StorageService::buckets_list(Self, max_results? : Int32?, page_token? : String?, prefix? : String?, project? : String?, projection? : String?, return_partial_success? : Bool?, soft_deleted? : Bool?, user_project? : String?) -> Buckets raise @http.HttpError
 pub async fn StorageService::buckets_lock_retention_policy(Self, String, if_metageneration_match? : String?, user_project? : String?) -> Bucket raise @http.HttpError
 pub async fn StorageService::buckets_patch(Self, String, Bucket, if_metageneration_match? : String?, if_metageneration_not_match? : String?, predefined_acl? : String?, predefined_default_object_acl? : String?, projection? : String?, user_project? : String?) -> Bucket raise @http.HttpError
 pub async fn StorageService::buckets_relocate(Self, String, RelocateBucketRequest) -> GoogleLongrunningOperation raise @http.HttpError
@@ -385,32 +455,32 @@ pub async fn StorageService::buckets_restore(Self, String, generation? : String?
 pub async fn StorageService::buckets_set_iam_policy(Self, String, Policy, user_project? : String?) -> Policy raise @http.HttpError
 pub async fn StorageService::buckets_test_iam_permissions(Self, String, permissions? : Array[String]?, user_project? : String?) -> TestIamPermissionsResponse raise @http.HttpError
 pub async fn StorageService::buckets_update(Self, String, Bucket, if_metageneration_match? : String?, if_metageneration_not_match? : String?, predefined_acl? : String?, predefined_default_object_acl? : String?, projection? : String?, user_project? : String?) -> Bucket raise @http.HttpError
-pub async fn StorageService::channels_stop(Self, Channel) -> Json raise @http.HttpError
-pub async fn StorageService::default_object_access_controls_delete(Self, String, String, user_project? : String?) -> Json raise @http.HttpError
+pub async fn StorageService::default_object_access_controls_delete(Self, String, String, user_project? : String?) -> @json.Json raise @http.HttpError
 pub async fn StorageService::default_object_access_controls_get(Self, String, String, user_project? : String?) -> ObjectAccessControl raise @http.HttpError
 pub async fn StorageService::default_object_access_controls_insert(Self, String, ObjectAccessControl, user_project? : String?) -> ObjectAccessControl raise @http.HttpError
 pub async fn StorageService::default_object_access_controls_list(Self, String, if_metageneration_match? : String?, if_metageneration_not_match? : String?, user_project? : String?) -> ObjectAccessControls raise @http.HttpError
 pub async fn StorageService::default_object_access_controls_patch(Self, String, String, ObjectAccessControl, user_project? : String?) -> ObjectAccessControl raise @http.HttpError
 pub async fn StorageService::default_object_access_controls_update(Self, String, String, ObjectAccessControl, user_project? : String?) -> ObjectAccessControl raise @http.HttpError
-pub async fn StorageService::folders_delete(Self, String, String, if_metageneration_match? : String?, if_metageneration_not_match? : String?) -> Json raise @http.HttpError
+pub async fn StorageService::folders_delete(Self, String, String, if_metageneration_match? : String?, if_metageneration_not_match? : String?) -> @json.Json raise @http.HttpError
 pub async fn StorageService::folders_delete_recursive(Self, String, String, if_metageneration_match? : String?, if_metageneration_not_match? : String?) -> GoogleLongrunningOperation raise @http.HttpError
 pub async fn StorageService::folders_get(Self, String, String, if_metageneration_match? : String?, if_metageneration_not_match? : String?) -> Folder raise @http.HttpError
 pub async fn StorageService::folders_insert(Self, String, Folder, recursive? : Bool?) -> Folder raise @http.HttpError
-pub async fn StorageService::folders_list(Self, String, delimiter? : String?, end_offset? : String?, page_size? : Int?, page_token? : String?, prefix? : String?, start_offset? : String?) -> Folders raise @http.HttpError
+pub async fn StorageService::folders_list(Self, String, delimiter? : String?, end_offset? : String?, page_size? : Int32?, page_token? : String?, prefix? : String?, start_offset? : String?) -> Folders raise @http.HttpError
 pub async fn StorageService::folders_rename(Self, String, String, String, if_source_metageneration_match? : String?, if_source_metageneration_not_match? : String?) -> GoogleLongrunningOperation raise @http.HttpError
-pub async fn StorageService::managed_folders_delete(Self, String, String, allow_non_empty? : Bool?, if_metageneration_match? : String?, if_metageneration_not_match? : String?) -> Json raise @http.HttpError
+pub async fn StorageService::managed_folders_delete(Self, String, String, allow_non_empty? : Bool?, if_metageneration_match? : String?, if_metageneration_not_match? : String?) -> @json.Json raise @http.HttpError
 pub async fn StorageService::managed_folders_get(Self, String, String, if_metageneration_match? : String?, if_metageneration_not_match? : String?) -> ManagedFolder raise @http.HttpError
-pub async fn StorageService::managed_folders_get_iam_policy(Self, String, String, options_requested_policy_version? : Int?, user_project? : String?) -> Policy raise @http.HttpError
+pub async fn StorageService::managed_folders_get_iam_policy(Self, String, String, options_requested_policy_version? : Int32?, user_project? : String?) -> Policy raise @http.HttpError
 pub async fn StorageService::managed_folders_insert(Self, String, ManagedFolder) -> ManagedFolder raise @http.HttpError
-pub async fn StorageService::managed_folders_list(Self, String, page_size? : Int?, page_token? : String?, prefix? : String?) -> ManagedFolders raise @http.HttpError
+pub async fn StorageService::managed_folders_list(Self, String, page_size? : Int32?, page_token? : String?, prefix? : String?) -> ManagedFolders raise @http.HttpError
 pub async fn StorageService::managed_folders_set_iam_policy(Self, String, String, Policy, user_project? : String?) -> Policy raise @http.HttpError
 pub async fn StorageService::managed_folders_test_iam_permissions(Self, String, String, permissions? : Array[String]?, user_project? : String?) -> TestIamPermissionsResponse raise @http.HttpError
+pub async fn StorageService::managed_folders_update(Self, String, String, ManagedFolder, if_metageneration_match? : String?, if_metageneration_not_match? : String?) -> ManagedFolder raise @http.HttpError
 pub fn StorageService::new(@core.GoogleClient, base_url? : String) -> Self
-pub async fn StorageService::notifications_delete(Self, String, String, user_project? : String?) -> Json raise @http.HttpError
+pub async fn StorageService::notifications_delete(Self, String, String, user_project? : String?) -> @json.Json raise @http.HttpError
 pub async fn StorageService::notifications_get(Self, String, String, user_project? : String?) -> Notification raise @http.HttpError
 pub async fn StorageService::notifications_insert(Self, String, Notification, user_project? : String?) -> Notification raise @http.HttpError
 pub async fn StorageService::notifications_list(Self, String, user_project? : String?) -> Notifications raise @http.HttpError
-pub async fn StorageService::object_access_controls_delete(Self, String, String, String, generation? : String?, user_project? : String?) -> Json raise @http.HttpError
+pub async fn StorageService::object_access_controls_delete(Self, String, String, String, generation? : String?, user_project? : String?) -> @json.Json raise @http.HttpError
 pub async fn StorageService::object_access_controls_get(Self, String, String, String, generation? : String?, user_project? : String?) -> ObjectAccessControl raise @http.HttpError
 pub async fn StorageService::object_access_controls_insert(Self, String, String, ObjectAccessControl, generation? : String?, user_project? : String?) -> ObjectAccessControl raise @http.HttpError
 pub async fn StorageService::object_access_controls_list(Self, String, String, generation? : String?, user_project? : String?) -> ObjectAccessControls raise @http.HttpError
@@ -419,11 +489,11 @@ pub async fn StorageService::object_access_controls_update(Self, String, String,
 pub async fn StorageService::objects_bulk_restore(Self, String, BulkRestoreObjectsRequest) -> GoogleLongrunningOperation raise @http.HttpError
 pub async fn StorageService::objects_compose(Self, String, String, ComposeRequest, destination_predefined_acl? : String?, drop_context_groups? : Array[String]?, if_generation_match? : String?, if_metageneration_match? : String?, kms_key_name? : String?, user_project? : String?) -> Object raise @http.HttpError
 pub async fn StorageService::objects_copy(Self, String, String, String, String, Object, destination_kms_key_name? : String?, destination_predefined_acl? : String?, if_generation_match? : String?, if_generation_not_match? : String?, if_metageneration_match? : String?, if_metageneration_not_match? : String?, if_source_generation_match? : String?, if_source_generation_not_match? : String?, if_source_metageneration_match? : String?, if_source_metageneration_not_match? : String?, projection? : String?, source_generation? : String?, user_project? : String?) -> Object raise @http.HttpError
-pub async fn StorageService::objects_delete(Self, String, String, generation? : String?, if_generation_match? : String?, if_generation_not_match? : String?, if_metageneration_match? : String?, if_metageneration_not_match? : String?, user_project? : String?) -> Json raise @http.HttpError
+pub async fn StorageService::objects_delete(Self, String, String, generation? : String?, if_generation_match? : String?, if_generation_not_match? : String?, if_metageneration_match? : String?, if_metageneration_not_match? : String?, user_project? : String?) -> @json.Json raise @http.HttpError
 pub async fn StorageService::objects_get(Self, String, String, generation? : String?, if_generation_match? : String?, if_generation_not_match? : String?, if_metageneration_match? : String?, if_metageneration_not_match? : String?, projection? : String?, restore_token? : String?, soft_deleted? : Bool?, user_project? : String?) -> Object raise @http.HttpError
 pub async fn StorageService::objects_get_iam_policy(Self, String, String, generation? : String?, user_project? : String?) -> Policy raise @http.HttpError
 pub async fn StorageService::objects_insert(Self, String, Object, content_encoding? : String?, if_generation_match? : String?, if_generation_not_match? : String?, if_metageneration_match? : String?, if_metageneration_not_match? : String?, kms_key_name? : String?, name? : String?, predefined_acl? : String?, projection? : String?, user_project? : String?) -> Object raise @http.HttpError
-pub async fn StorageService::objects_list(Self, String, delimiter? : String?, end_offset? : String?, filter? : String?, include_folders_as_prefixes? : Bool?, include_trailing_delimiter? : Bool?, match_glob? : String?, max_results? : Int?, page_token? : String?, prefix? : String?, projection? : String?, soft_deleted? : Bool?, start_offset? : String?, user_project? : String?, versions? : Bool?) -> Objects raise @http.HttpError
+pub async fn StorageService::objects_list(Self, String, delimiter? : String?, end_offset? : String?, filter? : String?, include_folders_as_prefixes? : Bool?, include_trailing_delimiter? : Bool?, match_glob? : String?, max_results? : Int32?, page_token? : String?, prefix? : String?, projection? : String?, soft_deleted? : Bool?, start_offset? : String?, user_project? : String?, versions? : Bool?) -> Objects raise @http.HttpError
 pub async fn StorageService::objects_move(Self, String, String, String, if_generation_match? : String?, if_generation_not_match? : String?, if_metageneration_match? : String?, if_metageneration_not_match? : String?, if_source_generation_match? : String?, if_source_generation_not_match? : String?, if_source_metageneration_match? : String?, if_source_metageneration_not_match? : String?, projection? : String?, user_project? : String?) -> Object raise @http.HttpError
 pub async fn StorageService::objects_patch(Self, String, String, Object, generation? : String?, if_generation_match? : String?, if_generation_not_match? : String?, if_metageneration_match? : String?, if_metageneration_not_match? : String?, override_unlocked_retention? : Bool?, predefined_acl? : String?, projection? : String?, user_project? : String?) -> Object raise @http.HttpError
 pub async fn StorageService::objects_restore(Self, String, String, copy_source_acl? : Bool?, generation? : String?, if_generation_match? : String?, if_generation_not_match? : String?, if_metageneration_match? : String?, if_metageneration_not_match? : String?, projection? : String?, restore_token? : String?, user_project? : String?) -> Object raise @http.HttpError
@@ -431,24 +501,29 @@ pub async fn StorageService::objects_rewrite(Self, String, String, String, Strin
 pub async fn StorageService::objects_set_iam_policy(Self, String, String, Policy, generation? : String?, user_project? : String?) -> Policy raise @http.HttpError
 pub async fn StorageService::objects_test_iam_permissions(Self, String, String, generation? : String?, permissions? : Array[String]?, user_project? : String?) -> TestIamPermissionsResponse raise @http.HttpError
 pub async fn StorageService::objects_update(Self, String, String, Object, generation? : String?, if_generation_match? : String?, if_generation_not_match? : String?, if_metageneration_match? : String?, if_metageneration_not_match? : String?, override_unlocked_retention? : Bool?, predefined_acl? : String?, projection? : String?, user_project? : String?) -> Object raise @http.HttpError
-pub async fn StorageService::objects_watch_all(Self, String, Channel, delimiter? : String?, end_offset? : String?, include_trailing_delimiter? : Bool?, max_results? : Int?, page_token? : String?, prefix? : String?, projection? : String?, start_offset? : String?, user_project? : String?, versions? : Bool?) -> Channel raise @http.HttpError
-pub async fn StorageService::operations_advance_relocate_bucket(Self, String, String, AdvanceRelocateBucketOperationRequest) -> Json raise @http.HttpError
-pub async fn StorageService::operations_cancel(Self, String, String) -> Json raise @http.HttpError
+pub async fn StorageService::objects_view_full_context(Self, String, String, context_key? : String?, generation? : String?, user_project? : String?) -> ObjectFullContext raise @http.HttpError
+pub async fn StorageService::operations_advance_relocate_bucket(Self, String, String, AdvanceRelocateBucketOperationRequest) -> @json.Json raise @http.HttpError
+pub async fn StorageService::operations_cancel(Self, String, String) -> @json.Json raise @http.HttpError
 pub async fn StorageService::operations_get(Self, String, String) -> GoogleLongrunningOperation raise @http.HttpError
-pub async fn StorageService::operations_list(Self, String, filter? : String?, page_size? : Int?, page_token? : String?) -> GoogleLongrunningListOperationsResponse raise @http.HttpError
+pub async fn StorageService::operations_list(Self, String, filter? : String?, page_size? : Int32?, page_token? : String?) -> GoogleLongrunningListOperationsResponse raise @http.HttpError
 pub async fn StorageService::projects_hmac_keys_create(Self, String, service_account_email? : String?, user_project? : String?) -> HmacKey raise @http.HttpError
-pub async fn StorageService::projects_hmac_keys_delete(Self, String, String, user_project? : String?) -> Json raise @http.HttpError
+pub async fn StorageService::projects_hmac_keys_delete(Self, String, String, user_project? : String?) -> @json.Json raise @http.HttpError
 pub async fn StorageService::projects_hmac_keys_get(Self, String, String, user_project? : String?) -> HmacKeyMetadata raise @http.HttpError
-pub async fn StorageService::projects_hmac_keys_list(Self, String, max_results? : Int?, page_token? : String?, service_account_email? : String?, show_deleted_keys? : Bool?, user_project? : String?) -> HmacKeysMetadata raise @http.HttpError
+pub async fn StorageService::projects_hmac_keys_list(Self, String, max_results? : Int32?, page_token? : String?, service_account_email? : String?, show_deleted_keys? : Bool?, user_project? : String?) -> HmacKeysMetadata raise @http.HttpError
 pub async fn StorageService::projects_hmac_keys_update(Self, String, String, HmacKeyMetadata, user_project? : String?) -> HmacKeyMetadata raise @http.HttpError
 pub async fn StorageService::projects_service_account_get(Self, String, user_project? : String?) -> ServiceAccount raise @http.HttpError
+pub async fn StorageService::rapid_caches_disable(Self, String, String) -> GoogleLongrunningOperation raise @http.HttpError
+pub async fn StorageService::rapid_caches_get(Self, String, String) -> RapidCache raise @http.HttpError
+pub async fn StorageService::rapid_caches_insert(Self, String, RapidCache) -> GoogleLongrunningOperation raise @http.HttpError
+pub async fn StorageService::rapid_caches_list(Self, String, page_size? : Int32?, page_token? : String?) -> RapidCaches raise @http.HttpError
+pub async fn StorageService::rapid_caches_update(Self, String, String, RapidCache) -> GoogleLongrunningOperation raise @http.HttpError
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TestIamPermissionsResponse {
   kind : String?
   permissions : Array[String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

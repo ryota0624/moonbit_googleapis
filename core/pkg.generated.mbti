@@ -23,11 +23,12 @@ pub suberror GoogleApiError {
 }
 
 // Types and methods
+#derive(@json.FromJson)
 pub(all) struct GoogleApiErrorDetail {
-  code : Int
+  code : Int32
   message : String
   status : String?
-} derive(@json.FromJson)
+}
 
 pub struct GoogleClient {
   http : &@http.HttpClient
@@ -51,4 +52,3 @@ pub(all) struct PagedResponse[T] {
 // Type aliases
 
 // Traits
-

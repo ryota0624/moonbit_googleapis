@@ -8,7 +8,7 @@ pub fn merge_headers(
   base : Map[String, String],
   extra : Map[String, String],
 ) -> Map[String, String] {
-  let out : Map[String, String] = {}
+  let out : Map[String, String] = Map([])
   for k, v in base {
     out[k] = v
   }

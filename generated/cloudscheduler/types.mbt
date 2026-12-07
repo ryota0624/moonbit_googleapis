@@ -1,111 +1,64 @@
 ///|
 /// Schema HttpTarget
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct HttpTarget {
   uri : String?
   http_method : String?
-  headers : Array[HeadersEntry]?
+  headers : Map[String, String]?
   body : String?
   oauth_token : OAuthToken?
   oidc_token : OidcToken?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
-
-///|
-/// Schema HeadersEntry
-pub(all) struct HeadersEntry {
-  key : String?
-  value : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AppEngineHttpTarget
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AppEngineHttpTarget {
   http_method : String?
   app_engine_routing : AppEngineRouting?
   relative_uri : String?
-  headers : Array[HeadersEntry]?
+  headers : Map[String, String]?
   body : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema PubsubTarget
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct PubsubTarget {
   topic_name : String?
   data : String?
-  attributes : Array[AttributesEntry]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
-
-///|
-/// Schema AttributesEntry
-pub(all) struct AttributesEntry {
-  key : String?
-  value : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  attributes : Map[String, String]?
+}
 
 ///|
 /// Schema AppEngineRouting
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AppEngineRouting {
   service : String?
   version : String?
   instance : String?
   host : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema OAuthToken
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct OAuthToken {
   service_account_email : String?
   scope : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema OidcToken
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct OidcToken {
   service_account_email : String?
   audience : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Job
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Job {
   name : String?
   description : String?
@@ -121,128 +74,83 @@ pub(all) struct Job {
   last_attempt_time : String?
   retry_config : RetryConfig?
   attempt_deadline : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema RetryConfig
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct RetryConfig {
-  retry_count : Int?
+  retry_count : Int32?
   max_retry_duration : String?
   min_backoff_duration : String?
   max_backoff_duration : String?
-  max_doublings : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  max_doublings : Int32?
+}
 
 ///|
 /// Schema ListJobsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListJobsRequest {
   parent : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListJobsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListJobsResponse {
   jobs : Array[Job]?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetJobRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetJobRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateJobRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateJobRequest {
   parent : String?
   job : Job?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema UpdateJobRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct UpdateJobRequest {
   job : Job?
   update_mask : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema DeleteJobRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct DeleteJobRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema PauseJobRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct PauseJobRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ResumeJobRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ResumeJobRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema RunJobRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct RunJobRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}

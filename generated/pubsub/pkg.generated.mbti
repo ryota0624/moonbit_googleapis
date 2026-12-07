@@ -2,6 +2,7 @@
 package "ryota0624/googleapis/generated/pubsub"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "ryota0624/googleapis/core",
   "ryota0624/googleapis/http",
@@ -12,51 +13,61 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AIInference {
   endpoint : String?
   unstructured_inference : UnstructuredInference?
   service_account_email : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AcknowledgeConfirmation {
   ack_ids : Array[String]?
   invalid_ack_ids : Array[String]?
   unordered_ack_ids : Array[String]?
   temporary_failed_ack_ids : Array[String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AcknowledgeRequest {
   subscription : String?
   ack_ids : Array[String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AnalyticsHubSubscriptionInfo {
   listing : String?
   subscription : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ApiViolationReason {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AvroConfig {
   write_metadata : Bool?
   use_topic_schema : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AvroFailureReason {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AvroFormat {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AwsKinesis {
   state : String?
   stream_arn : String?
   consumer_arn : String?
   aws_role_arn : String?
   gcp_service_account : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AwsKinesisFailureReason {
   stream_arn : String?
   partition_key : String?
@@ -64,16 +75,18 @@ pub(all) struct AwsKinesisFailureReason {
   schema_violation_reason : SchemaViolationReason?
   message_transformation_failure_reason : MessageTransformationFailureReason?
   api_violation_reason : ApiViolationReason?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AwsMsk {
   state : String?
   cluster_arn : String?
   topic : String?
   aws_role_arn : String?
   gcp_service_account : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AwsMskFailureReason {
   cluster_arn : String?
   kafka_topic : String?
@@ -82,8 +95,9 @@ pub(all) struct AwsMskFailureReason {
   api_violation_reason : ApiViolationReason?
   schema_violation_reason : SchemaViolationReason?
   message_transformation_failure_reason : MessageTransformationFailureReason?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AzureEventHubs {
   state : String?
   resource_group : String?
@@ -93,8 +107,9 @@ pub(all) struct AzureEventHubs {
   tenant_id : String?
   subscription_id : String?
   gcp_service_account : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AzureEventHubsFailureReason {
   namespace_ : String?
   event_hub : String?
@@ -103,8 +118,9 @@ pub(all) struct AzureEventHubsFailureReason {
   api_violation_reason : ApiViolationReason?
   schema_violation_reason : SchemaViolationReason?
   message_transformation_failure_reason : MessageTransformationFailureReason?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BigQueryConfig {
   table : String?
   use_topic_schema : Bool?
@@ -113,16 +129,18 @@ pub(all) struct BigQueryConfig {
   state : String?
   use_table_schema : Bool?
   service_account_email : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BigtableConfig {
   table : String?
   app_profile_id : String?
   service_account_email : String?
   write_metadata : Bool?
   state : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CloudStorage {
   state : String?
   bucket : String?
@@ -131,8 +149,9 @@ pub(all) struct CloudStorage {
   pubsub_avro_format : PubSubAvroFormat?
   minimum_object_create_time : String?
   match_glob : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CloudStorageConfig {
   bucket : String?
   filename_prefix : String?
@@ -145,8 +164,9 @@ pub(all) struct CloudStorageConfig {
   max_messages : String?
   state : String?
   service_account_email : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CloudStorageFailure {
   bucket : String?
   object_name : String?
@@ -155,13 +175,15 @@ pub(all) struct CloudStorageFailure {
   api_violation_reason : ApiViolationReason?
   schema_violation_reason : SchemaViolationReason?
   message_transformation_failure_reason : MessageTransformationFailureReason?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CommitSchemaRequest {
   name : String?
   schema : Schema?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ConfluentCloud {
   state : String?
   bootstrap_server : String?
@@ -169,8 +191,9 @@ pub(all) struct ConfluentCloud {
   topic : String?
   identity_pool_id : String?
   gcp_service_account : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ConfluentCloudFailureReason {
   cluster_id : String?
   kafka_topic : String?
@@ -179,75 +202,91 @@ pub(all) struct ConfluentCloudFailureReason {
   api_violation_reason : ApiViolationReason?
   schema_violation_reason : SchemaViolationReason?
   message_transformation_failure_reason : MessageTransformationFailureReason?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateSchemaRequest {
   parent : String?
   schema : Schema?
   schema_id : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateSnapshotRequest {
   name : String?
   subscription : String?
   labels : Map[String, String]?
   tags : Map[String, String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeadLetterPolicy {
   dead_letter_topic : String?
-  max_delivery_attempts : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  max_delivery_attempts : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteSchemaRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteSchemaRevisionRequest {
   name : String?
   revision_id : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteSnapshotRequest {
   snapshot : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteSubscriptionRequest {
   subscription : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteTopicRequest {
   topic : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DetachSubscriptionRequest {
   subscription : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DetachSubscriptionResponse {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ExpirationPolicy {
   ttl : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetSchemaRequest {
   name : String?
   view : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetSnapshotRequest {
   snapshot : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetSubscriptionRequest {
   subscription : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetTopicRequest {
   topic : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct IngestionDataSourceSettings {
   aws_kinesis : AwsKinesis?
   cloud_storage : CloudStorage?
@@ -255,8 +294,9 @@ pub(all) struct IngestionDataSourceSettings {
   aws_msk : AwsMsk?
   confluent_cloud : ConfluentCloud?
   platform_logs_settings : PlatformLogsSettings?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct IngestionFailureEvent {
   topic : String?
   error_message : String?
@@ -265,186 +305,214 @@ pub(all) struct IngestionFailureEvent {
   azure_event_hubs_failure : AzureEventHubsFailureReason?
   confluent_cloud_failure : ConfluentCloudFailureReason?
   aws_kinesis_failure : AwsKinesisFailureReason?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct JavaScriptUDF {
   function_name : String?
   code : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSchemaRevisionsRequest {
   name : String?
   view : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSchemaRevisionsResponse {
   schemas : Array[Schema]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSchemasRequest {
   parent : String?
   view : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSchemasResponse {
   schemas : Array[Schema]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSnapshotsRequest {
   project : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSnapshotsResponse {
   snapshots : Array[Snapshot]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSubscriptionsRequest {
   project : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSubscriptionsResponse {
   subscriptions : Array[Subscription]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListTopicSnapshotsRequest {
   topic : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListTopicSnapshotsResponse {
   snapshots : Array[String]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListTopicSubscriptionsRequest {
   topic : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListTopicSubscriptionsResponse {
   subscriptions : Array[String]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListTopicsRequest {
   project : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListTopicsResponse {
   topics : Array[Topic]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct MessageStoragePolicy {
   allowed_persistence_regions : Array[String]?
   enforce_in_transit : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct MessageTransform {
   javascript_udf : JavaScriptUDF?
   ai_inference : AIInference?
   enabled : Bool?
   disabled : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct MessageTransformationFailureReason {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ModifyAckDeadlineConfirmation {
   ack_ids : Array[String]?
   invalid_ack_ids : Array[String]?
   temporary_failed_ack_ids : Array[String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ModifyAckDeadlineRequest {
   subscription : String?
   ack_ids : Array[String]?
-  ack_deadline_seconds : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  ack_deadline_seconds : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ModifyPushConfigRequest {
   subscription : String?
   push_config : PushConfig?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct NoWrapper {
   write_metadata : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct OidcToken {
   service_account_email : String?
   audience : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PlatformLogsSettings {
   severity : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PubSubAvroFormat {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PublishRequest {
   topic : String?
   messages : Array[PubsubMessage]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PublishResponse {
   message_ids : Array[String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PubsubMessage {
   data : String?
   attributes : Map[String, String]?
   message_id : String?
   publish_time : String?
   ordering_key : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 pub struct PubsubService {
   base_url : String
   client : @core.GoogleClient
 }
-pub async fn PubsubService::acknowledge(Self, String, AcknowledgeRequest) -> Json raise @http.HttpError
+pub async fn PubsubService::acknowledge(Self, String, AcknowledgeRequest) -> @json.Json raise @http.HttpError
 pub async fn PubsubService::commit_schema(Self, String, CommitSchemaRequest) -> Schema raise @http.HttpError
 pub async fn PubsubService::create_schema(Self, String, Schema, schema_id? : String?) -> Schema raise @http.HttpError
 pub async fn PubsubService::create_snapshot(Self, String, CreateSnapshotRequest) -> Snapshot raise @http.HttpError
 pub async fn PubsubService::create_subscription(Self, String, Subscription) -> Subscription raise @http.HttpError
 pub async fn PubsubService::create_topic(Self, String, Topic) -> Topic raise @http.HttpError
-pub async fn PubsubService::delete_schema(Self, String) -> Json raise @http.HttpError
+pub async fn PubsubService::delete_schema(Self, String) -> @json.Json raise @http.HttpError
 pub async fn PubsubService::delete_schema_revision(Self, String, revision_id? : String?) -> Schema raise @http.HttpError
-pub async fn PubsubService::delete_snapshot(Self, String) -> Json raise @http.HttpError
-pub async fn PubsubService::delete_subscription(Self, String) -> Json raise @http.HttpError
-pub async fn PubsubService::delete_topic(Self, String) -> Json raise @http.HttpError
+pub async fn PubsubService::delete_snapshot(Self, String) -> @json.Json raise @http.HttpError
+pub async fn PubsubService::delete_subscription(Self, String) -> @json.Json raise @http.HttpError
+pub async fn PubsubService::delete_topic(Self, String) -> @json.Json raise @http.HttpError
 pub async fn PubsubService::detach_subscription(Self, String, DetachSubscriptionRequest) -> DetachSubscriptionResponse raise @http.HttpError
 pub async fn PubsubService::get_schema(Self, String, view? : String?) -> Schema raise @http.HttpError
 pub async fn PubsubService::get_snapshot(Self, String) -> Snapshot raise @http.HttpError
 pub async fn PubsubService::get_subscription(Self, String) -> Subscription raise @http.HttpError
 pub async fn PubsubService::get_topic(Self, String) -> Topic raise @http.HttpError
-pub async fn PubsubService::list_schema_revisions(Self, String, page_size? : Int?, page_token? : String?, view? : String?) -> ListSchemaRevisionsResponse raise @http.HttpError
-pub async fn PubsubService::list_schemas(Self, String, page_size? : Int?, page_token? : String?, view? : String?) -> ListSchemasResponse raise @http.HttpError
-pub async fn PubsubService::list_snapshots(Self, String, page_size? : Int?, page_token? : String?) -> ListSnapshotsResponse raise @http.HttpError
-pub async fn PubsubService::list_subscriptions(Self, String, page_size? : Int?, page_token? : String?) -> ListSubscriptionsResponse raise @http.HttpError
-pub async fn PubsubService::list_topic_snapshots(Self, String, page_size? : Int?, page_token? : String?) -> ListTopicSnapshotsResponse raise @http.HttpError
-pub async fn PubsubService::list_topic_subscriptions(Self, String, page_size? : Int?, page_token? : String?) -> ListTopicSubscriptionsResponse raise @http.HttpError
-pub async fn PubsubService::list_topics(Self, String, page_size? : Int?, page_token? : String?) -> ListTopicsResponse raise @http.HttpError
-pub async fn PubsubService::modify_ack_deadline(Self, String, ModifyAckDeadlineRequest) -> Json raise @http.HttpError
-pub async fn PubsubService::modify_push_config(Self, String, ModifyPushConfigRequest) -> Json raise @http.HttpError
+pub async fn PubsubService::list_schema_revisions(Self, String, page_size? : Int32?, page_token? : String?, view? : String?) -> ListSchemaRevisionsResponse raise @http.HttpError
+pub async fn PubsubService::list_schemas(Self, String, page_size? : Int32?, page_token? : String?, view? : String?) -> ListSchemasResponse raise @http.HttpError
+pub async fn PubsubService::list_snapshots(Self, String, page_size? : Int32?, page_token? : String?) -> ListSnapshotsResponse raise @http.HttpError
+pub async fn PubsubService::list_subscriptions(Self, String, page_size? : Int32?, page_token? : String?) -> ListSubscriptionsResponse raise @http.HttpError
+pub async fn PubsubService::list_topic_snapshots(Self, String, page_size? : Int32?, page_token? : String?) -> ListTopicSnapshotsResponse raise @http.HttpError
+pub async fn PubsubService::list_topic_subscriptions(Self, String, page_size? : Int32?, page_token? : String?) -> ListTopicSubscriptionsResponse raise @http.HttpError
+pub async fn PubsubService::list_topics(Self, String, page_size? : Int32?, page_token? : String?) -> ListTopicsResponse raise @http.HttpError
+pub async fn PubsubService::modify_ack_deadline(Self, String, ModifyAckDeadlineRequest) -> @json.Json raise @http.HttpError
+pub async fn PubsubService::modify_push_config(Self, String, ModifyPushConfigRequest) -> @json.Json raise @http.HttpError
 pub fn PubsubService::new(@core.GoogleClient, base_url? : String) -> Self
 pub async fn PubsubService::publish(Self, String, PublishRequest) -> PublishResponse raise @http.HttpError
 pub async fn PubsubService::pull(Self, String, PullRequest) -> PullResponse raise @http.HttpError
@@ -456,96 +524,112 @@ pub async fn PubsubService::update_topic(Self, String, UpdateTopicRequest) -> To
 pub async fn PubsubService::validate_message(Self, String, ValidateMessageRequest) -> ValidateMessageResponse raise @http.HttpError
 pub async fn PubsubService::validate_schema(Self, String, ValidateSchemaRequest) -> ValidateSchemaResponse raise @http.HttpError
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PubsubWrapper {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PullRequest {
   subscription : String?
   return_immediately : Bool?
-  max_messages : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  max_messages : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PullResponse {
   received_messages : Array[ReceivedMessage]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PushConfig {
   push_endpoint : String?
   attributes : Map[String, String]?
   oidc_token : OidcToken?
   pubsub_wrapper : PubsubWrapper?
   no_wrapper : NoWrapper?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ReceivedMessage {
   ack_id : String?
   message : PubsubMessage?
-  delivery_attempt : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  delivery_attempt : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RetryPolicy {
   minimum_backoff : String?
   maximum_backoff : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RollbackSchemaRequest {
   name : String?
   revision_id : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Schema {
   name : String?
   type_ : String?
   definition : String?
   revision_id : String?
   revision_create_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SchemaSettings {
   schema : String?
   encoding : String?
   first_revision_id : String?
   last_revision_id : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SchemaViolationReason {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SeekRequest {
   subscription : String?
   time : String?
   snapshot : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SeekResponse {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Snapshot {
   name : String?
   topic : String?
   expire_time : String?
   labels : Map[String, String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct StreamingPullRequest {
   subscription : String?
   ack_ids : Array[String]?
-  modify_deadline_seconds : Array[Int]?
+  modify_deadline_seconds : Array[Int32]?
   modify_deadline_ack_ids : Array[String]?
-  stream_ack_deadline_seconds : Int?
+  stream_ack_deadline_seconds : Int32?
   client_id : String?
   max_outstanding_messages : String?
   max_outstanding_bytes : String?
   protocol_version : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct StreamingPullResponse {
   received_messages : Array[ReceivedMessage]?
   acknowledge_confirmation : AcknowledgeConfirmation?
   modify_ack_deadline_confirmation : ModifyAckDeadlineConfirmation?
   subscription_properties : SubscriptionProperties?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Subscription {
   name : String?
   topic : String?
@@ -553,7 +637,7 @@ pub(all) struct Subscription {
   bigquery_config : BigQueryConfig?
   cloud_storage_config : CloudStorageConfig?
   bigtable_config : BigtableConfig?
-  ack_deadline_seconds : Int?
+  ack_deadline_seconds : Int32?
   retain_acked_messages : Bool?
   message_retention_duration : String?
   labels : Map[String, String]?
@@ -569,20 +653,24 @@ pub(all) struct Subscription {
   analytics_hub_subscription_info : AnalyticsHubSubscriptionInfo?
   message_transforms : Array[MessageTransform]?
   tags : Map[String, String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SubscriptionProperties {
   exactly_once_delivery_enabled : Bool?
   message_ordering_enabled : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TextConfig {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TextFormat {
   delimiter : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Topic {
   name : String?
   labels : Map[String, String]?
@@ -595,47 +683,54 @@ pub(all) struct Topic {
   ingestion_data_source_settings : IngestionDataSourceSettings?
   message_transforms : Array[MessageTransform]?
   tags : Map[String, String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UnstructuredInference {
-  parameters : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  parameters : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateSnapshotRequest {
   snapshot : Snapshot?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateSubscriptionRequest {
   subscription : Subscription?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateTopicRequest {
   topic : Topic?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ValidateMessageRequest {
   parent : String?
   name : String?
   schema : Schema?
   message : String?
   encoding : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ValidateMessageResponse {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ValidateSchemaRequest {
   parent : String?
   schema : Schema?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ValidateSchemaResponse {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

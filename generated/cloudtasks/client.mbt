@@ -11,9 +11,9 @@ pub struct TasksService {
 ///|
 pub fn TasksService::new(
   client : @core.GoogleClient,
-  base_url? : String = "https://cloudtasks.googleapis.com",
+  base_url~ : String = "https://cloudtasks.googleapis.com",
 ) -> TasksService {
-  TasksService::{ base_url, client }
+  TasksService::{ base_url, client, }
 }
 
 ///|
@@ -23,8 +23,8 @@ pub async fn TasksService::create_queue(
   parent : String,
   request : Queue,
 ) -> Queue raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v2" + "/" + parent + "/" + "queues"
   let url = self.base_url + path
@@ -34,7 +34,7 @@ pub async fn TasksService::create_queue(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -55,8 +55,8 @@ pub async fn TasksService::create_task(
   parent : String,
   request : CreateTaskRequest,
 ) -> Task raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v2" + "/" + parent + "/" + "tasks"
   let url = self.base_url + path
@@ -66,7 +66,7 @@ pub async fn TasksService::create_task(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -88,8 +88,8 @@ pub async fn TasksService::delete_queue(
 ) -> Json raise @http.HttpError {
   let path = "/" + "v2" + "/" + name
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -111,8 +111,8 @@ pub async fn TasksService::delete_task(
 ) -> Json raise @http.HttpError {
   let path = "/" + "v2" + "/" + name
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -132,11 +132,11 @@ pub async fn TasksService::get_iam_policy(
   self : TasksService,
   resource : String,
 ) -> Json raise @http.HttpError {
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
-  let path = "/" + "v2" + "/" + resource + "/" + ":getIamPolicy"
+  let path = "/" + "v2" + "/" + resource + ":getIamPolicy"
   let url = self.base_url + path
   let req = @http.HttpRequest::new(
     url,
@@ -144,7 +144,7 @@ pub async fn TasksService::get_iam_policy(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -166,8 +166,8 @@ pub async fn TasksService::get_queue(
 ) -> Queue raise @http.HttpError {
   let path = "/" + "v2" + "/" + name
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -186,9 +186,9 @@ pub async fn TasksService::get_queue(
 pub async fn TasksService::get_task(
   self : TasksService,
   name : String,
-  response_view? : String? = None,
+  response_view~ : String? = None,
 ) -> Task raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match response_view {
     Some(v) => qp.push(("responseView", url_encode(v)))
     None => ()
@@ -200,8 +200,8 @@ pub async fn TasksService::get_task(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -220,11 +220,11 @@ pub async fn TasksService::get_task(
 pub async fn TasksService::list_queues(
   self : TasksService,
   parent : String,
-  filter? : String? = None,
-  page_size? : Int? = None,
-  page_token? : String? = None,
+  filter~ : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
 ) -> ListQueuesResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match filter {
     Some(v) => qp.push(("filter", url_encode(v)))
     None => ()
@@ -244,8 +244,8 @@ pub async fn TasksService::list_queues(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -264,11 +264,11 @@ pub async fn TasksService::list_queues(
 pub async fn TasksService::list_tasks(
   self : TasksService,
   parent : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
-  response_view? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
+  response_view~ : String? = None,
 ) -> ListTasksResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -288,8 +288,8 @@ pub async fn TasksService::list_tasks(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -310,10 +310,10 @@ pub async fn TasksService::pause_queue(
   name : String,
   request : PauseQueueRequest,
 ) -> Queue raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
-  let path = "/" + "v2" + "/" + name + "/" + ":pause"
+  let path = "/" + "v2" + "/" + name + ":pause"
   let url = self.base_url + path
   let req = @http.HttpRequest::new(
     url,
@@ -321,7 +321,7 @@ pub async fn TasksService::pause_queue(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -342,10 +342,10 @@ pub async fn TasksService::purge_queue(
   name : String,
   request : PurgeQueueRequest,
 ) -> Queue raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
-  let path = "/" + "v2" + "/" + name + "/" + ":purge"
+  let path = "/" + "v2" + "/" + name + ":purge"
   let url = self.base_url + path
   let req = @http.HttpRequest::new(
     url,
@@ -353,7 +353,7 @@ pub async fn TasksService::purge_queue(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -374,10 +374,10 @@ pub async fn TasksService::resume_queue(
   name : String,
   request : ResumeQueueRequest,
 ) -> Queue raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
-  let path = "/" + "v2" + "/" + name + "/" + ":resume"
+  let path = "/" + "v2" + "/" + name + ":resume"
   let url = self.base_url + path
   let req = @http.HttpRequest::new(
     url,
@@ -385,7 +385,7 @@ pub async fn TasksService::resume_queue(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -406,10 +406,10 @@ pub async fn TasksService::run_task(
   name : String,
   request : RunTaskRequest,
 ) -> Task raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
-  let path = "/" + "v2" + "/" + name + "/" + ":run"
+  let path = "/" + "v2" + "/" + name + ":run"
   let url = self.base_url + path
   let req = @http.HttpRequest::new(
     url,
@@ -417,7 +417,7 @@ pub async fn TasksService::run_task(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -437,11 +437,11 @@ pub async fn TasksService::set_iam_policy(
   self : TasksService,
   resource : String,
 ) -> Json raise @http.HttpError {
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
-  let path = "/" + "v2" + "/" + resource + "/" + ":setIamPolicy"
+  let path = "/" + "v2" + "/" + resource + ":setIamPolicy"
   let url = self.base_url + path
   let req = @http.HttpRequest::new(
     url,
@@ -449,7 +449,7 @@ pub async fn TasksService::set_iam_policy(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -469,11 +469,11 @@ pub async fn TasksService::test_iam_permissions(
   self : TasksService,
   resource : String,
 ) -> Json raise @http.HttpError {
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
-  let path = "/" + "v2" + "/" + resource + "/" + ":testIamPermissions"
+  let path = "/" + "v2" + "/" + resource + ":testIamPermissions"
   let url = self.base_url + path
   let req = @http.HttpRequest::new(
     url,
@@ -481,7 +481,7 @@ pub async fn TasksService::test_iam_permissions(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -501,16 +501,16 @@ pub async fn TasksService::update_queue(
   self : TasksService,
   queue_name : String,
   request : Queue,
-  update_mask? : String? = None,
+  update_mask~ : String? = None,
 ) -> Queue raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match update_mask {
     Some(v) => qp.push(("updateMask", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v2" + "/" + queue_name
   let url = if qs.is_empty() {
@@ -524,7 +524,7 @@ pub async fn TasksService::update_queue(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,

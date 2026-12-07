@@ -2,6 +2,7 @@
 package "ryota0624/googleapis/generated/monitoring"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "ryota0624/googleapis/core",
   "ryota0624/googleapis/http",
@@ -12,86 +13,100 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Aggregation {
   alignment_period : String?
   per_series_aligner : String?
   cross_series_reducer : String?
   group_by_fields : Array[String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AlertPolicy {
   name : String?
   display_name : String?
   documentation : Documentation?
-  user_labels : Array[UserLabelsEntry]?
+  user_labels : Map[String, String]?
   conditions : Array[Condition]?
   combiner : String?
   enabled : Bool?
-  validity : Json?
+  validity : @json.Json?
   notification_channels : Array[String]?
   creation_record : MutationRecord?
   mutation_record : MutationRecord?
   alert_strategy : AlertStrategy?
   severity : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AlertStrategy {
   notification_rate_limit : NotificationRateLimit?
   notification_prompts : Array[String]?
   auto_close : String?
   notification_channel_strategy : Array[NotificationChannelStrategy]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AppEngine {
   module_id : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AvailabilityCriteria {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BasicAuthentication {
   username : String?
   password : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BasicService {
   service_type : String?
-  service_labels : Array[ServiceLabelsEntry]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  service_labels : Map[String, String]?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BasicSli {
   method_ : Array[String]?
   location : Array[String]?
   version : Array[String]?
   availability : AvailabilityCriteria?
   latency : LatencyCriteria?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BooleanTest {
   column : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CloudEndpoints {
   service : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CloudFunctionV2Target {
   name : String?
-  cloud_run_revision : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  cloud_run_revision : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CloudRun {
   service_name : String?
   location : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ClusterIstio {
   location : String?
   cluster_name : String?
   service_namespace : String?
   service_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Condition {
   name : String?
   display_name : String?
@@ -101,207 +116,249 @@ pub(all) struct Condition {
   condition_monitoring_query_language : MonitoringQueryLanguageCondition?
   condition_prometheus_query_language : PrometheusQueryLanguageCondition?
   condition_sql : SqlCondition?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ContentMatcher {
   content : String?
   matcher : String?
   json_path_matcher : JsonPathMatcher?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateAlertPolicyRequest {
   name : String?
   alert_policy : AlertPolicy?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateGroupRequest {
   name : String?
   group : Group?
   validate_only : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateMetricDescriptorRequest {
   name : String?
-  metric_descriptor : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  metric_descriptor : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateNotificationChannelRequest {
   name : String?
   notification_channel : NotificationChannel?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateServiceLevelObjectiveRequest {
   parent : String?
   service_level_objective_id : String?
   service_level_objective : ServiceLevelObjective?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateServiceRequest {
   parent : String?
   service_id : String?
   service : Service?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateSnoozeRequest {
   parent : String?
   snooze : Snooze?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateTimeSeriesError {
   time_series : TimeSeries?
-  status : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  status : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateTimeSeriesRequest {
   name : String?
   time_series : Array[TimeSeries]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateTimeSeriesSummary {
-  total_point_count : Int?
-  success_point_count : Int?
+  total_point_count : Int32?
+  success_point_count : Int32?
   errors : Array[Error_]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateUptimeCheckConfigRequest {
   parent : String?
   uptime_check_config : UptimeCheckConfig?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Criteria {
   policies : Array[String]?
   filter : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Custom {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Daily {
-  periodicity : Int?
-  execution_time : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  periodicity : Int32?
+  execution_time : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteAlertPolicyRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteGroupRequest {
   name : String?
   recursive : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteMetricDescriptorRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteNotificationChannelRequest {
   name : String?
   force : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteServiceLevelObjectiveRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteServiceRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteUptimeCheckConfigRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DistributionCut {
   distribution_filter : String?
   range : Range?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Documentation {
   content : String?
   mime_type : String?
   subject : String?
   links : Array[Link]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DroppedLabels {
-  label : Array[LabelEntry]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  label : Map[String, String]?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Error_ {
-  status : Json?
-  point_count : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  status : @json.Json?
+  point_count : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ForecastOptions {
   forecast_horizon : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetAlertPolicyRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetGroupRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetMetricDescriptorRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetMonitoredResourceDescriptorRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetNotificationChannelDescriptorRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetNotificationChannelRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetNotificationChannelVerificationCodeRequest {
   name : String?
   expire_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetNotificationChannelVerificationCodeResponse {
   code : String?
   expire_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetServiceLevelObjectiveRequest {
   name : String?
   view : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetServiceRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetSnoozeRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetUptimeCheckConfigRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GkeNamespace {
   project_id : String?
   location : String?
   cluster_name : String?
   namespace_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GkeService {
   project_id : String?
   location : String?
   cluster_name : String?
   namespace_name : String?
   service_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GkeWorkload {
   project_id : String?
   location : String?
@@ -309,34 +366,32 @@ pub(all) struct GkeWorkload {
   namespace_name : String?
   top_level_controller_type : String?
   top_level_controller_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Group {
   name : String?
   display_name : String?
   parent_name : String?
   filter : String?
   is_cluster : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct HeadersEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Hourly {
-  periodicity : Int?
-  minute_offset : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  periodicity : Int32?
+  minute_offset : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct HttpCheck {
   request_method : String?
   use_ssl : Bool?
   path : String?
-  port : Int?
+  port : Int32?
   auth_info : BasicAuthentication?
   mask_headers : Bool?
-  headers : Array[HeadersEntry]?
+  headers : Map[String, String]?
   content_type : String?
   custom_content_type : String?
   validate_ssl : Bool?
@@ -344,8 +399,9 @@ pub(all) struct HttpCheck {
   accepted_response_status_codes : Array[ResponseStatusCode]?
   ping_config : PingConfig?
   service_agent_authentication : ServiceAgentAuthentication?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct InternalChecker {
   name : String?
   display_name : String?
@@ -353,178 +409,189 @@ pub(all) struct InternalChecker {
   gcp_zone : String?
   peer_project_id : String?
   state : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct IstioCanonicalService {
   mesh_uid : String?
   canonical_service_namespace : String?
   canonical_service : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct JsonPathMatcher {
   json_path : String?
   json_matcher : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct LabelEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
-pub(all) struct LabelExtractorsEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LabelValue {
   bool_value : Bool?
   int64_value : String?
   string_value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct LabelsEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LatencyCriteria {
   threshold : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Link {
   display_name : String?
   url : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListAlertPoliciesRequest {
   name : String?
   filter : String?
   order_by : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListAlertPoliciesResponse {
   alert_policies : Array[AlertPolicy]?
   next_page_token : String?
-  total_size : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  total_size : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListGroupMembersRequest {
   name : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
   filter : String?
   interval : TimeInterval?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListGroupMembersResponse {
-  members : Array[Json]?
+  members : Array[@json.Json]?
   next_page_token : String?
-  total_size : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  total_size : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListGroupsRequest {
   name : String?
   children_of_group : String?
   ancestors_of_group : String?
   descendants_of_group : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListGroupsResponse {
   group : Array[Group]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListMetricDescriptorsRequest {
   name : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
   active_only : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListMetricDescriptorsResponse {
-  metric_descriptors : Array[Json]?
+  metric_descriptors : Array[@json.Json]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListMonitoredResourceDescriptorsRequest {
   name : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListMonitoredResourceDescriptorsResponse {
-  resource_descriptors : Array[Json]?
+  resource_descriptors : Array[@json.Json]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListNotificationChannelDescriptorsRequest {
   name : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListNotificationChannelDescriptorsResponse {
   channel_descriptors : Array[NotificationChannelDescriptor]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListNotificationChannelsRequest {
   name : String?
   filter : String?
   order_by : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListNotificationChannelsResponse {
   notification_channels : Array[NotificationChannel]?
   next_page_token : String?
-  total_size : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  total_size : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListServiceLevelObjectivesRequest {
   parent : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
   view : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListServiceLevelObjectivesResponse {
   service_level_objectives : Array[ServiceLevelObjective]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListServicesRequest {
   parent : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListServicesResponse {
   services : Array[Service]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSnoozesRequest {
   parent : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSnoozesResponse {
   snoozes : Array[Snooze]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListTimeSeriesRequest {
   name : String?
   filter : String?
@@ -533,63 +600,73 @@ pub(all) struct ListTimeSeriesRequest {
   secondary_aggregation : Aggregation?
   order_by : String?
   view : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListTimeSeriesResponse {
   time_series : Array[TimeSeries]?
   next_page_token : String?
-  execution_errors : Array[Json]?
+  execution_errors : Array[@json.Json]?
   unit : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListUptimeCheckConfigsRequest {
   parent : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListUptimeCheckConfigsResponse {
   uptime_check_configs : Array[UptimeCheckConfig]?
   next_page_token : String?
-  total_size : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  total_size : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListUptimeCheckIpsRequest {
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListUptimeCheckIpsResponse {
   uptime_check_ips : Array[UptimeCheckIp]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogMatch {
   filter : String?
-  label_extractors : Array[LabelExtractorsEntry]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  label_extractors : Map[String, String]?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct MeshIstio {
   mesh_uid : String?
   service_namespace : String?
   service_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct MetricAbsence {
   filter : String?
   aggregations : Array[Aggregation]?
   duration : String?
   trigger : Trigger?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct MetricRange {
   time_series : String?
   range : Range?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct MetricThreshold {
   filter : String?
   aggregations : Array[Aggregation]?
@@ -601,155 +678,225 @@ pub(all) struct MetricThreshold {
   duration : String?
   trigger : Trigger?
   evaluation_missing_data : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Minutes {
-  periodicity : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  periodicity : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct MonitoringQueryLanguageCondition {
   query : String?
   duration : String?
   trigger : Trigger?
   evaluation_missing_data : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 pub struct MonitoringService {
   base_url : String
   client : @core.GoogleClient
 }
 pub async fn MonitoringService::create_alert_policy(Self, String, CreateAlertPolicyRequest) -> AlertPolicy raise @http.HttpError
-pub async fn MonitoringService::delete_alert_policy(Self, String) -> Json raise @http.HttpError
+pub async fn MonitoringService::create_group(Self, String, Group, validate_only? : Bool?) -> Group raise @http.HttpError
+pub async fn MonitoringService::create_metric_descriptor(Self, String, CreateMetricDescriptorRequest) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::create_notification_channel(Self, String, CreateNotificationChannelRequest) -> NotificationChannel raise @http.HttpError
+pub async fn MonitoringService::create_service(Self, String, Service, service_id? : String?) -> Service raise @http.HttpError
+pub async fn MonitoringService::create_service_level_objective(Self, String, CreateServiceLevelObjectiveRequest, service_level_objective_id? : String?) -> ServiceLevelObjective raise @http.HttpError
+pub async fn MonitoringService::create_service_time_series(Self, String, CreateTimeSeriesRequest) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::create_snooze(Self, String, Snooze) -> Snooze raise @http.HttpError
+pub async fn MonitoringService::create_time_series(Self, String, CreateTimeSeriesRequest) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::create_uptime_check_config(Self, String, CreateUptimeCheckConfigRequest) -> UptimeCheckConfig raise @http.HttpError
+pub async fn MonitoringService::delete_alert_policy(Self, String) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::delete_group(Self, String, recursive? : Bool?) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::delete_metric_descriptor(Self, String) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::delete_notification_channel(Self, String, force? : Bool?) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::delete_service(Self, String) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::delete_service_level_objective(Self, String) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::delete_uptime_check_config(Self, String) -> @json.Json raise @http.HttpError
 pub async fn MonitoringService::get_alert_policy(Self, String) -> AlertPolicy raise @http.HttpError
-pub async fn MonitoringService::list_alert_policies(Self, String, filter? : String?, order_by? : String?, page_size? : Int?, page_token? : String?) -> ListAlertPoliciesResponse raise @http.HttpError
+pub async fn MonitoringService::get_group(Self, String) -> Group raise @http.HttpError
+pub async fn MonitoringService::get_metric_descriptor(Self, String) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::get_monitored_resource_descriptor(Self, String) -> @json.Json raise @http.HttpError
+pub async fn MonitoringService::get_notification_channel(Self, String) -> NotificationChannel raise @http.HttpError
+pub async fn MonitoringService::get_notification_channel_descriptor(Self, String) -> NotificationChannelDescriptor raise @http.HttpError
+pub async fn MonitoringService::get_notification_channel_verification_code(Self, String, GetNotificationChannelVerificationCodeRequest) -> GetNotificationChannelVerificationCodeResponse raise @http.HttpError
+pub async fn MonitoringService::get_service(Self, String) -> Service raise @http.HttpError
+pub async fn MonitoringService::get_service_level_objective(Self, String, view? : String?) -> ServiceLevelObjective raise @http.HttpError
+pub async fn MonitoringService::get_snooze(Self, String) -> Snooze raise @http.HttpError
+pub async fn MonitoringService::get_uptime_check_config(Self, String) -> UptimeCheckConfig raise @http.HttpError
+pub async fn MonitoringService::list_alert_policies(Self, String, filter? : String?, order_by? : String?, page_size? : Int32?, page_token? : String?) -> ListAlertPoliciesResponse raise @http.HttpError
+pub async fn MonitoringService::list_group_members(Self, String, filter? : String?, page_size? : Int32?, page_token? : String?) -> ListGroupMembersResponse raise @http.HttpError
+pub async fn MonitoringService::list_groups(Self, String, ancestors_of_group? : String?, children_of_group? : String?, descendants_of_group? : String?, page_size? : Int32?, page_token? : String?) -> ListGroupsResponse raise @http.HttpError
+pub async fn MonitoringService::list_metric_descriptors(Self, String, active_only? : Bool?, filter? : String?, page_size? : Int32?, page_token? : String?) -> ListMetricDescriptorsResponse raise @http.HttpError
+pub async fn MonitoringService::list_monitored_resource_descriptors(Self, String, filter? : String?, page_size? : Int32?, page_token? : String?) -> ListMonitoredResourceDescriptorsResponse raise @http.HttpError
+pub async fn MonitoringService::list_notification_channel_descriptors(Self, String, page_size? : Int32?, page_token? : String?) -> ListNotificationChannelDescriptorsResponse raise @http.HttpError
+pub async fn MonitoringService::list_notification_channels(Self, String, filter? : String?, order_by? : String?, page_size? : Int32?, page_token? : String?) -> ListNotificationChannelsResponse raise @http.HttpError
+pub async fn MonitoringService::list_service_level_objectives(Self, String, filter? : String?, page_size? : Int32?, page_token? : String?, view? : String?) -> ListServiceLevelObjectivesResponse raise @http.HttpError
+pub async fn MonitoringService::list_services(Self, String, filter? : String?, page_size? : Int32?, page_token? : String?) -> ListServicesResponse raise @http.HttpError
+pub async fn MonitoringService::list_snoozes(Self, String, filter? : String?, page_size? : Int32?, page_token? : String?) -> ListSnoozesResponse raise @http.HttpError
+pub async fn MonitoringService::list_time_series(Self, String, filter? : String?, order_by? : String?, page_size? : Int32?, page_token? : String?, view? : String?) -> ListTimeSeriesResponse raise @http.HttpError
+pub async fn MonitoringService::list_uptime_check_configs(Self, String, filter? : String?, page_size? : Int32?, page_token? : String?) -> ListUptimeCheckConfigsResponse raise @http.HttpError
+pub async fn MonitoringService::list_uptime_check_ips(Self, page_size? : Int32?, page_token? : String?) -> ListUptimeCheckIpsResponse raise @http.HttpError
 pub fn MonitoringService::new(@core.GoogleClient, base_url? : String) -> Self
+pub async fn MonitoringService::query_time_series(Self, String, QueryTimeSeriesRequest) -> QueryTimeSeriesResponse raise @http.HttpError
+pub async fn MonitoringService::send_notification_channel_verification_code(Self, String, SendNotificationChannelVerificationCodeRequest) -> @json.Json raise @http.HttpError
 pub async fn MonitoringService::update_alert_policy(Self, String, UpdateAlertPolicyRequest, update_mask? : String?) -> AlertPolicy raise @http.HttpError
+pub async fn MonitoringService::update_group(Self, String, Group, validate_only? : Bool?) -> Group raise @http.HttpError
+pub async fn MonitoringService::update_notification_channel(Self, String, UpdateNotificationChannelRequest, update_mask? : String?) -> NotificationChannel raise @http.HttpError
+pub async fn MonitoringService::update_service(Self, String, Service, update_mask? : String?) -> Service raise @http.HttpError
+pub async fn MonitoringService::update_service_level_objective(Self, String, UpdateServiceLevelObjectiveRequest, update_mask? : String?) -> ServiceLevelObjective raise @http.HttpError
+pub async fn MonitoringService::update_snooze(Self, String, Snooze, update_mask? : String?) -> Snooze raise @http.HttpError
+pub async fn MonitoringService::update_uptime_check_config(Self, String, UpdateUptimeCheckConfigRequest, update_mask? : String?) -> UptimeCheckConfig raise @http.HttpError
+pub async fn MonitoringService::verify_notification_channel(Self, String, VerifyNotificationChannelRequest) -> NotificationChannel raise @http.HttpError
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct MutationRecord {
   mutate_time : String?
   mutated_by : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct NotificationChannel {
   type_ : String?
   name : String?
   display_name : String?
   description : String?
-  labels : Array[LabelsEntry]?
-  user_labels : Array[UserLabelsEntry]?
+  labels : Map[String, String]?
+  user_labels : Map[String, String]?
   verification_status : String?
   enabled : Bool?
   creation_record : MutationRecord?
   mutation_records : Array[MutationRecord]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct NotificationChannelDescriptor {
   name : String?
   type_ : String?
   display_name : String?
   description : String?
-  labels : Array[Json]?
+  labels : Array[@json.Json]?
   supported_tiers : Array[String]?
   launch_stage : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct NotificationChannelStrategy {
   notification_channel_names : Array[String]?
   renotify_interval : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct NotificationRateLimit {
   period : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PerformanceThreshold {
   performance : RequestBasedSli?
   basic_sli_performance : BasicSli?
   threshold : Double?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PingConfig {
-  pings_count : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  pings_count : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Point {
   interval : TimeInterval?
   value : TypedValue?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PointData {
   values : Array[TypedValue]?
   time_interval : TimeInterval?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Position {
-  line : Int?
-  column : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  line : Int32?
+  column : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PrometheusQueryLanguageCondition {
   query : String?
   duration : String?
   evaluation_interval : String?
-  labels : Array[LabelsEntry]?
+  labels : Map[String, String]?
   rule_group : String?
   alert_rule : String?
   disable_metric_validation : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct QueryError {
   locator : TextLocator?
   message : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct QueryErrorList {
   errors : Array[QueryError]?
   error_summary : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct QueryTimeSeriesRequest {
   name : String?
   query : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct QueryTimeSeriesResponse {
   time_series_descriptor : TimeSeriesDescriptor?
   time_series_data : Array[TimeSeriesData]?
   next_page_token : String?
-  partial_errors : Array[Json]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  partial_errors : Array[@json.Json]?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Range {
   min : Double?
   max : Double?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RequestBasedSli {
   good_total_ratio : TimeSeriesRatio?
   distribution_cut : DistributionCut?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ResourceGroup {
   group_id : String?
   resource_type : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ResponseStatusCode {
-  status_value : Int?
+  status_value : Int32?
   status_class : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RowCountTest {
   comparison : String?
   threshold : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SendNotificationChannelVerificationCodeRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Service {
   name : String?
   display_name : String?
@@ -765,24 +912,22 @@ pub(all) struct Service {
   gke_service : GkeService?
   basic_service : BasicService?
   telemetry : Telemetry?
-  user_labels : Array[UserLabelsEntry]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  user_labels : Map[String, String]?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ServiceAgentAuthentication {
   type_ : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct ServiceLabelsEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ServiceLevelIndicator {
   basic_sli : BasicSli?
   request_based : RequestBasedSli?
   windows_based : WindowsBasedSli?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ServiceLevelObjective {
   name : String?
   display_name : String?
@@ -790,20 +935,23 @@ pub(all) struct ServiceLevelObjective {
   goal : Double?
   rolling_period : String?
   calendar_period : String?
-  user_labels : Array[UserLabelsEntry]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  user_labels : Map[String, String]?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Snooze {
   name : String?
   criteria : Criteria?
   interval : TimeInterval?
   display_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SpanContext {
   span_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SqlCondition {
   query : String?
   minutes : Minutes?
@@ -811,113 +959,132 @@ pub(all) struct SqlCondition {
   daily : Daily?
   row_count_test : RowCountTest?
   boolean_test : BooleanTest?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SyntheticMonitorTarget {
   cloud_function_v2 : CloudFunctionV2Target?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TcpCheck {
-  port : Int?
+  port : Int32?
   ping_config : PingConfig?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Telemetry {
   resource_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TextLocator {
   source : String?
   start_position : Position?
   end_position : Position?
   nested_locator : TextLocator?
   nesting_reason : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TimeInterval {
   end_time : String?
   start_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TimeSeries {
-  metric : Json?
-  resource : Json?
-  metadata : Json?
+  metric : @json.Json?
+  resource : @json.Json?
+  metadata : @json.Json?
   metric_kind : String?
   value_type : String?
   points : Array[Point]?
   unit : String?
   description : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TimeSeriesData {
   label_values : Array[LabelValue]?
   point_data : Array[PointData]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TimeSeriesDescriptor {
-  label_descriptors : Array[Json]?
+  label_descriptors : Array[@json.Json]?
   point_descriptors : Array[ValueDescriptor]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TimeSeriesRatio {
   good_service_filter : String?
   bad_service_filter : String?
   total_service_filter : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Trigger {
-  count : Int?
+  count : Int32?
   percent : Double?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TypedValue {
   bool_value : Bool?
   int64_value : String?
   double_value : Double?
   string_value : String?
-  distribution_value : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  distribution_value : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateAlertPolicyRequest {
   update_mask : String?
   alert_policy : AlertPolicy?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateGroupRequest {
   group : Group?
   validate_only : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateNotificationChannelRequest {
   update_mask : String?
   notification_channel : NotificationChannel?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateServiceLevelObjectiveRequest {
   service_level_objective : ServiceLevelObjective?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateServiceRequest {
   service : Service?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateSnoozeRequest {
   snooze : Snooze?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateUptimeCheckConfigRequest {
   update_mask : String?
   uptime_check_config : UptimeCheckConfig?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UptimeCheckConfig {
   name : String?
   display_name : String?
-  monitored_resource : Json?
+  monitored_resource : @json.Json?
   resource_group : ResourceGroup?
   synthetic_monitor : SyntheticMonitorTarget?
   http_check : HttpCheck?
@@ -929,41 +1096,39 @@ pub(all) struct UptimeCheckConfig {
   selected_regions : Array[String]?
   is_internal : Bool?
   internal_checkers : Array[InternalChecker]?
-  user_labels : Array[UserLabelsEntry]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  user_labels : Map[String, String]?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UptimeCheckIp {
   region : String?
   location : String?
   ip_address : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct UserLabelsEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ValueDescriptor {
   key : String?
   value_type : String?
   metric_kind : String?
   unit : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct VerifyNotificationChannelRequest {
   name : String?
   code : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct WindowsBasedSli {
   good_bad_metric_filter : String?
   good_total_ratio_threshold : PerformanceThreshold?
   metric_mean_in_range : MetricRange?
   metric_sum_in_range : MetricRange?
   window_period : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

@@ -2,6 +2,7 @@
 package "ryota0624/googleapis/generated/bigquery"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "ryota0624/googleapis/core",
   "ryota0624/googleapis/http",
@@ -12,146 +13,173 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AppendResult {
-  offset : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  offset : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AppendRowsRequest {
   write_stream : String?
-  offset : Json?
+  offset : @json.Json?
   proto_rows : ProtoData?
   arrow_rows : ArrowData?
   trace_id : String?
-  missing_value_interpretations : Array[MissingValueInterpretationsEntry]?
+  missing_value_interpretations : Map[String, String]?
   default_missing_value_interpretation : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AppendRowsResponse {
   append_result : AppendResult?
-  error : Json?
+  error : @json.Json?
   updated_schema : TableSchema?
   row_errors : Array[RowError]?
   write_stream : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ArrowData {
   writer_schema : ArrowSchema?
   rows : ArrowRecordBatch?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ArrowRecordBatch {
   serialized_record_batch : String?
   row_count : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ArrowSchema {
   serialized_schema : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ArrowSerializationOptions {
   buffer_compression : String?
   picos_timestamp_precision : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AvroRows {
   serialized_binary_rows : String?
   row_count : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AvroSchema {
   schema : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AvroSerializationOptions {
   enable_display_name_attribute : Bool?
   picos_timestamp_precision : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BatchCommitWriteStreamsRequest {
   parent : String?
   write_streams : Array[String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BatchCommitWriteStreamsResponse {
   commit_time : String?
   stream_errors : Array[StorageError]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 pub struct Bigquery_storageService {
   base_url : String
   client : @core.GoogleClient
 }
+pub async fn Bigquery_storageService::append_rows(Self, String, AppendRowsRequest) -> Array[AppendRowsResponse] raise @http.HttpError
+pub async fn Bigquery_storageService::batch_commit_write_streams(Self, String, write_streams? : Array[String]?) -> BatchCommitWriteStreamsResponse raise @http.HttpError
 pub async fn Bigquery_storageService::create_read_session(Self, String, CreateReadSessionRequest) -> ReadSession raise @http.HttpError
+pub async fn Bigquery_storageService::create_write_stream(Self, String, CreateWriteStreamRequest) -> WriteStream raise @http.HttpError
+pub async fn Bigquery_storageService::finalize_write_stream(Self, String, FinalizeWriteStreamRequest) -> FinalizeWriteStreamResponse raise @http.HttpError
+pub async fn Bigquery_storageService::flush_rows(Self, String, FlushRowsRequest) -> FlushRowsResponse raise @http.HttpError
+pub async fn Bigquery_storageService::get_write_stream(Self, String, GetWriteStreamRequest) -> WriteStream raise @http.HttpError
 pub fn Bigquery_storageService::new(@core.GoogleClient, base_url? : String) -> Self
 pub async fn Bigquery_storageService::read_rows(Self, String, offset? : String?) -> Array[ReadRowsResponse] raise @http.HttpError
 pub async fn Bigquery_storageService::split_read_stream(Self, String, fraction? : Double?) -> SplitReadStreamResponse raise @http.HttpError
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateReadSessionRequest {
   parent : String?
   read_session : ReadSession?
-  max_stream_count : Int?
-  preferred_min_stream_count : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  max_stream_count : Int32?
+  preferred_min_stream_count : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateWriteStreamRequest {
   parent : String?
   write_stream : WriteStream?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct FieldElementType {
   type_ : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct FinalizeWriteStreamRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct FinalizeWriteStreamResponse {
   row_count : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct FlushRowsRequest {
   write_stream : String?
-  offset : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  offset : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct FlushRowsResponse {
   offset : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetWriteStreamRequest {
   name : String?
   view : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct MissingValueInterpretationsEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Progress {
   at_response_start : Double?
   at_response_end : Double?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ProtoData {
   writer_schema : ProtoSchema?
   rows : ProtoRows?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ProtoRows {
   serialized_rows : Array[String]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ProtoSchema {
-  proto_descriptor : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  proto_descriptor : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ReadRowsRequest {
   read_stream : String?
   offset : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ReadRowsResponse {
   avro_rows : AvroRows?
   arrow_record_batch : ArrowRecordBatch?
@@ -161,8 +189,9 @@ pub(all) struct ReadRowsResponse {
   avro_schema : AvroSchema?
   arrow_schema : ArrowSchema?
   uncompressed_byte_size : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ReadSession {
   name : String?
   expire_time : String?
@@ -177,38 +206,45 @@ pub(all) struct ReadSession {
   estimated_total_physical_file_size : String?
   estimated_row_count : String?
   trace_id : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ReadStream {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RowError {
   index : String?
   code : String?
   message : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SplitReadStreamRequest {
   name : String?
   fraction : Double?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SplitReadStreamResponse {
   primary_stream : ReadStream?
   remainder_stream : ReadStream?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct StorageError {
   code : String?
   entity : String?
   error_message : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct StreamStats {
   progress : Progress?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TableFieldSchema {
   name : String?
   type_ : String?
@@ -219,14 +255,16 @@ pub(all) struct TableFieldSchema {
   precision : String?
   scale : String?
   default_value_expression : String?
-  timestamp_precision : Json?
+  timestamp_precision : @json.Json?
   range_element_type : FieldElementType?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TableModifiers {
   snapshot_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TableReadOptions {
   selected_fields : Array[String]?
   row_restriction : String?
@@ -234,16 +272,19 @@ pub(all) struct TableReadOptions {
   avro_serialization_options : AvroSerializationOptions?
   sample_percentage : Double?
   response_compression_codec : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TableSchema {
   fields : Array[TableFieldSchema]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ThrottleState {
-  throttle_percent : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  throttle_percent : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct WriteStream {
   name : String?
   type_ : String?
@@ -252,9 +293,8 @@ pub(all) struct WriteStream {
   table_schema : TableSchema?
   write_mode : String?
   location : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

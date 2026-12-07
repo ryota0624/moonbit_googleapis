@@ -2,6 +2,7 @@
 package "ryota0624/googleapis/generated/cloudtrace"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "ryota0624/googleapis/core",
   "ryota0624/googleapis/http",
@@ -12,64 +13,68 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Annotation {
   description : TruncatableString?
   attributes : Attributes?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct AttributeMapEntry {
-  key : String?
-  value : AttributeValue?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AttributeValue {
   string_value : TruncatableString?
   int_value : String?
   bool_value : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Attributes {
-  attribute_map : Array[AttributeMapEntry]?
-  dropped_attributes_count : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  attribute_map : Map[String, AttributeValue]?
+  dropped_attributes_count : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BatchWriteSpansRequest {
   name : String?
   spans : Array[Span]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 pub struct CloudtraceService {
   base_url : String
   client : @core.GoogleClient
 }
-pub async fn CloudtraceService::batch_write_spans(Self, String, BatchWriteSpansRequest) -> Json raise @http.HttpError
+pub async fn CloudtraceService::batch_write_spans(Self, String, BatchWriteSpansRequest) -> @json.Json raise @http.HttpError
 pub async fn CloudtraceService::create_span(Self, String, Span) -> Span raise @http.HttpError
 pub fn CloudtraceService::new(@core.GoogleClient, base_url? : String) -> Self
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Link {
   trace_id : String?
   span_id : String?
   type_ : String?
   attributes : Attributes?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Links {
   link : Array[Link]?
-  dropped_links_count : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  dropped_links_count : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct MessageEvent {
   type_ : String?
   id : String?
   uncompressed_size_bytes : String?
   compressed_size_bytes : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Module {
   module_ : TruncatableString?
   build_id : TruncatableString?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Span {
   name : String?
   span_id : String?
@@ -81,12 +86,13 @@ pub(all) struct Span {
   stack_trace : StackTrace?
   time_events : TimeEvents?
   links : Links?
-  status : Json?
+  status : @json.Json?
   same_process_as_parent_span : Bool?
-  child_span_count : Int?
+  child_span_count : Int32?
   span_kind : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct StackFrame {
   function_name : TruncatableString?
   original_function_name : TruncatableString?
@@ -95,36 +101,40 @@ pub(all) struct StackFrame {
   column_number : String?
   load_module : Module?
   source_version : TruncatableString?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct StackFrames {
   frame : Array[StackFrame]?
-  dropped_frames_count : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  dropped_frames_count : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct StackTrace {
   stack_frames : StackFrames?
   stack_trace_hash_id : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TimeEvent {
   time : String?
   annotation : Annotation?
   message_event : MessageEvent?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TimeEvents {
   time_event : Array[TimeEvent]?
-  dropped_annotations_count : Int?
-  dropped_message_events_count : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  dropped_annotations_count : Int32?
+  dropped_message_events_count : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TruncatableString {
   value : String?
-  truncated_byte_count : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  truncated_byte_count : Int32?
+}
 
 // Type aliases
 
 // Traits
-

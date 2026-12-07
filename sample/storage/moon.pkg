@@ -1,16 +1,17 @@
 import {
-  "moonbitlang/async",
-  "moonbitlang/core/json" @json,
-  "mizchi/x/sys" @sys,
-  "ryota0624/googleapis/core" @core,
-  "ryota0624/googleapis/http" @http,
+  "moonbitlang/core/async",
+  "moonbitlang/core/json",
+  "mizchi/x/sys",
+  "ryota0624/googleapis/core",
+  "ryota0624/googleapis/http",
   "ryota0624/googleapis/generated/storage" @gcs,
 }
 
 warnings = "-0029"
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
   targets: {
     "main.mbt": [ "native", "js" ],
     "main_wasm.mbt": [ "wasm", "wasm-gc" ],

@@ -4,7 +4,7 @@ fn strip_trailing_slashes(s : String) -> String {
   while r.length() > 0 {
     let n = r.length()
     if r[n - 1] == '/' {
-      r = r[:n - 1].to_string()
+      r = r[:n - 1].to_owned()
     } else {
       break
     }
@@ -34,13 +34,13 @@ pub struct GoogleService {
 ///|
 pub fn GoogleService::new(
   access_token : String,
-  base_url? : String? = None,
+  base_url~ : String? = None,
 ) -> GoogleService {
   let base = match base_url {
     Some(u) => u
     None => "https://www.googleapis.com"
   }
-  GoogleService::{ base_url: base, access_token }
+  GoogleService::{ base_url: base, access_token, }
 }
 
 ///|
@@ -48,8 +48,8 @@ pub async fn GoogleService::execute(
   self : GoogleService,
   path : String,
   method_ : @http.HttpMethod,
-  body? : String? = None,
-  extra_headers? : Map[String, String]? = None,
+  body~ : String? = None,
+  extra_headers~ : Map[String, String]? = None,
 ) -> @http.HttpResponse raise GoogleApiError {
   let token = self.access_token
   let gc = GoogleClient::new(fn() { token })

@@ -1,14 +1,15 @@
 import {
-  "moonbitlang/async",
-  "moonbitlang/core/json" @json,
-  "mizchi/x/fs" @fs,
-  "mizchi/x/sys" @sys,
+  "moonbitlang/core/async",
+  "moonbitlang/core/json",
+  "mizchi/x/fs",
+  "mizchi/x/sys",
 }
 
 warnings = "-0029"
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
   targets: {
     "main.mbt": [ "native", "js" ],
     "main_wasm.mbt": [ "wasm", "wasm-gc" ],

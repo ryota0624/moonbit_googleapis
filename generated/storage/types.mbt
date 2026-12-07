@@ -1,5 +1,6 @@
 ///|
 /// Schema Bucket
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Bucket {
   acl : Array[BucketAccessControl]?
   billing : Json?
@@ -39,27 +40,19 @@ pub(all) struct Bucket {
   website : Json?
   satisfies_p_z_s : Bool?
   satisfies_p_z_i : Bool?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AdvanceRelocateBucketOperationRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AdvanceRelocateBucketOperationRequest {
   ttl : String?
   expire_time : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AnywhereCache
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AnywhereCache {
   kind : String?
   id : String?
@@ -74,28 +67,49 @@ pub(all) struct AnywhereCache {
   admission_policy : String?
   pending_update : Bool?
   ingest_on_write : Bool?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AnywhereCaches
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AnywhereCaches {
   kind : String?
   next_page_token : String?
   items : Array[AnywhereCache]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
+
+///|
+/// Schema RapidCache
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
+pub(all) struct RapidCache {
+  kind : String?
+  id : String?
+  self_link : String?
+  bucket : String?
+  rapid_cache_id : String?
+  zone : String?
+  state : String?
+  create_time : String?
+  update_time : String?
+  ttl : String?
+  admission_policy : String?
+  pending_update : Bool?
+  ingest_on_write : Bool?
+  cache_type : String?
+}
+
+///|
+/// Schema RapidCaches
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
+pub(all) struct RapidCaches {
+  kind : String?
+  next_page_token : String?
+  items : Array[RapidCache]?
+}
 
 ///|
 /// Schema BucketAccessControl
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct BucketAccessControl {
   bucket : String?
   domain : String?
@@ -108,27 +122,19 @@ pub(all) struct BucketAccessControl {
   project_team : Json?
   role : String?
   self_link : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema BucketAccessControls
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct BucketAccessControls {
   items : Array[BucketAccessControl]?
   kind : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema BucketStorageLayout
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct BucketStorageLayout {
   bucket : String?
   custom_placement_config : Json?
@@ -136,66 +142,32 @@ pub(all) struct BucketStorageLayout {
   kind : String?
   location : String?
   location_type : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  rapid_cache_info : Json?
+}
 
 ///|
 /// Schema Buckets
+#derive(Eq, Debug, FromJson(rename_fields="camelCase", fields(unreachable_(rename="unreachable"))), ToJson(rename_fields="camelCase", fields(unreachable_(rename="unreachable"))))
 pub(all) struct Buckets {
   items : Array[Bucket]?
   kind : String?
   next_page_token : String?
   unreachable_ : Array[String]?
-} derive (
-  Eq,
-  Show,
-  FromJson(
-    rename_fields="camelCase",
-    fields(unreachable_(rename="unreachable")),
-  ),
-  ToJson(rename_fields="camelCase", fields(unreachable_(rename="unreachable"))),
-)
-
-///|
-/// Schema Channel
-pub(all) struct Channel {
-  address : String?
-  expiration : String?
-  id : String?
-  kind : String?
-  params : Json?
-  payload : Bool?
-  resource_id : String?
-  resource_uri : String?
-  token : String?
-  type_ : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase", fields(type_(rename="type"))),
-  ToJson(rename_fields="camelCase", fields(type_(rename="type"))),
-)
+}
 
 ///|
 /// Schema ComposeRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ComposeRequest {
   destination : Object?
   kind : String?
   source_objects : Array[Json]?
   delete_source_objects : Bool?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Folder
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Folder {
   bucket : String?
   id : String?
@@ -206,42 +178,30 @@ pub(all) struct Folder {
   create_time : String?
   update_time : String?
   pending_rename_info : Json?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Folders
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Folders {
   items : Array[Folder]?
   kind : String?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Expr
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Expr {
   description : String?
   expression : String?
   location : String?
   title : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GoogleLongrunningOperation
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GoogleLongrunningOperation {
   done : Bool?
   error : GoogleRpcStatus?
@@ -250,54 +210,38 @@ pub(all) struct GoogleLongrunningOperation {
   response : Json?
   self_link : String?
   kind : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GoogleLongrunningListOperationsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GoogleLongrunningListOperationsResponse {
   next_page_token : String?
   operations : Array[GoogleLongrunningOperation]?
   kind : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GoogleRpcStatus
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GoogleRpcStatus {
-  code : Int?
+  code : Int32?
   details : Array[Json]?
   message : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema HmacKey
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct HmacKey {
   kind : String?
   metadata : HmacKeyMetadata?
   secret : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema HmacKeyMetadata
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct HmacKeyMetadata {
   access_id : String?
   etag : String?
@@ -309,28 +253,20 @@ pub(all) struct HmacKeyMetadata {
   state : String?
   time_created : String?
   updated : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema HmacKeysMetadata
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct HmacKeysMetadata {
   items : Array[HmacKeyMetadata]?
   kind : String?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ManagedFolder
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ManagedFolder {
   bucket : String?
   id : String?
@@ -340,28 +276,36 @@ pub(all) struct ManagedFolder {
   self_link : String?
   create_time : String?
   update_time : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  rapid_cache_config : RapidCacheConfig?
+}
+
+///|
+/// Schema RapidCacheConfig
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
+pub(all) struct RapidCacheConfig {
+  policies : Json?
+}
+
+///|
+/// Schema RapidCachePolicy
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
+pub(all) struct RapidCachePolicy {
+  rapid_cache_id : String?
+  ingest_on_write : String?
+}
 
 ///|
 /// Schema ManagedFolders
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ManagedFolders {
   items : Array[ManagedFolder]?
   kind : String?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Notification
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Notification {
   custom_attributes : Json?
   etag : String?
@@ -372,32 +316,24 @@ pub(all) struct Notification {
   payload_format : String?
   self_link : String?
   topic : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Notifications
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Notifications {
   items : Array[Notification]?
   kind : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Object
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Object {
   acl : Array[ObjectAccessControl]?
   bucket : String?
   cache_control : String?
-  component_count : Int?
+  component_count : Int32?
   content_disposition : String?
   content_encoding : String?
   content_language : String?
@@ -432,15 +368,12 @@ pub(all) struct Object {
   hard_delete_time : String?
   time_storage_class_updated : String?
   updated : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  zonal_availability_info : Json?
+}
 
 ///|
 /// Schema ObjectAccessControl
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ObjectAccessControl {
   bucket : String?
   domain : String?
@@ -455,83 +388,60 @@ pub(all) struct ObjectAccessControl {
   project_team : Json?
   role : String?
   self_link : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ObjectAccessControls
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ObjectAccessControls {
   items : Array[ObjectAccessControl]?
   kind : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ObjectCustomContextPayload
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ObjectCustomContextPayload {
   value : String?
   create_time : String?
   update_time : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  extended_data_type_url : String?
+}
 
 ///|
 /// Schema Objects
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Objects {
   items : Array[Object]?
   kind : String?
   next_page_token : String?
   prefixes : Array[String]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Policy
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Policy {
   bindings : Array[Json]?
   etag : String?
   kind : String?
   resource_id : String?
-  version : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  version : Int32?
+}
 
 ///|
 /// Schema RelocateBucketRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct RelocateBucketRequest {
   destination_location : String?
   destination_custom_placement_config : Json?
   validate_only : Bool?
   destination_kms_key_name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema RewriteResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct RewriteResponse {
   done : Bool?
   kind : String?
@@ -539,39 +449,27 @@ pub(all) struct RewriteResponse {
   resource : Object?
   rewrite_token : String?
   total_bytes_rewritten : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ServiceAccount
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ServiceAccount {
   email_address : String?
   kind : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TestIamPermissionsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TestIamPermissionsResponse {
   kind : String?
   permissions : Array[String]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema BulkRestoreObjectsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct BulkRestoreObjectsRequest {
   allow_overwrite : Bool?
   soft_deleted_after_time : String?
@@ -580,9 +478,17 @@ pub(all) struct BulkRestoreObjectsRequest {
   copy_source_acl : Bool?
   created_after_time : String?
   created_before_time : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
+
+///|
+/// Schema ObjectFullContext
+#derive(Eq, Debug, FromJson(rename_fields="camelCase", fields(type_(rename="type"))), ToJson(rename_fields="camelCase", fields(type_(rename="type"))))
+pub(all) struct ObjectFullContext {
+  kind : String?
+  type_ : String?
+  key : String?
+  value : String?
+  create_time : String?
+  update_time : String?
+  extended_data : Json?
+}
