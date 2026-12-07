@@ -12,7 +12,7 @@
 
 ## アプローチ
 - `moon fmt` で `moon.mod` / `moon.pkg` へ移行
-- 依存を `mizchi/x@0.8.1`, `ryota0624/moonbit_test_containers@0.0.6` へ更新し、
+- 依存を `mizchi/x@0.8.1`, `ryota0624/moonbit_test_containers@0.0.7` へ更新し、
   `moonbitlang/async` は `moonbitlang/core/async` に置き換え
 - 非昇格トレイトメソッドは `@json.ToJson::to_json(x)` などトレイト修飾呼び出しに変更
 - codegen テンプレートを修正し、全 API を `.github/workflows/generate.yml` と同じ手順で再生成

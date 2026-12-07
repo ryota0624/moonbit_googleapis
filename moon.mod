@@ -4,7 +4,7 @@ version = "0.4.1"
 
 import {
   "mizchi/x@0.8.1",
-  "ryota0624/moonbit_test_containers@0.0.6",
+  "ryota0624/moonbit_test_containers@0.0.7",
 }
 
 readme = "README.mbt.md"
