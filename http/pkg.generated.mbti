@@ -24,13 +24,14 @@ pub struct DefaultHttpClient {
 pub fn DefaultHttpClient::new() -> Self
 pub impl HttpClient for DefaultHttpClient
 
+#derive(Eq, @debug.Debug)
 pub(all) enum HttpMethod {
   GET
   POST
   PUT
   DELETE
   PATCH
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for HttpMethod
 
 pub(all) struct HttpRequest {
@@ -42,16 +43,15 @@ pub(all) struct HttpRequest {
 pub fn HttpRequest::new(String, HttpMethod, Map[String, String], body? : String?) -> Self
 
 pub(all) struct HttpResponse {
-  status_code : Int
+  status_code : Int32
   headers : Map[String, String]
   body : String
 }
-pub fn HttpResponse::new(Int, Map[String, String], String) -> Self
+pub fn HttpResponse::new(Int32, Map[String, String], String) -> Self
 
 // Type aliases
 
 // Traits
 pub(open) trait HttpClient {
-  async request(Self, HttpRequest) -> HttpResponse raise HttpError
+  async fn request(Self, HttpRequest) -> HttpResponse raise HttpError
 }
-

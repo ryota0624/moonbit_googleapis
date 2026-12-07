@@ -4,8 +4,8 @@ struct NoAuthHttpClient {
 }
 
 ///|
-pub impl @http.HttpClient for NoAuthHttpClient with request(self, req) {
-  let headers : Map[String, String] = {}
+pub impl @http.HttpClient for NoAuthHttpClient with fn request(self, req) {
+  let headers : Map[String, String] = Map([])
   for k, v in req.headers {
     if k != "Authorization" {
       headers[k] = v
@@ -17,12 +17,12 @@ pub impl @http.HttpClient for NoAuthHttpClient with request(self, req) {
     headers,
     body: req.body,
   }
-  self.inner.request(req2)
+  @http.HttpClient::request(self.inner, req2)
 }
 
 ///|
 fn make_topic(name : String) -> @gps.Topic {
-  let meta : Map[String, Json] = {}
+  let meta : Map[String, Json] = Map([])
   meta.set("name", Json::string(name))
   (@json.from_json(Json::object(meta)) : @gps.Topic) catch {
     _ => abort("Failed to construct topic request")
@@ -31,7 +31,7 @@ fn make_topic(name : String) -> @gps.Topic {
 
 ///|
 fn make_subscription(name : String, topic : String) -> @gps.Subscription {
-  let meta : Map[String, Json] = {}
+  let meta : Map[String, Json] = Map([])
   meta.set("name", Json::string(name))
   meta.set("topic", Json::string(topic))
   (@json.from_json(Json::object(meta)) : @gps.Subscription) catch {

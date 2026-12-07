@@ -7,13 +7,13 @@ pub struct GoogleClient {
 ///|
 pub fn GoogleClient::new(
   get_token : async () -> String,
-  http? : &@http.HttpClient? = None,
+  http~ : &@http.HttpClient? = None,
 ) -> GoogleClient {
   let http_client = match http {
     Some(c) => c
     None => @http.DefaultHttpClient::new() as &@http.HttpClient
   }
-  GoogleClient::{ http: http_client, get_token }
+  GoogleClient::{ http: http_client, get_token, }
 }
 
 ///|
@@ -35,7 +35,5 @@ pub async fn GoogleClient::request(
     headers,
     body: req.body,
   }
-  self.http.request(req2) catch {
-    e => raise e
-  }
+  self.http.request(req2)
 }

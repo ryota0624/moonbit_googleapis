@@ -1,4 +1,4 @@
 ///|
 pub(open) trait HttpClient {
-  async request(Self, HttpRequest) -> HttpResponse raise HttpError
+  async fn request(Self, HttpRequest) -> HttpResponse raise HttpError
 }

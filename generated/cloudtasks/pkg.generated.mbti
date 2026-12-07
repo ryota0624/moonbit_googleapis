@@ -2,6 +2,7 @@
 package "ryota0624/googleapis/generated/cloudtasks"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "ryota0624/googleapis/core",
   "ryota0624/googleapis/http",
@@ -12,112 +13,126 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AppEngineHttpRequest {
   http_method : String?
   app_engine_routing : AppEngineRouting?
   relative_uri : String?
-  headers : Array[HeadersEntry]?
+  headers : Map[String, String]?
   body : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AppEngineRouting {
   service : String?
   version : String?
   instance : String?
   host : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Attempt {
   schedule_time : String?
   dispatch_time : String?
   response_time : String?
-  response_status : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  response_status : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateQueueRequest {
   parent : String?
   queue : Queue?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateTaskRequest {
   parent : String?
   task : Task?
   response_view : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteQueueRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteTaskRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetQueueRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetTaskRequest {
   name : String?
   response_view : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct HeadersEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct HttpRequest {
   url : String?
   http_method : String?
-  headers : Array[HeadersEntry]?
+  headers : Map[String, String]?
   body : String?
   oauth_token : OAuthToken?
   oidc_token : OidcToken?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListQueuesRequest {
   parent : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListQueuesResponse {
   queues : Array[Queue]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListTasksRequest {
   parent : String?
   response_view : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListTasksResponse {
   tasks : Array[Task]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct OAuthToken {
   service_account_email : String?
   scope : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct OidcToken {
   service_account_email : String?
   audience : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PauseQueueRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PurgeQueueRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Queue {
   name : String?
   app_engine_routing_override : AppEngineRouting?
@@ -126,35 +141,41 @@ pub(all) struct Queue {
   state : String?
   purge_time : String?
   stackdriver_logging_config : StackdriverLoggingConfig?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RateLimits {
   max_dispatches_per_second : Double?
-  max_burst_size : Int?
-  max_concurrent_dispatches : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  max_burst_size : Int32?
+  max_concurrent_dispatches : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ResumeQueueRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RetryConfig {
-  max_attempts : Int?
+  max_attempts : Int32?
   max_retry_duration : String?
   min_backoff : String?
   max_backoff : String?
-  max_doublings : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  max_doublings : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RunTaskRequest {
   name : String?
   response_view : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct StackdriverLoggingConfig {
   sampling_ratio : Double?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Task {
   name : String?
   app_engine_http_request : AppEngineHttpRequest?
@@ -162,12 +183,12 @@ pub(all) struct Task {
   schedule_time : String?
   create_time : String?
   dispatch_deadline : String?
-  dispatch_count : Int?
-  response_count : Int?
+  dispatch_count : Int32?
+  response_count : Int32?
   first_attempt : Attempt?
   last_attempt : Attempt?
   view : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 pub struct TasksService {
   base_url : String
@@ -175,28 +196,28 @@ pub struct TasksService {
 }
 pub async fn TasksService::create_queue(Self, String, Queue) -> Queue raise @http.HttpError
 pub async fn TasksService::create_task(Self, String, CreateTaskRequest) -> Task raise @http.HttpError
-pub async fn TasksService::delete_queue(Self, String) -> Json raise @http.HttpError
-pub async fn TasksService::delete_task(Self, String) -> Json raise @http.HttpError
-pub async fn TasksService::get_iam_policy(Self, String) -> Json raise @http.HttpError
+pub async fn TasksService::delete_queue(Self, String) -> @json.Json raise @http.HttpError
+pub async fn TasksService::delete_task(Self, String) -> @json.Json raise @http.HttpError
+pub async fn TasksService::get_iam_policy(Self, String) -> @json.Json raise @http.HttpError
 pub async fn TasksService::get_queue(Self, String) -> Queue raise @http.HttpError
 pub async fn TasksService::get_task(Self, String, response_view? : String?) -> Task raise @http.HttpError
-pub async fn TasksService::list_queues(Self, String, filter? : String?, page_size? : Int?, page_token? : String?) -> ListQueuesResponse raise @http.HttpError
-pub async fn TasksService::list_tasks(Self, String, page_size? : Int?, page_token? : String?, response_view? : String?) -> ListTasksResponse raise @http.HttpError
+pub async fn TasksService::list_queues(Self, String, filter? : String?, page_size? : Int32?, page_token? : String?) -> ListQueuesResponse raise @http.HttpError
+pub async fn TasksService::list_tasks(Self, String, page_size? : Int32?, page_token? : String?, response_view? : String?) -> ListTasksResponse raise @http.HttpError
 pub fn TasksService::new(@core.GoogleClient, base_url? : String) -> Self
 pub async fn TasksService::pause_queue(Self, String, PauseQueueRequest) -> Queue raise @http.HttpError
 pub async fn TasksService::purge_queue(Self, String, PurgeQueueRequest) -> Queue raise @http.HttpError
 pub async fn TasksService::resume_queue(Self, String, ResumeQueueRequest) -> Queue raise @http.HttpError
 pub async fn TasksService::run_task(Self, String, RunTaskRequest) -> Task raise @http.HttpError
-pub async fn TasksService::set_iam_policy(Self, String) -> Json raise @http.HttpError
-pub async fn TasksService::test_iam_permissions(Self, String) -> Json raise @http.HttpError
+pub async fn TasksService::set_iam_policy(Self, String) -> @json.Json raise @http.HttpError
+pub async fn TasksService::test_iam_permissions(Self, String) -> @json.Json raise @http.HttpError
 pub async fn TasksService::update_queue(Self, String, Queue, update_mask? : String?) -> Queue raise @http.HttpError
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateQueueRequest {
   queue : Queue?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

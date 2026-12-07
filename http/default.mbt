@@ -17,7 +17,7 @@ fn extract_host_url(url : String) -> String {
   if path_start == -1 {
     url
   } else {
-    url[:path_start].to_string()
+    url[:path_start].to_owned()
   }
 }
 
@@ -40,7 +40,7 @@ fn extract_path_from_url(url : String) -> String {
   if path_start == -1 {
     "/"
   } else {
-    url[path_start:].to_string()
+    url[path_start:].to_owned()
   }
 }
 
@@ -57,13 +57,13 @@ fn to_xhttp_method(m : HttpMethod) -> @xhttp.RequestMethod {
 
 ///|
 fn response_from_xhttp(resp : @xhttp.Response, body : String) -> HttpResponse {
-  HttpResponse::{ status_code: resp.code, headers: resp.headers, body }
+  HttpResponse::{ status_code: resp.code, headers: resp.headers, body, }
 }
 
 ///|
 fn read_text_response(
   resp : @xhttp.Response,
-  data : &@io.Data,
+  data : &@data.Data,
 ) -> HttpResponse raise HttpError {
   let body = data.text() catch {
     _ => raise HttpError::NetworkError("invalid response body encoding")
@@ -92,7 +92,7 @@ async fn client_request_with_body(
     None => ""
   }
   if !payload.is_empty() {
-    @io.Writer::write(client, payload) catch {
+    client.write(payload) catch {
       e => {
         client.close()
         raise HttpError::NetworkError(e.to_string())
@@ -111,7 +111,7 @@ async fn client_request_with_body(
       raise HttpError::NetworkError(e.to_string())
     }
   }
-  let data = @io.Reader::read_all(client) catch {
+  let data = client.read_all() catch {
     e => {
       client.close()
       raise HttpError::NetworkError(e.to_string())
@@ -162,10 +162,10 @@ pub struct DefaultHttpClient {}
 
 ///|
 pub fn DefaultHttpClient::new() -> DefaultHttpClient {
-  DefaultHttpClient::{  }
+  DefaultHttpClient::{ }
 }
 
 ///|
-pub impl HttpClient for DefaultHttpClient with request(_self, req) {
+pub impl HttpClient for DefaultHttpClient with fn request(_self, req) {
   default_http_request(req)
 }

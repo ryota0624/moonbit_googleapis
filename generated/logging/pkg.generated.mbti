@@ -2,6 +2,7 @@
 package "ryota0624/googleapis/generated/logging"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "ryota0624/googleapis/core",
   "ryota0624/googleapis/http",
@@ -12,333 +13,379 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BigQueryDataset {
   dataset_id : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BigQueryOptions {
   use_partitioned_tables : Bool?
   uses_timestamp_column_partitioning : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BucketMetadata {
   start_time : String?
   end_time : String?
   state : String?
   create_bucket_request : CreateBucketRequest?
   update_bucket_request : UpdateBucketRequest?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CmekSettings {
   name : String?
   kms_key_name : String?
   kms_key_version_name : String?
   service_account_id : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CopyLogEntriesMetadata {
   start_time : String?
   end_time : String?
   state : String?
   cancellation_requested : Bool?
   request : CopyLogEntriesRequest?
-  progress : Int?
+  progress : Int32?
   writer_identity : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CopyLogEntriesRequest {
   name : String?
   filter : String?
   destination : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CopyLogEntriesResponse {
   log_entries_copied_count : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateBucketRequest {
   parent : String?
   bucket_id : String?
   bucket : LogBucket?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateExclusionRequest {
   parent : String?
   exclusion : LogExclusion?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateLinkRequest {
   parent : String?
   link : Link?
   link_id : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateLogMetricRequest {
   parent : String?
   metric : LogMetric?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateSinkRequest {
   parent : String?
   sink : LogSink?
   unique_writer_identity : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateViewRequest {
   parent : String?
   view_id : String?
   view : LogView?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteBucketRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteExclusionRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteLinkRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteLogMetricRequest {
   metric_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteLogRequest {
   log_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteSinkRequest {
   sink_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteViewRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetBucketRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetCmekSettingsRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetExclusionRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetLinkRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetLogMetricRequest {
   metric_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetSettingsRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetSinkRequest {
   sink_name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetViewRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct IndexConfig {
   field_path : String?
   type_ : String?
   create_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct LabelExtractorsEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
-pub(all) struct LabelsEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Link {
   name : String?
   description : String?
   create_time : String?
   lifecycle_state : String?
   bigquery_dataset : BigQueryDataset?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LinkMetadata {
   start_time : String?
   end_time : String?
   state : String?
   create_link_request : CreateLinkRequest?
   delete_link_request : DeleteLinkRequest?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListBucketsRequest {
   parent : String?
   page_token : String?
-  page_size : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  page_size : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListBucketsResponse {
   buckets : Array[LogBucket]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListExclusionsRequest {
   parent : String?
   page_token : String?
-  page_size : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  page_size : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListExclusionsResponse {
   exclusions : Array[LogExclusion]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListLinksRequest {
   parent : String?
   page_token : String?
-  page_size : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  page_size : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListLinksResponse {
   links : Array[Link]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListLogEntriesRequest {
   resource_names : Array[String]?
   filter : String?
   order_by : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListLogEntriesResponse {
   entries : Array[LogEntry]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListLogMetricsRequest {
   parent : String?
   page_token : String?
-  page_size : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  page_size : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListLogMetricsResponse {
   metrics : Array[LogMetric]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListLogsRequest {
   parent : String?
   resource_names : Array[String]?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListLogsResponse {
   log_names : Array[String]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListMonitoredResourceDescriptorsRequest {
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListMonitoredResourceDescriptorsResponse {
-  resource_descriptors : Array[Json]?
+  resource_descriptors : Array[@json.Json]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSinksRequest {
   parent : String?
   page_token : String?
-  page_size : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  page_size : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListSinksResponse {
   sinks : Array[LogSink]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListViewsRequest {
   parent : String?
   page_token : String?
-  page_size : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  page_size : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListViewsResponse {
   views : Array[LogView]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LocationMetadata {
   log_analytics_enabled : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogBucket {
   name : String?
   description : String?
   create_time : String?
   update_time : String?
-  retention_days : Int?
+  retention_days : Int32?
   locked : Bool?
   lifecycle_state : String?
   analytics_enabled : Bool?
   restricted_fields : Array[String]?
   index_configs : Array[IndexConfig]?
   cmek_settings : CmekSettings?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogEntry {
   log_name : String?
-  resource : Json?
-  proto_payload : Json?
+  resource : @json.Json?
+  proto_payload : @json.Json?
   text_payload : String?
-  json_payload : Json?
+  json_payload : @json.Json?
   timestamp : String?
   receive_timestamp : String?
   severity : String?
   insert_id : String?
-  http_request : Json?
-  labels : Array[LabelsEntry]?
+  http_request : @json.Json?
+  labels : Map[String, String]?
   operation : LogEntryOperation?
   trace : String?
   span_id : String?
   trace_sampled : Bool?
   source_location : LogEntrySourceLocation?
   split : LogSplit?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogEntryErrorsEntry {
-  key : Int?
-  value : Json?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  key : Int32?
+  value : @json.Json?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogEntryOperation {
   id : String?
   producer : String?
   first : Bool?
   last : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogEntrySourceLocation {
   file : String?
   line : String?
   function : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogExclusion {
   name : String?
   description : String?
@@ -346,23 +393,25 @@ pub(all) struct LogExclusion {
   disabled : Bool?
   create_time : String?
   update_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogMetric {
   name : String?
   description : String?
   filter : String?
   bucket_name : String?
   disabled : Bool?
-  metric_descriptor : Json?
+  metric_descriptor : @json.Json?
   value_extractor : String?
-  label_extractors : Array[LabelExtractorsEntry]?
-  bucket_options : Json?
+  label_extractors : Map[String, String]?
+  bucket_options : @json.Json?
   create_time : String?
   update_time : String?
   version : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogSink {
   name : String?
   destination : String?
@@ -376,121 +425,174 @@ pub(all) struct LogSink {
   bigquery_options : BigQueryOptions?
   create_time : String?
   update_time : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogSplit {
   uid : String?
-  index : Int?
-  total_splits : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  index : Int32?
+  total_splits : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LogView {
   name : String?
   description : String?
   create_time : String?
   update_time : String?
   filter : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 pub struct LoggingService {
   base_url : String
   client : @core.GoogleClient
 }
-pub async fn LoggingService::delete_log(Self, String) -> Json raise @http.HttpError
+pub async fn LoggingService::copy_log_entries(Self, CopyLogEntriesRequest) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::create_bucket(Self, String, LogBucket, bucket_id? : String?) -> LogBucket raise @http.HttpError
+pub async fn LoggingService::create_bucket_async(Self, String, LogBucket, bucket_id? : String?) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::create_exclusion(Self, String, LogExclusion) -> LogExclusion raise @http.HttpError
+pub async fn LoggingService::create_link(Self, String, Link, link_id? : String?) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::create_log_metric(Self, String, LogMetric) -> LogMetric raise @http.HttpError
+pub async fn LoggingService::create_sink(Self, String, LogSink, unique_writer_identity? : Bool?) -> LogSink raise @http.HttpError
+pub async fn LoggingService::create_view(Self, String, LogView, view_id? : String?) -> LogView raise @http.HttpError
+pub async fn LoggingService::delete_bucket(Self, String) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::delete_exclusion(Self, String) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::delete_link(Self, String) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::delete_log(Self, String) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::delete_log_metric(Self, String) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::delete_sink(Self, String) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::delete_view(Self, String) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::get_bucket(Self, String) -> LogBucket raise @http.HttpError
+pub async fn LoggingService::get_cmek_settings(Self, String) -> CmekSettings raise @http.HttpError
+pub async fn LoggingService::get_exclusion(Self, String) -> LogExclusion raise @http.HttpError
+pub async fn LoggingService::get_link(Self, String) -> Link raise @http.HttpError
+pub async fn LoggingService::get_log_metric(Self, String) -> LogMetric raise @http.HttpError
+pub async fn LoggingService::get_settings(Self, String) -> Settings raise @http.HttpError
+pub async fn LoggingService::get_sink(Self, String) -> LogSink raise @http.HttpError
+pub async fn LoggingService::get_view(Self, String) -> LogView raise @http.HttpError
+pub async fn LoggingService::list_buckets(Self, String, page_size? : Int32?, page_token? : String?) -> ListBucketsResponse raise @http.HttpError
+pub async fn LoggingService::list_exclusions(Self, String, page_size? : Int32?, page_token? : String?) -> ListExclusionsResponse raise @http.HttpError
+pub async fn LoggingService::list_links(Self, String, page_size? : Int32?, page_token? : String?) -> ListLinksResponse raise @http.HttpError
 pub async fn LoggingService::list_log_entries(Self, ListLogEntriesRequest) -> ListLogEntriesResponse raise @http.HttpError
-pub async fn LoggingService::list_logs(Self, String, page_size? : Int?, page_token? : String?, resource_names? : Array[String]?) -> ListLogsResponse raise @http.HttpError
-pub async fn LoggingService::list_monitored_resource_descriptors(Self, page_size? : Int?, page_token? : String?) -> ListMonitoredResourceDescriptorsResponse raise @http.HttpError
+pub async fn LoggingService::list_log_metrics(Self, String, page_size? : Int32?, page_token? : String?) -> ListLogMetricsResponse raise @http.HttpError
+pub async fn LoggingService::list_logs(Self, String, page_size? : Int32?, page_token? : String?, resource_names? : Array[String]?) -> ListLogsResponse raise @http.HttpError
+pub async fn LoggingService::list_monitored_resource_descriptors(Self, page_size? : Int32?, page_token? : String?) -> ListMonitoredResourceDescriptorsResponse raise @http.HttpError
+pub async fn LoggingService::list_sinks(Self, String, page_size? : Int32?, page_token? : String?) -> ListSinksResponse raise @http.HttpError
+pub async fn LoggingService::list_views(Self, String, page_size? : Int32?, page_token? : String?) -> ListViewsResponse raise @http.HttpError
 pub fn LoggingService::new(@core.GoogleClient, base_url? : String) -> Self
 pub async fn LoggingService::tail_log_entries(Self, TailLogEntriesRequest) -> Array[TailLogEntriesResponse] raise @http.HttpError
+pub async fn LoggingService::undelete_bucket(Self, String, UndeleteBucketRequest) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::update_bucket(Self, String, LogBucket, update_mask? : String?) -> LogBucket raise @http.HttpError
+pub async fn LoggingService::update_bucket_async(Self, String, LogBucket, update_mask? : String?) -> @json.Json raise @http.HttpError
+pub async fn LoggingService::update_cmek_settings(Self, String, UpdateCmekSettingsRequest, update_mask? : String?) -> CmekSettings raise @http.HttpError
+pub async fn LoggingService::update_exclusion(Self, String, LogExclusion, update_mask? : String?) -> LogExclusion raise @http.HttpError
+pub async fn LoggingService::update_log_metric(Self, String, LogMetric) -> LogMetric raise @http.HttpError
+pub async fn LoggingService::update_settings(Self, String, Settings, update_mask? : String?) -> Settings raise @http.HttpError
+pub async fn LoggingService::update_sink(Self, String, LogSink, unique_writer_identity? : Bool?, update_mask? : String?) -> LogSink raise @http.HttpError
+pub async fn LoggingService::update_view(Self, String, LogView, update_mask? : String?) -> LogView raise @http.HttpError
 pub async fn LoggingService::write_log_entries(Self, WriteLogEntriesRequest) -> WriteLogEntriesResponse raise @http.HttpError
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Settings {
   name : String?
   kms_key_name : String?
   kms_service_account_id : String?
   storage_location : String?
   disable_default_sink : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SuppressionInfo {
   reason : String?
-  suppressed_count : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  suppressed_count : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TailLogEntriesRequest {
   resource_names : Array[String]?
   filter : String?
   buffer_window : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TailLogEntriesResponse {
   entries : Array[LogEntry]?
   suppression_info : Array[SuppressionInfo]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UndeleteBucketRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateBucketRequest {
   name : String?
   bucket : LogBucket?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateCmekSettingsRequest {
   name : String?
   cmek_settings : CmekSettings?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateExclusionRequest {
   name : String?
   exclusion : LogExclusion?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateLogMetricRequest {
   metric_name : String?
   metric : LogMetric?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateSettingsRequest {
   name : String?
   settings : Settings?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateSinkRequest {
   sink_name : String?
   sink : LogSink?
   unique_writer_identity : Bool?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateViewRequest {
   name : String?
   view : LogView?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct WriteLogEntriesPartialErrors {
   log_entry_errors : Array[LogEntryErrorsEntry]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct WriteLogEntriesRequest {
   log_name : String?
-  resource : Json?
-  labels : Array[LabelsEntry]?
+  resource : @json.Json?
+  labels : Map[String, String]?
   entries : Array[LogEntry]?
   partial_success : Bool?
   dry_run : Bool?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct WriteLogEntriesResponse {
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

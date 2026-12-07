@@ -1,4 +1,4 @@
 import {
   "mizchi/x/http" @xhttp,
-  "moonbitlang/async/io" @io,
+  "mizchi/x/data",
 }

@@ -21,7 +21,7 @@ fn usage_and_exit() -> Unit {
 fn parse_args(args : Array[String]) -> (String?, String, String?) {
   let mut image_path = "/tmp/googleapis-image.json"
   let mut out_dir : String? = None
-  let positionals : Array[String] = Array::new()
+  let positionals : Array[String] = []
   let mut i = 1
   while i < args.length() {
     if args[i] == "--image" {
@@ -66,7 +66,7 @@ async fn main {
   let json_str = read_text_or_exit(image_path)
   let format = detect_input_format(json_str) catch {
     e => {
-      println("Failed to detect input format: " + e.to_string())
+      println("Failed to detect input format: \{e}")
       @sys.exit(1)
       panic()
     }
@@ -75,7 +75,7 @@ async fn main {
     InputFormat::Discovery =>
       parse_discovery_rest_description(json_str) catch {
         e => {
-          println("Failed to parse Discovery document: " + e.to_string())
+          println("Failed to parse Discovery document: \{e}")
           @sys.exit(1)
           panic()
         }
@@ -93,16 +93,14 @@ async fn main {
       }
       let image = parse_proto_image(json_str) catch {
         e => {
-          println("Failed to parse proto image: " + e.to_string())
+          println("Failed to parse proto image: \{e}")
           @sys.exit(1)
           panic()
         }
       }
       proto_package_to_rest_description(image, pkg) catch {
         e => {
-          println(
-            "Failed to convert proto to RestDescription: " + e.to_string(),
-          )
+          println("Failed to convert proto to RestDescription: \{e}")
           @sys.exit(1)
           panic()
         }

@@ -161,7 +161,7 @@ let client = @core.GoogleClient::new(fn() { get_fresh_token() })
 ## Dependencies
 
 - [`mizchi/x`](https://mooncakes.io/docs/#/mizchi/x/) - HTTP client (native + js)
-- [`moonbitlang/async`](https://mooncakes.io/docs/#/moonbitlang/async/) - Async runtime
+- `moonbitlang/core/async` - Async runtime (bundled with MoonBit core)
 
 ## License
 

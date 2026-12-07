@@ -1,13 +1,15 @@
 import {
-  "moonbitlang/async",
-  "moonbitlang/core/json" @json,
+  "moonbitlang/core/async",
+  "moonbitlang/core/json",
   "ryota0624/moonbit_test_containers" @tc,
-  "ryota0624/googleapis/core" @core,
-  "ryota0624/googleapis/http" @http,
+  "ryota0624/googleapis/core",
+  "ryota0624/googleapis/http",
   "ryota0624/googleapis/generated/storage" @gstorage,
 }
 
 warnings = "-0029"
+
+supported_targets = "native"
 
 options(
   targets: { "e2e_test.mbt": [ "native" ] },

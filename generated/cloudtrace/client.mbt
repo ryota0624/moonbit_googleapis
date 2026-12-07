@@ -11,9 +11,9 @@ pub struct CloudtraceService {
 ///|
 pub fn CloudtraceService::new(
   client : @core.GoogleClient,
-  base_url? : String = "https://cloudtrace.googleapis.com",
+  base_url~ : String = "https://cloudtrace.googleapis.com",
 ) -> CloudtraceService {
-  CloudtraceService::{ base_url, client }
+  CloudtraceService::{ base_url, client, }
 }
 
 ///|
@@ -23,8 +23,8 @@ pub async fn CloudtraceService::batch_write_spans(
   name : String,
   request : BatchWriteSpansRequest,
 ) -> Json raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v2" + "/" + name + "/" + "traces:batchWrite"
   let url = self.base_url + path
@@ -34,7 +34,7 @@ pub async fn CloudtraceService::batch_write_spans(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -55,8 +55,8 @@ pub async fn CloudtraceService::create_span(
   name : String,
   request : Span,
 ) -> Span raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v2" + "/" + name
   let url = self.base_url + path
@@ -66,7 +66,7 @@ pub async fn CloudtraceService::create_span(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,

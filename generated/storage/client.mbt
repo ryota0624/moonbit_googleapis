@@ -11,9 +11,9 @@ pub struct StorageService {
 ///|
 pub fn StorageService::new(
   client : @core.GoogleClient,
-  base_url? : String = "https://storage.googleapis.com/storage/v1",
+  base_url~ : String = "https://storage.googleapis.com/storage/v1",
 ) -> StorageService {
-  StorageService::{ base_url, client }
+  StorageService::{ base_url, client, }
 }
 
 ///| storage.anywhereCaches.disable
@@ -25,9 +25,9 @@ pub async fn StorageService::anywhere_caches_disable(
   bucket : String,
   anywhere_cache_id : String,
 ) -> AnywhereCache raise @http.HttpError {
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -46,7 +46,7 @@ pub async fn StorageService::anywhere_caches_disable(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -78,8 +78,8 @@ pub async fn StorageService::anywhere_caches_get(
     "/" +
     anywhere_cache_id
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -102,8 +102,8 @@ pub async fn StorageService::anywhere_caches_insert(
   bucket : String,
   request : AnywhereCache,
 ) -> GoogleLongrunningOperation raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "anywhereCaches"
   let url = self.base_url + path
@@ -113,7 +113,7 @@ pub async fn StorageService::anywhere_caches_insert(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -134,10 +134,10 @@ pub async fn StorageService::anywhere_caches_insert(
 pub async fn StorageService::anywhere_caches_list(
   self : StorageService,
   bucket : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
 ) -> AnywhereCaches raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -153,52 +153,8 @@ pub async fn StorageService::anywhere_caches_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
-  if resp.status_code >= 400 {
-    raise @http.HttpError::network_message(
-      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
-    )
-  }
-  let json = @json.parse(resp.body) catch {
-    e => raise @http.HttpError::network_message(e.to_string())
-  }
-  @json.from_json(json) catch {
-    e => raise @http.HttpError::network_message(e.to_string())
-  }
-}
-
-///| storage.anywhereCaches.pause
-
-///|
-/// Pauses an Anywhere Cache instance.
-pub async fn StorageService::anywhere_caches_pause(
-  self : StorageService,
-  bucket : String,
-  anywhere_cache_id : String,
-) -> AnywhereCache raise @http.HttpError {
-  let meta : Map[String, Json] = Map::new()
-  let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
-  h.set("Content-Type", "application/json")
-  let path = "/" +
-    "b" +
-    "/" +
-    bucket +
-    "/" +
-    "anywhereCaches" +
-    "/" +
-    anywhere_cache_id +
-    "/" +
-    "pause"
-  let url = self.base_url + path
-  let req = @http.HttpRequest::new(
-    url,
-    @http.HttpMethod::POST,
-    h,
-    body=Some(body),
-  )
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -215,15 +171,15 @@ pub async fn StorageService::anywhere_caches_pause(
 ///| storage.anywhereCaches.resume
 
 ///|
-/// Resumes a paused or disabled Anywhere Cache instance.
+/// Resumes a disabled Anywhere Cache instance.
 pub async fn StorageService::anywhere_caches_resume(
   self : StorageService,
   bucket : String,
   anywhere_cache_id : String,
 ) -> AnywhereCache raise @http.HttpError {
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -242,7 +198,7 @@ pub async fn StorageService::anywhere_caches_resume(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -266,8 +222,8 @@ pub async fn StorageService::anywhere_caches_update(
   anywhere_cache_id : String,
   request : AnywhereCache,
 ) -> GoogleLongrunningOperation raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -284,7 +240,7 @@ pub async fn StorageService::anywhere_caches_update(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -306,9 +262,9 @@ pub async fn StorageService::bucket_access_controls_delete(
   self : StorageService,
   bucket : String,
   entity : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> Json raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -320,8 +276,8 @@ pub async fn StorageService::bucket_access_controls_delete(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -343,9 +299,9 @@ pub async fn StorageService::bucket_access_controls_get(
   self : StorageService,
   bucket : String,
   entity : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> BucketAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -357,8 +313,8 @@ pub async fn StorageService::bucket_access_controls_get(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -380,16 +336,16 @@ pub async fn StorageService::bucket_access_controls_insert(
   self : StorageService,
   bucket : String,
   request : BucketAccessControl,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> BucketAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "acl"
   let url = if qs.is_empty() {
@@ -403,7 +359,7 @@ pub async fn StorageService::bucket_access_controls_insert(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -424,9 +380,9 @@ pub async fn StorageService::bucket_access_controls_insert(
 pub async fn StorageService::bucket_access_controls_list(
   self : StorageService,
   bucket : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> BucketAccessControls raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -438,8 +394,8 @@ pub async fn StorageService::bucket_access_controls_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -462,16 +418,16 @@ pub async fn StorageService::bucket_access_controls_patch(
   bucket : String,
   entity : String,
   request : BucketAccessControl,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> BucketAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "acl" + "/" + entity
   let url = if qs.is_empty() {
@@ -485,7 +441,7 @@ pub async fn StorageService::bucket_access_controls_patch(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -508,16 +464,16 @@ pub async fn StorageService::bucket_access_controls_update(
   bucket : String,
   entity : String,
   request : BucketAccessControl,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> BucketAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "acl" + "/" + entity
   let url = if qs.is_empty() {
@@ -531,7 +487,7 @@ pub async fn StorageService::bucket_access_controls_update(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -552,11 +508,11 @@ pub async fn StorageService::bucket_access_controls_update(
 pub async fn StorageService::buckets_delete(
   self : StorageService,
   bucket : String,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  user_project? : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  user_project~ : String? = None,
 ) -> Json raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_metageneration_match {
     Some(v) => qp.push(("ifMetagenerationMatch", url_encode(v)))
     None => ()
@@ -576,8 +532,8 @@ pub async fn StorageService::buckets_delete(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -598,14 +554,14 @@ pub async fn StorageService::buckets_delete(
 pub async fn StorageService::buckets_get(
   self : StorageService,
   bucket : String,
-  generation? : String? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  projection? : String? = None,
-  soft_deleted? : Bool? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  projection~ : String? = None,
+  soft_deleted~ : Bool? = None,
+  user_project~ : String? = None,
 ) -> Bucket raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -637,8 +593,8 @@ pub async fn StorageService::buckets_get(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -659,10 +615,10 @@ pub async fn StorageService::buckets_get(
 pub async fn StorageService::buckets_get_iam_policy(
   self : StorageService,
   bucket : String,
-  options_requested_policy_version? : Int? = None,
-  user_project? : String? = None,
+  options_requested_policy_version~ : Int32? = None,
+  user_project~ : String? = None,
 ) -> Policy raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match options_requested_policy_version {
     Some(v) => qp.push(("optionsRequestedPolicyVersion", v.to_string()))
     None => ()
@@ -678,8 +634,8 @@ pub async fn StorageService::buckets_get_iam_policy(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -700,9 +656,9 @@ pub async fn StorageService::buckets_get_iam_policy(
 pub async fn StorageService::buckets_get_storage_layout(
   self : StorageService,
   bucket : String,
-  prefix? : String? = None,
+  prefix~ : String? = None,
 ) -> BucketStorageLayout raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match prefix {
     Some(v) => qp.push(("prefix", url_encode(v)))
     None => ()
@@ -714,8 +670,8 @@ pub async fn StorageService::buckets_get_storage_layout(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -736,14 +692,14 @@ pub async fn StorageService::buckets_get_storage_layout(
 pub async fn StorageService::buckets_insert(
   self : StorageService,
   request : Bucket,
-  enable_object_retention? : Bool? = None,
-  predefined_acl? : String? = None,
-  predefined_default_object_acl? : String? = None,
-  project? : String? = None,
-  projection? : String? = None,
-  user_project? : String? = None,
+  enable_object_retention~ : Bool? = None,
+  predefined_acl~ : String? = None,
+  predefined_default_object_acl~ : String? = None,
+  project~ : String? = None,
+  projection~ : String? = None,
+  user_project~ : String? = None,
 ) -> Bucket raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match enable_object_retention {
     Some(v) =>
       qp.push(("enableObjectRetention", if v { "true" } else { "false" }))
@@ -770,8 +726,8 @@ pub async fn StorageService::buckets_insert(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b"
   let url = if qs.is_empty() {
@@ -785,7 +741,7 @@ pub async fn StorageService::buckets_insert(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -805,16 +761,16 @@ pub async fn StorageService::buckets_insert(
 /// Retrieves a list of buckets for a given project.
 pub async fn StorageService::buckets_list(
   self : StorageService,
-  max_results? : Int? = None,
-  page_token? : String? = None,
-  prefix? : String? = None,
-  project? : String? = None,
-  projection? : String? = None,
-  return_partial_success? : Bool? = None,
-  soft_deleted? : Bool? = None,
-  user_project? : String? = None,
+  max_results~ : Int32? = None,
+  page_token~ : String? = None,
+  prefix~ : String? = None,
+  project~ : String? = None,
+  projection~ : String? = None,
+  return_partial_success~ : Bool? = None,
+  soft_deleted~ : Bool? = None,
+  user_project~ : String? = None,
 ) -> Buckets raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match max_results {
     Some(v) => qp.push(("maxResults", v.to_string()))
     None => ()
@@ -855,8 +811,8 @@ pub async fn StorageService::buckets_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -877,10 +833,10 @@ pub async fn StorageService::buckets_list(
 pub async fn StorageService::buckets_lock_retention_policy(
   self : StorageService,
   bucket : String,
-  if_metageneration_match? : String? = None,
-  user_project? : String? = None,
+  if_metageneration_match~ : String? = None,
+  user_project~ : String? = None,
 ) -> Bucket raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_metageneration_match {
     Some(v) => qp.push(("ifMetagenerationMatch", url_encode(v)))
     None => ()
@@ -890,9 +846,9 @@ pub async fn StorageService::buckets_lock_retention_policy(
     None => ()
   }
   let qs = build_query_string(qp)
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "lockRetentionPolicy"
   let url = if qs.is_empty() {
@@ -906,7 +862,7 @@ pub async fn StorageService::buckets_lock_retention_policy(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -928,14 +884,14 @@ pub async fn StorageService::buckets_patch(
   self : StorageService,
   bucket : String,
   request : Bucket,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  predefined_acl? : String? = None,
-  predefined_default_object_acl? : String? = None,
-  projection? : String? = None,
-  user_project? : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  predefined_acl~ : String? = None,
+  predefined_default_object_acl~ : String? = None,
+  projection~ : String? = None,
+  user_project~ : String? = None,
 ) -> Bucket raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_metageneration_match {
     Some(v) => qp.push(("ifMetagenerationMatch", url_encode(v)))
     None => ()
@@ -961,8 +917,8 @@ pub async fn StorageService::buckets_patch(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket
   let url = if qs.is_empty() {
@@ -976,7 +932,7 @@ pub async fn StorageService::buckets_patch(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -999,8 +955,8 @@ pub async fn StorageService::buckets_relocate(
   bucket : String,
   request : RelocateBucketRequest,
 ) -> GoogleLongrunningOperation raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "relocate"
   let url = self.base_url + path
@@ -1010,7 +966,7 @@ pub async fn StorageService::buckets_relocate(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1031,11 +987,11 @@ pub async fn StorageService::buckets_relocate(
 pub async fn StorageService::buckets_restore(
   self : StorageService,
   bucket : String,
-  generation? : String? = None,
-  projection? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  projection~ : String? = None,
+  user_project~ : String? = None,
 ) -> Bucket raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -1049,9 +1005,9 @@ pub async fn StorageService::buckets_restore(
     None => ()
   }
   let qs = build_query_string(qp)
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "restore"
   let url = if qs.is_empty() {
@@ -1065,7 +1021,7 @@ pub async fn StorageService::buckets_restore(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1087,16 +1043,16 @@ pub async fn StorageService::buckets_set_iam_policy(
   self : StorageService,
   bucket : String,
   request : Policy,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> Policy raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "iam"
   let url = if qs.is_empty() {
@@ -1110,7 +1066,7 @@ pub async fn StorageService::buckets_set_iam_policy(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1131,10 +1087,10 @@ pub async fn StorageService::buckets_set_iam_policy(
 pub async fn StorageService::buckets_test_iam_permissions(
   self : StorageService,
   bucket : String,
-  permissions? : Array[String]? = None,
-  user_project? : String? = None,
+  permissions~ : Array[String]? = None,
+  user_project~ : String? = None,
 ) -> TestIamPermissionsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match permissions {
     Some(vs) =>
       for v in vs {
@@ -1153,8 +1109,8 @@ pub async fn StorageService::buckets_test_iam_permissions(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1176,14 +1132,14 @@ pub async fn StorageService::buckets_update(
   self : StorageService,
   bucket : String,
   request : Bucket,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  predefined_acl? : String? = None,
-  predefined_default_object_acl? : String? = None,
-  projection? : String? = None,
-  user_project? : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  predefined_acl~ : String? = None,
+  predefined_default_object_acl~ : String? = None,
+  projection~ : String? = None,
+  user_project~ : String? = None,
 ) -> Bucket raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_metageneration_match {
     Some(v) => qp.push(("ifMetagenerationMatch", url_encode(v)))
     None => ()
@@ -1209,8 +1165,8 @@ pub async fn StorageService::buckets_update(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket
   let url = if qs.is_empty() {
@@ -1224,40 +1180,7 @@ pub async fn StorageService::buckets_update(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
-  if resp.status_code >= 400 {
-    raise @http.HttpError::network_message(
-      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
-    )
-  }
-  let json = @json.parse(resp.body) catch {
-    e => raise @http.HttpError::network_message(e.to_string())
-  }
-  @json.from_json(json) catch {
-    e => raise @http.HttpError::network_message(e.to_string())
-  }
-}
-
-///| storage.channels.stop
-
-///|
-/// Stop watching resources through this channel
-pub async fn StorageService::channels_stop(
-  self : StorageService,
-  request : Channel,
-) -> Json raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
-  h.set("Content-Type", "application/json")
-  let path = "/" + "channels" + "/" + "stop"
-  let url = self.base_url + path
-  let req = @http.HttpRequest::new(
-    url,
-    @http.HttpMethod::POST,
-    h,
-    body=Some(body),
-  )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1279,9 +1202,9 @@ pub async fn StorageService::default_object_access_controls_delete(
   self : StorageService,
   bucket : String,
   entity : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> Json raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -1293,8 +1216,8 @@ pub async fn StorageService::default_object_access_controls_delete(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1316,9 +1239,9 @@ pub async fn StorageService::default_object_access_controls_get(
   self : StorageService,
   bucket : String,
   entity : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> ObjectAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -1330,8 +1253,8 @@ pub async fn StorageService::default_object_access_controls_get(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1353,16 +1276,16 @@ pub async fn StorageService::default_object_access_controls_insert(
   self : StorageService,
   bucket : String,
   request : ObjectAccessControl,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> ObjectAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "defaultObjectAcl"
   let url = if qs.is_empty() {
@@ -1376,7 +1299,7 @@ pub async fn StorageService::default_object_access_controls_insert(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1397,11 +1320,11 @@ pub async fn StorageService::default_object_access_controls_insert(
 pub async fn StorageService::default_object_access_controls_list(
   self : StorageService,
   bucket : String,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  user_project? : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  user_project~ : String? = None,
 ) -> ObjectAccessControls raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_metageneration_match {
     Some(v) => qp.push(("ifMetagenerationMatch", url_encode(v)))
     None => ()
@@ -1421,8 +1344,8 @@ pub async fn StorageService::default_object_access_controls_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1445,16 +1368,16 @@ pub async fn StorageService::default_object_access_controls_patch(
   bucket : String,
   entity : String,
   request : ObjectAccessControl,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> ObjectAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "defaultObjectAcl" + "/" + entity
   let url = if qs.is_empty() {
@@ -1468,7 +1391,7 @@ pub async fn StorageService::default_object_access_controls_patch(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1491,16 +1414,16 @@ pub async fn StorageService::default_object_access_controls_update(
   bucket : String,
   entity : String,
   request : ObjectAccessControl,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> ObjectAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "defaultObjectAcl" + "/" + entity
   let url = if qs.is_empty() {
@@ -1514,7 +1437,7 @@ pub async fn StorageService::default_object_access_controls_update(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1536,10 +1459,10 @@ pub async fn StorageService::folders_delete(
   self : StorageService,
   bucket : String,
   folder : String,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
 ) -> Json raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_metageneration_match {
     Some(v) => qp.push(("ifMetagenerationMatch", url_encode(v)))
     None => ()
@@ -1555,8 +1478,8 @@ pub async fn StorageService::folders_delete(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1578,10 +1501,10 @@ pub async fn StorageService::folders_delete_recursive(
   self : StorageService,
   bucket : String,
   folder : String,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
 ) -> GoogleLongrunningOperation raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_metageneration_match {
     Some(v) => qp.push(("ifMetagenerationMatch", url_encode(v)))
     None => ()
@@ -1591,9 +1514,9 @@ pub async fn StorageService::folders_delete_recursive(
     None => ()
   }
   let qs = build_query_string(qp)
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -1616,7 +1539,7 @@ pub async fn StorageService::folders_delete_recursive(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1638,10 +1561,10 @@ pub async fn StorageService::folders_get(
   self : StorageService,
   bucket : String,
   folder : String,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
 ) -> Folder raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_metageneration_match {
     Some(v) => qp.push(("ifMetagenerationMatch", url_encode(v)))
     None => ()
@@ -1657,8 +1580,8 @@ pub async fn StorageService::folders_get(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1680,16 +1603,16 @@ pub async fn StorageService::folders_insert(
   self : StorageService,
   bucket : String,
   request : Folder,
-  recursive? : Bool? = None,
+  recursive~ : Bool? = None,
 ) -> Folder raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match recursive {
     Some(v) => qp.push(("recursive", if v { "true" } else { "false" }))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "folders"
   let url = if qs.is_empty() {
@@ -1703,7 +1626,7 @@ pub async fn StorageService::folders_insert(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1724,14 +1647,14 @@ pub async fn StorageService::folders_insert(
 pub async fn StorageService::folders_list(
   self : StorageService,
   bucket : String,
-  delimiter? : String? = None,
-  end_offset? : String? = None,
-  page_size? : Int? = None,
-  page_token? : String? = None,
-  prefix? : String? = None,
-  start_offset? : String? = None,
+  delimiter~ : String? = None,
+  end_offset~ : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
+  prefix~ : String? = None,
+  start_offset~ : String? = None,
 ) -> Folders raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match delimiter {
     Some(v) => qp.push(("delimiter", url_encode(v)))
     None => ()
@@ -1763,8 +1686,8 @@ pub async fn StorageService::folders_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1787,10 +1710,10 @@ pub async fn StorageService::folders_rename(
   bucket : String,
   source_folder : String,
   destination_folder : String,
-  if_source_metageneration_match? : String? = None,
-  if_source_metageneration_not_match? : String? = None,
+  if_source_metageneration_match~ : String? = None,
+  if_source_metageneration_not_match~ : String? = None,
 ) -> GoogleLongrunningOperation raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_source_metageneration_match {
     Some(v) => qp.push(("ifSourceMetagenerationMatch", url_encode(v)))
     None => ()
@@ -1800,9 +1723,9 @@ pub async fn StorageService::folders_rename(
     None => ()
   }
   let qs = build_query_string(qp)
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -1829,7 +1752,7 @@ pub async fn StorageService::folders_rename(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1851,11 +1774,11 @@ pub async fn StorageService::managed_folders_delete(
   self : StorageService,
   bucket : String,
   managed_folder : String,
-  allow_non_empty? : Bool? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
+  allow_non_empty~ : Bool? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
 ) -> Json raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match allow_non_empty {
     Some(v) => qp.push(("allowNonEmpty", if v { "true" } else { "false" }))
     None => ()
@@ -1882,8 +1805,8 @@ pub async fn StorageService::managed_folders_delete(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1905,10 +1828,10 @@ pub async fn StorageService::managed_folders_get(
   self : StorageService,
   bucket : String,
   managed_folder : String,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
 ) -> ManagedFolder raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_metageneration_match {
     Some(v) => qp.push(("ifMetagenerationMatch", url_encode(v)))
     None => ()
@@ -1931,8 +1854,8 @@ pub async fn StorageService::managed_folders_get(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -1954,10 +1877,10 @@ pub async fn StorageService::managed_folders_get_iam_policy(
   self : StorageService,
   bucket : String,
   managed_folder : String,
-  options_requested_policy_version? : Int? = None,
-  user_project? : String? = None,
+  options_requested_policy_version~ : Int32? = None,
+  user_project~ : String? = None,
 ) -> Policy raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match options_requested_policy_version {
     Some(v) => qp.push(("optionsRequestedPolicyVersion", v.to_string()))
     None => ()
@@ -1982,8 +1905,8 @@ pub async fn StorageService::managed_folders_get_iam_policy(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2006,8 +1929,8 @@ pub async fn StorageService::managed_folders_insert(
   bucket : String,
   request : ManagedFolder,
 ) -> ManagedFolder raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "managedFolders"
   let url = self.base_url + path
@@ -2017,7 +1940,7 @@ pub async fn StorageService::managed_folders_insert(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2038,11 +1961,11 @@ pub async fn StorageService::managed_folders_insert(
 pub async fn StorageService::managed_folders_list(
   self : StorageService,
   bucket : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
-  prefix? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
+  prefix~ : String? = None,
 ) -> ManagedFolders raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -2062,8 +1985,8 @@ pub async fn StorageService::managed_folders_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2086,16 +2009,16 @@ pub async fn StorageService::managed_folders_set_iam_policy(
   bucket : String,
   managed_folder : String,
   request : Policy,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> Policy raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -2118,7 +2041,7 @@ pub async fn StorageService::managed_folders_set_iam_policy(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2140,10 +2063,10 @@ pub async fn StorageService::managed_folders_test_iam_permissions(
   self : StorageService,
   bucket : String,
   managed_folder : String,
-  permissions? : Array[String]? = None,
-  user_project? : String? = None,
+  permissions~ : Array[String]? = None,
+  user_project~ : String? = None,
 ) -> TestIamPermissionsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match permissions {
     Some(vs) =>
       for v in vs {
@@ -2173,8 +2096,66 @@ pub async fn StorageService::managed_folders_test_iam_permissions(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
+  if resp.status_code >= 400 {
+    raise @http.HttpError::network_message(
+      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
+    )
+  }
+  let json = @json.parse(resp.body) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+  @json.from_json(json) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+}
+
+///| storage.managedFolders.update
+
+///|
+/// Updates a managed folder using patch semantics.
+pub async fn StorageService::managed_folders_update(
+  self : StorageService,
+  bucket : String,
+  managed_folder : String,
+  request : ManagedFolder,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+) -> ManagedFolder raise @http.HttpError {
+  let qp : Array[(String, String)] = []
+  match if_metageneration_match {
+    Some(v) => qp.push(("ifMetagenerationMatch", url_encode(v)))
+    None => ()
+  }
+  match if_metageneration_not_match {
+    Some(v) => qp.push(("ifMetagenerationNotMatch", url_encode(v)))
+    None => ()
+  }
+  let qs = build_query_string(qp)
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
+  h.set("Content-Type", "application/json")
+  let path = "/" +
+    "b" +
+    "/" +
+    bucket +
+    "/" +
+    "managedFolders" +
+    "/" +
+    managed_folder
+  let url = if qs.is_empty() {
+    self.base_url + path
+  } else {
+    self.base_url + path + "?" + qs
+  }
+  let req = @http.HttpRequest::new(
+    url,
+    @http.HttpMethod::PATCH,
+    h,
+    body=Some(body),
+  )
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2196,9 +2177,9 @@ pub async fn StorageService::notifications_delete(
   self : StorageService,
   bucket : String,
   notification : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> Json raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -2217,8 +2198,8 @@ pub async fn StorageService::notifications_delete(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2240,9 +2221,9 @@ pub async fn StorageService::notifications_get(
   self : StorageService,
   bucket : String,
   notification : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> Notification raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -2261,8 +2242,8 @@ pub async fn StorageService::notifications_get(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2284,16 +2265,16 @@ pub async fn StorageService::notifications_insert(
   self : StorageService,
   bucket : String,
   request : Notification,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> Notification raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "notificationConfigs"
   let url = if qs.is_empty() {
@@ -2307,7 +2288,7 @@ pub async fn StorageService::notifications_insert(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2328,9 +2309,9 @@ pub async fn StorageService::notifications_insert(
 pub async fn StorageService::notifications_list(
   self : StorageService,
   bucket : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> Notifications raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -2342,8 +2323,8 @@ pub async fn StorageService::notifications_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2366,10 +2347,10 @@ pub async fn StorageService::object_access_controls_delete(
   bucket : String,
   object : String,
   entity : String,
-  generation? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  user_project~ : String? = None,
 ) -> Json raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -2396,8 +2377,8 @@ pub async fn StorageService::object_access_controls_delete(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2420,10 +2401,10 @@ pub async fn StorageService::object_access_controls_get(
   bucket : String,
   object : String,
   entity : String,
-  generation? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  user_project~ : String? = None,
 ) -> ObjectAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -2450,8 +2431,8 @@ pub async fn StorageService::object_access_controls_get(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2474,10 +2455,10 @@ pub async fn StorageService::object_access_controls_insert(
   bucket : String,
   object : String,
   request : ObjectAccessControl,
-  generation? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  user_project~ : String? = None,
 ) -> ObjectAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -2487,8 +2468,8 @@ pub async fn StorageService::object_access_controls_insert(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "o" + "/" + object + "/" + "acl"
   let url = if qs.is_empty() {
@@ -2502,7 +2483,7 @@ pub async fn StorageService::object_access_controls_insert(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2524,10 +2505,10 @@ pub async fn StorageService::object_access_controls_list(
   self : StorageService,
   bucket : String,
   object : String,
-  generation? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  user_project~ : String? = None,
 ) -> ObjectAccessControls raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -2543,8 +2524,8 @@ pub async fn StorageService::object_access_controls_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2568,10 +2549,10 @@ pub async fn StorageService::object_access_controls_patch(
   object : String,
   entity : String,
   request : ObjectAccessControl,
-  generation? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  user_project~ : String? = None,
 ) -> ObjectAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -2581,8 +2562,8 @@ pub async fn StorageService::object_access_controls_patch(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -2607,7 +2588,7 @@ pub async fn StorageService::object_access_controls_patch(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2631,10 +2612,10 @@ pub async fn StorageService::object_access_controls_update(
   object : String,
   entity : String,
   request : ObjectAccessControl,
-  generation? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  user_project~ : String? = None,
 ) -> ObjectAccessControl raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -2644,8 +2625,8 @@ pub async fn StorageService::object_access_controls_update(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -2670,7 +2651,7 @@ pub async fn StorageService::object_access_controls_update(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2693,8 +2674,8 @@ pub async fn StorageService::objects_bulk_restore(
   bucket : String,
   request : BulkRestoreObjectsRequest,
 ) -> GoogleLongrunningOperation raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "o" + "/" + "bulkRestore"
   let url = self.base_url + path
@@ -2704,7 +2685,7 @@ pub async fn StorageService::objects_bulk_restore(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2727,14 +2708,14 @@ pub async fn StorageService::objects_compose(
   destination_bucket : String,
   destination_object : String,
   request : ComposeRequest,
-  destination_predefined_acl? : String? = None,
-  drop_context_groups? : Array[String]? = None,
-  if_generation_match? : String? = None,
-  if_metageneration_match? : String? = None,
-  kms_key_name? : String? = None,
-  user_project? : String? = None,
+  destination_predefined_acl~ : String? = None,
+  drop_context_groups~ : Array[String]? = None,
+  if_generation_match~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  kms_key_name~ : String? = None,
+  user_project~ : String? = None,
 ) -> Object raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match destination_predefined_acl {
     Some(v) => qp.push(("destinationPredefinedAcl", url_encode(v)))
     None => ()
@@ -2763,8 +2744,8 @@ pub async fn StorageService::objects_compose(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -2787,7 +2768,7 @@ pub async fn StorageService::objects_compose(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2812,21 +2793,21 @@ pub async fn StorageService::objects_copy(
   destination_bucket : String,
   destination_object : String,
   request : Object,
-  destination_kms_key_name? : String? = None,
-  destination_predefined_acl? : String? = None,
-  if_generation_match? : String? = None,
-  if_generation_not_match? : String? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  if_source_generation_match? : String? = None,
-  if_source_generation_not_match? : String? = None,
-  if_source_metageneration_match? : String? = None,
-  if_source_metageneration_not_match? : String? = None,
-  projection? : String? = None,
-  source_generation? : String? = None,
-  user_project? : String? = None,
+  destination_kms_key_name~ : String? = None,
+  destination_predefined_acl~ : String? = None,
+  if_generation_match~ : String? = None,
+  if_generation_not_match~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  if_source_generation_match~ : String? = None,
+  if_source_generation_not_match~ : String? = None,
+  if_source_metageneration_match~ : String? = None,
+  if_source_metageneration_not_match~ : String? = None,
+  projection~ : String? = None,
+  source_generation~ : String? = None,
+  user_project~ : String? = None,
 ) -> Object raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match destination_kms_key_name {
     Some(v) => qp.push(("destinationKmsKeyName", url_encode(v)))
     None => ()
@@ -2880,8 +2861,8 @@ pub async fn StorageService::objects_copy(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -2912,7 +2893,7 @@ pub async fn StorageService::objects_copy(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2934,14 +2915,14 @@ pub async fn StorageService::objects_delete(
   self : StorageService,
   bucket : String,
   object : String,
-  generation? : String? = None,
-  if_generation_match? : String? = None,
-  if_generation_not_match? : String? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  if_generation_match~ : String? = None,
+  if_generation_not_match~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  user_project~ : String? = None,
 ) -> Json raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -2973,8 +2954,8 @@ pub async fn StorageService::objects_delete(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -2996,17 +2977,17 @@ pub async fn StorageService::objects_get(
   self : StorageService,
   bucket : String,
   object : String,
-  generation? : String? = None,
-  if_generation_match? : String? = None,
-  if_generation_not_match? : String? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  projection? : String? = None,
-  restore_token? : String? = None,
-  soft_deleted? : Bool? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  if_generation_match~ : String? = None,
+  if_generation_not_match~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  projection~ : String? = None,
+  restore_token~ : String? = None,
+  soft_deleted~ : Bool? = None,
+  user_project~ : String? = None,
 ) -> Object raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -3050,8 +3031,8 @@ pub async fn StorageService::objects_get(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3073,10 +3054,10 @@ pub async fn StorageService::objects_get_iam_policy(
   self : StorageService,
   bucket : String,
   object : String,
-  generation? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  user_project~ : String? = None,
 ) -> Policy raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -3092,8 +3073,8 @@ pub async fn StorageService::objects_get_iam_policy(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3115,18 +3096,18 @@ pub async fn StorageService::objects_insert(
   self : StorageService,
   bucket : String,
   request : Object,
-  content_encoding? : String? = None,
-  if_generation_match? : String? = None,
-  if_generation_not_match? : String? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  kms_key_name? : String? = None,
-  name? : String? = None,
-  predefined_acl? : String? = None,
-  projection? : String? = None,
-  user_project? : String? = None,
+  content_encoding~ : String? = None,
+  if_generation_match~ : String? = None,
+  if_generation_not_match~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  kms_key_name~ : String? = None,
+  name~ : String? = None,
+  predefined_acl~ : String? = None,
+  projection~ : String? = None,
+  user_project~ : String? = None,
 ) -> Object raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match content_encoding {
     Some(v) => qp.push(("contentEncoding", url_encode(v)))
     None => ()
@@ -3168,8 +3149,8 @@ pub async fn StorageService::objects_insert(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "o"
   let url = if qs.is_empty() {
@@ -3183,7 +3164,7 @@ pub async fn StorageService::objects_insert(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3204,22 +3185,22 @@ pub async fn StorageService::objects_insert(
 pub async fn StorageService::objects_list(
   self : StorageService,
   bucket : String,
-  delimiter? : String? = None,
-  end_offset? : String? = None,
-  filter? : String? = None,
-  include_folders_as_prefixes? : Bool? = None,
-  include_trailing_delimiter? : Bool? = None,
-  match_glob? : String? = None,
-  max_results? : Int? = None,
-  page_token? : String? = None,
-  prefix? : String? = None,
-  projection? : String? = None,
-  soft_deleted? : Bool? = None,
-  start_offset? : String? = None,
-  user_project? : String? = None,
-  versions? : Bool? = None,
+  delimiter~ : String? = None,
+  end_offset~ : String? = None,
+  filter~ : String? = None,
+  include_folders_as_prefixes~ : Bool? = None,
+  include_trailing_delimiter~ : Bool? = None,
+  match_glob~ : String? = None,
+  max_results~ : Int32? = None,
+  page_token~ : String? = None,
+  prefix~ : String? = None,
+  projection~ : String? = None,
+  soft_deleted~ : Bool? = None,
+  start_offset~ : String? = None,
+  user_project~ : String? = None,
+  versions~ : Bool? = None,
 ) -> Objects raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match delimiter {
     Some(v) => qp.push(("delimiter", url_encode(v)))
     None => ()
@@ -3285,8 +3266,8 @@ pub async fn StorageService::objects_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3309,18 +3290,18 @@ pub async fn StorageService::objects_move(
   bucket : String,
   source_object : String,
   destination_object : String,
-  if_generation_match? : String? = None,
-  if_generation_not_match? : String? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  if_source_generation_match? : String? = None,
-  if_source_generation_not_match? : String? = None,
-  if_source_metageneration_match? : String? = None,
-  if_source_metageneration_not_match? : String? = None,
-  projection? : String? = None,
-  user_project? : String? = None,
+  if_generation_match~ : String? = None,
+  if_generation_not_match~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  if_source_generation_match~ : String? = None,
+  if_source_generation_not_match~ : String? = None,
+  if_source_metageneration_match~ : String? = None,
+  if_source_metageneration_not_match~ : String? = None,
+  projection~ : String? = None,
+  user_project~ : String? = None,
 ) -> Object raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match if_generation_match {
     Some(v) => qp.push(("ifGenerationMatch", url_encode(v)))
     None => ()
@@ -3362,9 +3343,9 @@ pub async fn StorageService::objects_move(
     None => ()
   }
   let qs = build_query_string(qp)
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -3391,7 +3372,7 @@ pub async fn StorageService::objects_move(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3414,17 +3395,17 @@ pub async fn StorageService::objects_patch(
   bucket : String,
   object : String,
   request : Object,
-  generation? : String? = None,
-  if_generation_match? : String? = None,
-  if_generation_not_match? : String? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  override_unlocked_retention? : Bool? = None,
-  predefined_acl? : String? = None,
-  projection? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  if_generation_match~ : String? = None,
+  if_generation_not_match~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  override_unlocked_retention~ : Bool? = None,
+  predefined_acl~ : String? = None,
+  projection~ : String? = None,
+  user_project~ : String? = None,
 ) -> Object raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -3463,8 +3444,8 @@ pub async fn StorageService::objects_patch(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "o" + "/" + object
   let url = if qs.is_empty() {
@@ -3478,7 +3459,7 @@ pub async fn StorageService::objects_patch(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3500,17 +3481,17 @@ pub async fn StorageService::objects_restore(
   self : StorageService,
   bucket : String,
   object : String,
-  copy_source_acl? : Bool? = None,
-  generation? : String? = None,
-  if_generation_match? : String? = None,
-  if_generation_not_match? : String? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  projection? : String? = None,
-  restore_token? : String? = None,
-  user_project? : String? = None,
+  copy_source_acl~ : Bool? = None,
+  generation~ : String? = None,
+  if_generation_match~ : String? = None,
+  if_generation_not_match~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  projection~ : String? = None,
+  restore_token~ : String? = None,
+  user_project~ : String? = None,
 ) -> Object raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match copy_source_acl {
     Some(v) => qp.push(("copySourceAcl", if v { "true" } else { "false" }))
     None => ()
@@ -3548,9 +3529,9 @@ pub async fn StorageService::objects_restore(
     None => ()
   }
   let qs = build_query_string(qp)
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -3573,7 +3554,7 @@ pub async fn StorageService::objects_restore(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3598,24 +3579,24 @@ pub async fn StorageService::objects_rewrite(
   destination_bucket : String,
   destination_object : String,
   request : Object,
-  destination_kms_key_name? : String? = None,
-  destination_predefined_acl? : String? = None,
-  drop_context_groups? : Array[String]? = None,
-  if_generation_match? : String? = None,
-  if_generation_not_match? : String? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  if_source_generation_match? : String? = None,
-  if_source_generation_not_match? : String? = None,
-  if_source_metageneration_match? : String? = None,
-  if_source_metageneration_not_match? : String? = None,
-  max_bytes_rewritten_per_call? : String? = None,
-  projection? : String? = None,
-  rewrite_token? : String? = None,
-  source_generation? : String? = None,
-  user_project? : String? = None,
+  destination_kms_key_name~ : String? = None,
+  destination_predefined_acl~ : String? = None,
+  drop_context_groups~ : Array[String]? = None,
+  if_generation_match~ : String? = None,
+  if_generation_not_match~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  if_source_generation_match~ : String? = None,
+  if_source_generation_not_match~ : String? = None,
+  if_source_metageneration_match~ : String? = None,
+  if_source_metageneration_not_match~ : String? = None,
+  max_bytes_rewritten_per_call~ : String? = None,
+  projection~ : String? = None,
+  rewrite_token~ : String? = None,
+  source_generation~ : String? = None,
+  user_project~ : String? = None,
 ) -> RewriteResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match destination_kms_key_name {
     Some(v) => qp.push(("destinationKmsKeyName", url_encode(v)))
     None => ()
@@ -3684,8 +3665,8 @@ pub async fn StorageService::objects_rewrite(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -3716,7 +3697,7 @@ pub async fn StorageService::objects_rewrite(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3739,10 +3720,10 @@ pub async fn StorageService::objects_set_iam_policy(
   bucket : String,
   object : String,
   request : Policy,
-  generation? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  user_project~ : String? = None,
 ) -> Policy raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -3752,8 +3733,8 @@ pub async fn StorageService::objects_set_iam_policy(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "o" + "/" + object + "/" + "iam"
   let url = if qs.is_empty() {
@@ -3767,7 +3748,7 @@ pub async fn StorageService::objects_set_iam_policy(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3789,11 +3770,11 @@ pub async fn StorageService::objects_test_iam_permissions(
   self : StorageService,
   bucket : String,
   object : String,
-  generation? : String? = None,
-  permissions? : Array[String]? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  permissions~ : Array[String]? = None,
+  user_project~ : String? = None,
 ) -> TestIamPermissionsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -3827,8 +3808,8 @@ pub async fn StorageService::objects_test_iam_permissions(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3851,17 +3832,17 @@ pub async fn StorageService::objects_update(
   bucket : String,
   object : String,
   request : Object,
-  generation? : String? = None,
-  if_generation_match? : String? = None,
-  if_generation_not_match? : String? = None,
-  if_metageneration_match? : String? = None,
-  if_metageneration_not_match? : String? = None,
-  override_unlocked_retention? : Bool? = None,
-  predefined_acl? : String? = None,
-  projection? : String? = None,
-  user_project? : String? = None,
+  generation~ : String? = None,
+  if_generation_match~ : String? = None,
+  if_generation_not_match~ : String? = None,
+  if_metageneration_match~ : String? = None,
+  if_metageneration_not_match~ : String? = None,
+  override_unlocked_retention~ : Bool? = None,
+  predefined_acl~ : String? = None,
+  projection~ : String? = None,
+  user_project~ : String? = None,
 ) -> Object raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match generation {
     Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
@@ -3900,8 +3881,8 @@ pub async fn StorageService::objects_update(
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "b" + "/" + bucket + "/" + "o" + "/" + object
   let url = if qs.is_empty() {
@@ -3915,7 +3896,7 @@ pub async fn StorageService::objects_update(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -3929,84 +3910,49 @@ pub async fn StorageService::objects_update(
   }
 }
 
-///| storage.objects.watchAll
+///| storage.objects.viewFullContext
 
 ///|
-/// Watch for changes on all objects in a bucket.
-pub async fn StorageService::objects_watch_all(
+/// Retrieves a specific object context with its extended data for a given object.
+pub async fn StorageService::objects_view_full_context(
   self : StorageService,
   bucket : String,
-  request : Channel,
-  delimiter? : String? = None,
-  end_offset? : String? = None,
-  include_trailing_delimiter? : Bool? = None,
-  max_results? : Int? = None,
-  page_token? : String? = None,
-  prefix? : String? = None,
-  projection? : String? = None,
-  start_offset? : String? = None,
-  user_project? : String? = None,
-  versions? : Bool? = None,
-) -> Channel raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
-  match delimiter {
-    Some(v) => qp.push(("delimiter", url_encode(v)))
+  object : String,
+  context_key~ : String? = None,
+  generation~ : String? = None,
+  user_project~ : String? = None,
+) -> ObjectFullContext raise @http.HttpError {
+  let qp : Array[(String, String)] = []
+  match context_key {
+    Some(v) => qp.push(("contextKey", url_encode(v)))
     None => ()
   }
-  match end_offset {
-    Some(v) => qp.push(("endOffset", url_encode(v)))
-    None => ()
-  }
-  match include_trailing_delimiter {
-    Some(v) =>
-      qp.push(("includeTrailingDelimiter", if v { "true" } else { "false" }))
-    None => ()
-  }
-  match max_results {
-    Some(v) => qp.push(("maxResults", v.to_string()))
-    None => ()
-  }
-  match page_token {
-    Some(v) => qp.push(("pageToken", url_encode(v)))
-    None => ()
-  }
-  match prefix {
-    Some(v) => qp.push(("prefix", url_encode(v)))
-    None => ()
-  }
-  match projection {
-    Some(v) => qp.push(("projection", url_encode(v)))
-    None => ()
-  }
-  match start_offset {
-    Some(v) => qp.push(("startOffset", url_encode(v)))
+  match generation {
+    Some(v) => qp.push(("generation", url_encode(v)))
     None => ()
   }
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
-  match versions {
-    Some(v) => qp.push(("versions", if v { "true" } else { "false" }))
-    None => ()
-  }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
-  h.set("Content-Type", "application/json")
-  let path = "/" + "b" + "/" + bucket + "/" + "o" + "/" + "watch"
+  let path = "/" +
+    "b" +
+    "/" +
+    bucket +
+    "/" +
+    "o" +
+    "/" +
+    object +
+    "/" +
+    "viewFullContext"
   let url = if qs.is_empty() {
     self.base_url + path
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(
-    url,
-    @http.HttpMethod::POST,
-    h,
-    body=Some(body),
-  )
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -4030,8 +3976,8 @@ pub async fn StorageService::operations_advance_relocate_bucket(
   operation_id : String,
   request : AdvanceRelocateBucketOperationRequest,
 ) -> Json raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -4050,7 +3996,7 @@ pub async fn StorageService::operations_advance_relocate_bucket(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -4073,9 +4019,9 @@ pub async fn StorageService::operations_cancel(
   bucket : String,
   operation_id : String,
 ) -> Json raise @http.HttpError {
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "b" +
@@ -4094,7 +4040,7 @@ pub async fn StorageService::operations_cancel(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -4119,8 +4065,8 @@ pub async fn StorageService::operations_get(
 ) -> GoogleLongrunningOperation raise @http.HttpError {
   let path = "/" + "b" + "/" + bucket + "/" + "operations" + "/" + operation_id
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -4141,11 +4087,11 @@ pub async fn StorageService::operations_get(
 pub async fn StorageService::operations_list(
   self : StorageService,
   bucket : String,
-  filter? : String? = None,
-  page_size? : Int? = None,
-  page_token? : String? = None,
+  filter~ : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
 ) -> GoogleLongrunningListOperationsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match filter {
     Some(v) => qp.push(("filter", url_encode(v)))
     None => ()
@@ -4165,8 +4111,8 @@ pub async fn StorageService::operations_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -4187,10 +4133,10 @@ pub async fn StorageService::operations_list(
 pub async fn StorageService::projects_hmac_keys_create(
   self : StorageService,
   project_id : String,
-  service_account_email? : String? = None,
-  user_project? : String? = None,
+  service_account_email~ : String? = None,
+  user_project~ : String? = None,
 ) -> HmacKey raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match service_account_email {
     Some(v) => qp.push(("serviceAccountEmail", url_encode(v)))
     None => ()
@@ -4200,9 +4146,9 @@ pub async fn StorageService::projects_hmac_keys_create(
     None => ()
   }
   let qs = build_query_string(qp)
-  let meta : Map[String, Json] = Map::new()
+  let meta : Map[String, Json] = Map([])
   let body = Json::object(meta).stringify()
-  let h : Map[String, String] = {}
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "projects" + "/" + project_id + "/" + "hmacKeys"
   let url = if qs.is_empty() {
@@ -4216,7 +4162,7 @@ pub async fn StorageService::projects_hmac_keys_create(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -4238,9 +4184,9 @@ pub async fn StorageService::projects_hmac_keys_delete(
   self : StorageService,
   project_id : String,
   access_id : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> Json raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -4259,8 +4205,8 @@ pub async fn StorageService::projects_hmac_keys_delete(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -4282,9 +4228,9 @@ pub async fn StorageService::projects_hmac_keys_get(
   self : StorageService,
   project_id : String,
   access_id : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> HmacKeyMetadata raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -4303,8 +4249,8 @@ pub async fn StorageService::projects_hmac_keys_get(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -4325,13 +4271,13 @@ pub async fn StorageService::projects_hmac_keys_get(
 pub async fn StorageService::projects_hmac_keys_list(
   self : StorageService,
   project_id : String,
-  max_results? : Int? = None,
-  page_token? : String? = None,
-  service_account_email? : String? = None,
-  show_deleted_keys? : Bool? = None,
-  user_project? : String? = None,
+  max_results~ : Int32? = None,
+  page_token~ : String? = None,
+  service_account_email~ : String? = None,
+  show_deleted_keys~ : Bool? = None,
+  user_project~ : String? = None,
 ) -> HmacKeysMetadata raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match max_results {
     Some(v) => qp.push(("maxResults", v.to_string()))
     None => ()
@@ -4359,8 +4305,8 @@ pub async fn StorageService::projects_hmac_keys_list(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -4383,16 +4329,16 @@ pub async fn StorageService::projects_hmac_keys_update(
   project_id : String,
   access_id : String,
   request : HmacKeyMetadata,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> HmacKeyMetadata raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" +
     "projects" +
@@ -4413,7 +4359,7 @@ pub async fn StorageService::projects_hmac_keys_update(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -4434,9 +4380,9 @@ pub async fn StorageService::projects_hmac_keys_update(
 pub async fn StorageService::projects_service_account_get(
   self : StorageService,
   project_id : String,
-  user_project? : String? = None,
+  user_project~ : String? = None,
 ) -> ServiceAccount raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match user_project {
     Some(v) => qp.push(("userProject", url_encode(v)))
     None => ()
@@ -4448,8 +4394,202 @@ pub async fn StorageService::projects_service_account_get(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
+  if resp.status_code >= 400 {
+    raise @http.HttpError::network_message(
+      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
+    )
+  }
+  let json = @json.parse(resp.body) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+  @json.from_json(json) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+}
+
+///| storage.rapidCaches.disable
+
+///|
+/// Disables a Rapid Cache instance.
+pub async fn StorageService::rapid_caches_disable(
+  self : StorageService,
+  bucket : String,
+  rapid_cache_id : String,
+) -> GoogleLongrunningOperation raise @http.HttpError {
+  let meta : Map[String, Json] = Map([])
+  let body = Json::object(meta).stringify()
+  let h : Map[String, String] = Map([])
+  h.set("Content-Type", "application/json")
+  let path = "/" +
+    "b" +
+    "/" +
+    bucket +
+    "/" +
+    "rapidCaches" +
+    "/" +
+    rapid_cache_id +
+    "/" +
+    "disable"
+  let url = self.base_url + path
+  let req = @http.HttpRequest::new(
+    url,
+    @http.HttpMethod::POST,
+    h,
+    body=Some(body),
+  )
+  let resp = self.client.request(req)
+  if resp.status_code >= 400 {
+    raise @http.HttpError::network_message(
+      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
+    )
+  }
+  let json = @json.parse(resp.body) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+  @json.from_json(json) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+}
+
+///| storage.rapidCaches.get
+
+///|
+/// Returns the metadata of a Rapid Cache instance.
+pub async fn StorageService::rapid_caches_get(
+  self : StorageService,
+  bucket : String,
+  rapid_cache_id : String,
+) -> RapidCache raise @http.HttpError {
+  let path = "/" +
+    "b" +
+    "/" +
+    bucket +
+    "/" +
+    "rapidCaches" +
+    "/" +
+    rapid_cache_id
+  let url = self.base_url + path
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
+  if resp.status_code >= 400 {
+    raise @http.HttpError::network_message(
+      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
+    )
+  }
+  let json = @json.parse(resp.body) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+  @json.from_json(json) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+}
+
+///| storage.rapidCaches.insert
+
+///|
+/// Creates a Rapid Cache instance.
+pub async fn StorageService::rapid_caches_insert(
+  self : StorageService,
+  bucket : String,
+  request : RapidCache,
+) -> GoogleLongrunningOperation raise @http.HttpError {
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
+  h.set("Content-Type", "application/json")
+  let path = "/" + "b" + "/" + bucket + "/" + "rapidCaches"
+  let url = self.base_url + path
+  let req = @http.HttpRequest::new(
+    url,
+    @http.HttpMethod::POST,
+    h,
+    body=Some(body),
+  )
+  let resp = self.client.request(req)
+  if resp.status_code >= 400 {
+    raise @http.HttpError::network_message(
+      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
+    )
+  }
+  let json = @json.parse(resp.body) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+  @json.from_json(json) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+}
+
+///| storage.rapidCaches.list
+
+///|
+/// Returns a list of Rapid Cache instances of the bucket.
+pub async fn StorageService::rapid_caches_list(
+  self : StorageService,
+  bucket : String,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
+) -> RapidCaches raise @http.HttpError {
+  let qp : Array[(String, String)] = []
+  match page_size {
+    Some(v) => qp.push(("pageSize", v.to_string()))
+    None => ()
+  }
+  match page_token {
+    Some(v) => qp.push(("pageToken", url_encode(v)))
+    None => ()
+  }
+  let qs = build_query_string(qp)
+  let path = "/" + "b" + "/" + bucket + "/" + "rapidCaches"
+  let url = if qs.is_empty() {
+    self.base_url + path
+  } else {
+    self.base_url + path + "?" + qs
+  }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
+  if resp.status_code >= 400 {
+    raise @http.HttpError::network_message(
+      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
+    )
+  }
+  let json = @json.parse(resp.body) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+  @json.from_json(json) catch {
+    e => raise @http.HttpError::network_message(e.to_string())
+  }
+}
+
+///| storage.rapidCaches.update
+
+///|
+/// Updates the configuration of a Rapid Cache instance.
+pub async fn StorageService::rapid_caches_update(
+  self : StorageService,
+  bucket : String,
+  rapid_cache_id : String,
+  request : RapidCache,
+) -> GoogleLongrunningOperation raise @http.HttpError {
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
+  h.set("Content-Type", "application/json")
+  let path = "/" +
+    "b" +
+    "/" +
+    bucket +
+    "/" +
+    "rapidCaches" +
+    "/" +
+    rapid_cache_id
+  let url = self.base_url + path
+  let req = @http.HttpRequest::new(
+    url,
+    @http.HttpMethod::PATCH,
+    h,
+    body=Some(body),
+  )
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,

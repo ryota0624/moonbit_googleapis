@@ -2,6 +2,7 @@
 package "ryota0624/googleapis/generated/cloudscheduler"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "ryota0624/googleapis/core",
   "ryota0624/googleapis/http",
@@ -12,53 +13,50 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AppEngineHttpTarget {
   http_method : String?
   app_engine_routing : AppEngineRouting?
   relative_uri : String?
-  headers : Array[HeadersEntry]?
+  headers : Map[String, String]?
   body : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AppEngineRouting {
   service : String?
   version : String?
   instance : String?
   host : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct AttributesEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CreateJobRequest {
   parent : String?
   job : Job?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DeleteJobRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct GetJobRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
-pub(all) struct HeadersEntry {
-  key : String?
-  value : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
-
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct HttpTarget {
   uri : String?
   http_method : String?
-  headers : Array[HeadersEntry]?
+  headers : Map[String, String]?
   body : String?
   oauth_token : OAuthToken?
   oidc_token : OidcToken?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Job {
   name : String?
   description : String?
@@ -69,80 +67,89 @@ pub(all) struct Job {
   time_zone : String?
   user_update_time : String?
   state : String?
-  status : Json?
+  status : @json.Json?
   schedule_time : String?
   last_attempt_time : String?
   retry_config : RetryConfig?
   attempt_deadline : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListJobsRequest {
   parent : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ListJobsResponse {
   jobs : Array[Job]?
   next_page_token : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct OAuthToken {
   service_account_email : String?
   scope : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct OidcToken {
   service_account_email : String?
   audience : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PauseJobRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PubsubTarget {
   topic_name : String?
   data : String?
-  attributes : Array[AttributesEntry]?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  attributes : Map[String, String]?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ResumeJobRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RetryConfig {
-  retry_count : Int?
+  retry_count : Int32?
   max_retry_duration : String?
   min_backoff_duration : String?
   max_backoff_duration : String?
-  max_doublings : Int?
-} derive(Eq, Show, ToJson, @json.FromJson)
+  max_doublings : Int32?
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RunJobRequest {
   name : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 pub struct SchedulerService {
   base_url : String
   client : @core.GoogleClient
 }
 pub async fn SchedulerService::create_job(Self, String, Job) -> Job raise @http.HttpError
-pub async fn SchedulerService::delete_job(Self, String) -> Json raise @http.HttpError
+pub async fn SchedulerService::delete_job(Self, String) -> @json.Json raise @http.HttpError
 pub async fn SchedulerService::get_job(Self, String) -> Job raise @http.HttpError
-pub async fn SchedulerService::list_jobs(Self, String, page_size? : Int?, page_token? : String?) -> ListJobsResponse raise @http.HttpError
+pub async fn SchedulerService::list_jobs(Self, String, page_size? : Int32?, page_token? : String?) -> ListJobsResponse raise @http.HttpError
 pub fn SchedulerService::new(@core.GoogleClient, base_url? : String) -> Self
 pub async fn SchedulerService::pause_job(Self, String, PauseJobRequest) -> Job raise @http.HttpError
 pub async fn SchedulerService::resume_job(Self, String, ResumeJobRequest) -> Job raise @http.HttpError
 pub async fn SchedulerService::run_job(Self, String, RunJobRequest) -> Job raise @http.HttpError
 pub async fn SchedulerService::update_job(Self, String, Job, update_mask? : String?) -> Job raise @http.HttpError
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct UpdateJobRequest {
   job : Job?
   update_mask : String?
-} derive(Eq, Show, ToJson, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

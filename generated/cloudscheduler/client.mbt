@@ -11,9 +11,9 @@ pub struct SchedulerService {
 ///|
 pub fn SchedulerService::new(
   client : @core.GoogleClient,
-  base_url? : String = "https://cloudscheduler.googleapis.com",
+  base_url~ : String = "https://cloudscheduler.googleapis.com",
 ) -> SchedulerService {
-  SchedulerService::{ base_url, client }
+  SchedulerService::{ base_url, client, }
 }
 
 ///|
@@ -23,8 +23,8 @@ pub async fn SchedulerService::create_job(
   parent : String,
   request : Job,
 ) -> Job raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + parent + "/" + "jobs"
   let url = self.base_url + path
@@ -34,7 +34,7 @@ pub async fn SchedulerService::create_job(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -56,8 +56,8 @@ pub async fn SchedulerService::delete_job(
 ) -> Json raise @http.HttpError {
   let path = "/" + "v1" + "/" + name
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::DELETE, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -79,8 +79,8 @@ pub async fn SchedulerService::get_job(
 ) -> Job raise @http.HttpError {
   let path = "/" + "v1" + "/" + name
   let url = self.base_url + path
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -99,10 +99,10 @@ pub async fn SchedulerService::get_job(
 pub async fn SchedulerService::list_jobs(
   self : SchedulerService,
   parent : String,
-  page_size? : Int? = None,
-  page_token? : String? = None,
+  page_size~ : Int32? = None,
+  page_token~ : String? = None,
 ) -> ListJobsResponse raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match page_size {
     Some(v) => qp.push(("pageSize", v.to_string()))
     None => ()
@@ -118,8 +118,8 @@ pub async fn SchedulerService::list_jobs(
   } else {
     self.base_url + path + "?" + qs
   }
-  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-  let resp = self.client.request(req) catch { e => raise e }
+  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -140,10 +140,10 @@ pub async fn SchedulerService::pause_job(
   name : String,
   request : PauseJobRequest,
 ) -> Job raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
-  let path = "/" + "v1" + "/" + name + "/" + ":pause"
+  let path = "/" + "v1" + "/" + name + ":pause"
   let url = self.base_url + path
   let req = @http.HttpRequest::new(
     url,
@@ -151,7 +151,7 @@ pub async fn SchedulerService::pause_job(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -172,10 +172,10 @@ pub async fn SchedulerService::resume_job(
   name : String,
   request : ResumeJobRequest,
 ) -> Job raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
-  let path = "/" + "v1" + "/" + name + "/" + ":resume"
+  let path = "/" + "v1" + "/" + name + ":resume"
   let url = self.base_url + path
   let req = @http.HttpRequest::new(
     url,
@@ -183,7 +183,7 @@ pub async fn SchedulerService::resume_job(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -204,10 +204,10 @@ pub async fn SchedulerService::run_job(
   name : String,
   request : RunJobRequest,
 ) -> Job raise @http.HttpError {
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
-  let path = "/" + "v1" + "/" + name + "/" + ":run"
+  let path = "/" + "v1" + "/" + name + ":run"
   let url = self.base_url + path
   let req = @http.HttpRequest::new(
     url,
@@ -215,7 +215,7 @@ pub async fn SchedulerService::run_job(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -235,16 +235,16 @@ pub async fn SchedulerService::update_job(
   self : SchedulerService,
   job_name : String,
   request : Job,
-  update_mask? : String? = None,
+  update_mask~ : String? = None,
 ) -> Job raise @http.HttpError {
-  let qp : Array[(String, String)] = Array::new()
+  let qp : Array[(String, String)] = []
   match update_mask {
     Some(v) => qp.push(("updateMask", url_encode(v)))
     None => ()
   }
   let qs = build_query_string(qp)
-  let body = request.to_json().stringify()
-  let h : Map[String, String] = {}
+  let body = @json.ToJson::to_json(request).stringify()
+  let h : Map[String, String] = Map([])
   h.set("Content-Type", "application/json")
   let path = "/" + "v1" + "/" + job_name
   let url = if qs.is_empty() {
@@ -258,7 +258,7 @@ pub async fn SchedulerService::update_job(
     h,
     body=Some(body),
   )
-  let resp = self.client.request(req) catch { e => raise e }
+  let resp = self.client.request(req)
   if resp.status_code >= 400 {
     raise @http.HttpError::network_message(
       "HTTP " + resp.status_code.to_string() + ": " + resp.body,

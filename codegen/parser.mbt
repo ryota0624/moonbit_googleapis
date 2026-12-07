@@ -25,6 +25,7 @@ pub fn parse_discovery_rest_description(
 
 ///|
 /// Input formats accepted by the codegen.
+#derive(Eq, Debug)
 pub enum InputFormat {
   /// buf-built proto image (FileDescriptorSet JSON). Requires a
   /// `proto_package` argument to select which package to generate.
@@ -32,7 +33,7 @@ pub enum InputFormat {
   /// Google Discovery API JSON document (e.g. fetched from
   /// `https://www.googleapis.com/discovery/v1/apis/<api>/<version>/rest`).
   Discovery
-} derive(Eq, Debug)
+}
 
 ///|
 /// Detect the input format by peeking at the top-level JSON object:
@@ -64,7 +65,7 @@ pub fn detect_input_format(json_str : String) -> InputFormat raise ParseError {
       }
     _ =>
       raise ParseError::WrongJsonType(
-        "top-level JSON must be an object, got \{root}",
+        "top-level JSON must be an object, got \{root.stringify()}",
       )
   }
 }

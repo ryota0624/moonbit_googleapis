@@ -20,7 +20,7 @@ fn sv(s : String) -> @gfs.Value {
 }
 
 ///|
-fn iv(n : Int) -> @gfs.Value {
+fn iv(n : Int32) -> @gfs.Value {
   @gfs.Value::{
     null_value: None,
     boolean_value: None,
@@ -56,8 +56,8 @@ struct NoAuthHttpClient {
 }
 
 ///|
-pub impl @http.HttpClient for NoAuthHttpClient with request(self, req) {
-  let headers : Map[String, String] = {}
+pub impl @http.HttpClient for NoAuthHttpClient with fn request(self, req) {
+  let headers : Map[String, String] = Map([])
   for k, v in req.headers {
     if k != "Authorization" {
       headers[k] = v
@@ -69,7 +69,7 @@ pub impl @http.HttpClient for NoAuthHttpClient with request(self, req) {
     headers,
     body: req.body,
   }
-  self.inner.request(req2)
+  @http.HttpClient::request(self.inner, req2)
 }
 
 ///|
@@ -246,7 +246,7 @@ async fn scenario_run_query(
     where_: Some(@gfs.Filter::{
       composite_filter: None,
       field_filter: Some(@gfs.FieldFilter::{
-        field: Some(@gfs.FieldReference::{ field_path: Some("status") }),
+        field: Some(@gfs.FieldReference::{ field_path: Some("status"), }),
         op: Some("EQUAL"),
         value: Some(sv("active")),
       }),
@@ -388,6 +388,6 @@ test "Value encodes null_value: Some(Json::null()) as JSON null" {
     function_value: None,
     pipeline_value: None,
   }
-  let encoded = v.to_json().stringify()
+  let encoded = @json.ToJson::to_json(v).stringify()
   assert_eq(encoded, "{\"nullValue\":null}")
 }

@@ -1,14 +1,15 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum HttpMethod {
   GET
   POST
   PUT
   DELETE
   PATCH
-} derive(Debug, Eq)
+}
 
 ///|
-pub impl Show for HttpMethod with output(self, logger) {
+pub impl Show for HttpMethod with fn output(self, logger) {
   logger.write_string(
     match self {
       GET => "GET"
@@ -30,7 +31,7 @@ pub(all) struct HttpRequest {
 
 ///|
 pub(all) struct HttpResponse {
-  status_code : Int
+  status_code : Int32
   headers : Map[String, String]
   body : String
 }
@@ -66,16 +67,16 @@ pub fn HttpRequest::new(
   url : String,
   method_ : HttpMethod,
   headers : Map[String, String],
-  body? : String? = None,
+  body~ : String? = None,
 ) -> HttpRequest {
-  HttpRequest::{ url, method_, headers, body }
+  HttpRequest::{ url, method_, headers, body, }
 }
 
 ///|
 pub fn HttpResponse::new(
-  status_code : Int,
+  status_code : Int32,
   headers : Map[String, String],
   body : String,
 ) -> HttpResponse {
-  HttpResponse::{ status_code, headers, body }
+  HttpResponse::{ status_code, headers, body, }
 }

@@ -16,7 +16,6 @@ async test "generate_helpers matches generated/firestore/helpers.mbt" {
 test "generate_moon_pkg" {
   let want =
     #|import {
-    #|  "moonbitlang/core/buffer" @buffer,
     #|  "moonbitlang/core/json" @json,
     #|  "ryota0624/googleapis/core" @core,
     #|  "ryota0624/googleapis/http" @http,
@@ -104,7 +103,7 @@ test "param_type_to_moonbit" {
 
 ///|
 test "write_rest_method uses Array return for server streaming" {
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   let rest_m = RestMethod::{
     id: "firestore.projects.databases.documents.runQuery",
     path: "runQuery",
@@ -112,7 +111,7 @@ test "write_rest_method uses Array return for server streaming" {
     description: None,
     parameters: None,
     request: None,
-    response: Some(MethodMedia::{ ref_: Some("RunQueryResponse") }),
+    response: Some(MethodMedia::{ ref_: Some("RunQueryResponse"), }),
     server_streaming: Some(true),
   }
   write_rest_method(
@@ -127,10 +126,8 @@ test "write_rest_method uses Array return for server streaming" {
       #|) -> Array[RunQueryResponse] raise @http.HttpError {
       #|  let path = "/" + "runQuery"
       #|  let url = self.base_url + path
-      #|  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-      #|  let resp = self.client.request(req) catch {
-      #|    e => raise e
-      #|  }
+      #|  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+      #|  let resp = self.client.request(req)
       #|  if resp.status_code >= 400 {
       #|    raise @http.HttpError::network_message(
       #|      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -143,7 +140,7 @@ test "write_rest_method uses Array return for server streaming" {
       #|    Array(xs) => xs
       #|    _ => raise @http.HttpError::network_message("expected JSON array for server-streaming response")
       #|  }
-      #|  let items : Array[RunQueryResponse] = Array::new()
+      #|  let items : Array[RunQueryResponse] = []
       #|  for el in arr {
       #|    let item : RunQueryResponse = @json.from_json(el) catch {
       #|      e => raise @http.HttpError::network_message(e.to_string())
@@ -250,12 +247,12 @@ test "generate_types and generate_client snapshot" {
       #|  mime_type : String?
       #|  type_ : String?
       #|  ref_ : String?
-      #|} derive(Eq, Show, FromJson(rename_fields="camelCase", fields(type_(rename="type"), ref_(rename="ref"))), ToJson(rename_fields="camelCase", fields(type_(rename="type"), ref_(rename="ref"))))
+      #|} derive(Eq, Debug, FromJson(rename_fields="camelCase", fields(type_(rename="type"), ref_(rename="ref"))), ToJson(rename_fields="camelCase", fields(type_(rename="type"), ref_(rename="ref"))))
       #|
       #|///| Schema FileList
       #|pub(all) struct FileList {
       #|  files : Array[File]?
-      #|} derive(Eq, Show, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
+      #|} derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
       #|
       #|
       #|---
@@ -283,15 +280,13 @@ test "generate_types and generate_client snapshot" {
       #|  file_id : String,
       #|  request : File,
       #|) -> File raise @http.HttpError {
-      #|  let body = request.to_json().stringify()
-      #|  let h : Map[String, String] = {}
+      #|  let body = @json.ToJson::to_json(request).stringify()
+      #|  let h : Map[String, String] = Map([])
       #|  h.set("Content-Type", "application/json")
       #|  let path = "/" + "files" + "/" + file_id + "/" + "copy"
       #|  let url = self.base_url + path
       #|  let req = @http.HttpRequest::new(url, @http.HttpMethod::POST, h, body=Some(body))
-      #|  let resp = self.client.request(req) catch {
-      #|    e => raise e
-      #|  }
+      #|  let resp = self.client.request(req)
       #|  if resp.status_code >= 400 {
       #|    raise @http.HttpError::network_message(
       #|      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -313,12 +308,12 @@ test "generate_types and generate_client snapshot" {
       #|  mime_type : String,
       #|  parents? : Array[String]? = None,
       #|) -> File raise @http.HttpError {
-      #|  let meta : Map[String, Json] = Map::new()
+      #|  let meta : Map[String, Json] = Map([])
       #|  meta.set("name", Json::string(name))
       #|  meta.set("mimeType", Json::string(mime_type))
       #|  match parents {
       #|    Some(v) => {
-      #|      let ja : Array[Json] = Array::new()
+      #|      let ja : Array[Json] = []
       #|      for x in v {
       #|        ja.push(Json::string(x))
       #|      }
@@ -327,14 +322,12 @@ test "generate_types and generate_client snapshot" {
       #|    None => ()
       #|  }
       #|  let body = Json::object(meta).stringify()
-      #|  let h : Map[String, String] = {}
+      #|  let h : Map[String, String] = Map([])
       #|  h.set("Content-Type", "application/json")
       #|  let path = "/" + "files"
       #|  let url = self.base_url + path
       #|  let req = @http.HttpRequest::new(url, @http.HttpMethod::POST, h, body=Some(body))
-      #|  let resp = self.client.request(req) catch {
-      #|    e => raise e
-      #|  }
+      #|  let resp = self.client.request(req)
       #|  if resp.status_code >= 400 {
       #|    raise @http.HttpError::network_message(
       #|      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -355,7 +348,7 @@ test "generate_types and generate_client snapshot" {
       #|  file_id : String,
       #|  fields? : String? = None,
       #|) -> File raise @http.HttpError {
-      #|  let qp : Array[(String, String)] = Array::new()
+      #|  let qp : Array[(String, String)] = []
       #|  match fields {
       #|    Some(v) => qp.push(("fields", url_encode(v)))
       #|    None => ()
@@ -367,10 +360,8 @@ test "generate_types and generate_client snapshot" {
       #|  } else {
       #|    self.base_url + path + "?" + qs
       #|  }
-      #|  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-      #|  let resp = self.client.request(req) catch {
-      #|    e => raise e
-      #|  }
+      #|  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+      #|  let resp = self.client.request(req)
       #|  if resp.status_code >= 400 {
       #|    raise @http.HttpError::network_message(
       #|      "HTTP " + resp.status_code.to_string() + ": " + resp.body,
@@ -393,7 +384,7 @@ test "generate_types and generate_client snapshot" {
       #|  page_token? : String? = None,
       #|  q? : String? = None,
       #|) -> FileList raise @http.HttpError {
-      #|  let qp : Array[(String, String)] = Array::new()
+      #|  let qp : Array[(String, String)] = []
       #|  match label_ids {
       #|    Some(vs) => {
       #|      for v in vs {
@@ -421,10 +412,8 @@ test "generate_types and generate_client snapshot" {
       #|  } else {
       #|    self.base_url + path + "?" + qs
       #|  }
-      #|  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, {})
-      #|  let resp = self.client.request(req) catch {
-      #|    e => raise e
-      #|  }
+      #|  let req = @http.HttpRequest::new(url, @http.HttpMethod::GET, Map([]))
+      #|  let resp = self.client.request(req)
       #|  if resp.status_code >= 400 {
       #|    raise @http.HttpError::network_message(
       #|      "HTTP " + resp.status_code.to_string() + ": " + resp.body,

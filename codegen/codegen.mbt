@@ -1,7 +1,7 @@
 ///|
 fn schemas_or_empty(m : Map[String, JsonSchema]?) -> Map[String, JsonSchema] {
   match m {
-    None => Map::new()
+    None => Map([])
     Some(x) => x
   }
 }
@@ -11,7 +11,7 @@ fn resources_or_empty(
   m : Map[String, RestResource]?,
 ) -> Map[String, RestResource] {
   match m {
-    None => Map::new()
+    None => Map([])
     Some(x) => x
   }
 }
@@ -19,7 +19,7 @@ fn resources_or_empty(
 ///|
 fn methods_or_empty(m : Map[String, RestMethod]?) -> Map[String, RestMethod] {
   match m {
-    None => Map::new()
+    None => Map([])
     Some(x) => x
   }
 }
@@ -29,7 +29,7 @@ fn parameters_or_empty(
   m : Map[String, MethodParameter]?,
 ) -> Map[String, MethodParameter] {
   match m {
-    None => Map::new()
+    None => Map([])
     Some(x) => x
   }
 }
@@ -39,7 +39,7 @@ pub fn capitalize_first(s : String) -> String {
   if s.is_empty() {
     return ""
   }
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   let mut first = true
   for c in s.iter() {
     if first {
@@ -70,7 +70,7 @@ fn strip_trailing_slashes(url : String) -> String {
   let mut r = url
   while r.has_suffix("/") {
     match r.strip_suffix("/") {
-      Some(v) => r = v.to_string()
+      Some(v) => r = v.to_owned()
       None => break
     }
   }
@@ -79,7 +79,7 @@ fn strip_trailing_slashes(url : String) -> String {
 
 ///|
 fn escape_moonbit_string_lit(s : String) -> String {
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   for c in s.iter() {
     if c == '\\' {
       b.write_string("\\\\")
@@ -110,7 +110,7 @@ fn normalize_param_name_for_ident(raw : String) -> String {
   while i < n && chars[i] == '+' {
     i = i + 1
   }
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   while i < n {
     let c = chars[i]
     if c == '.' || c == '-' {
@@ -128,19 +128,19 @@ fn normalize_param_name_for_ident(raw : String) -> String {
 ///|
 /// Path segments: `(text, is_variable)` where `is_variable` means placeholder name.
 fn path_parse_segments(template : String) -> Array[(String, Bool)] {
-  let out : Array[(String, Bool)] = Array::new()
+  let out : Array[(String, Bool)] = []
   let chars = template.to_array()
   let n = chars.length()
   let mut i = 0
-  let mut lit = StringBuilder::new()
+  let mut lit = StringBuilder()
   while i < n {
     if chars[i] == '{' {
       if !lit.is_empty() {
         out.push((lit.to_string(), false))
-        lit = StringBuilder::new()
+        lit = StringBuilder()
       }
       i = i + 1
-      let nb = StringBuilder::new()
+      let nb = StringBuilder()
       while i < n && chars[i] != '}' {
         nb.write_char(chars[i])
         i = i + 1
@@ -162,7 +162,7 @@ fn path_parse_segments(template : String) -> Array[(String, Bool)] {
 
 ///|
 fn path_param_names_ordered(template : String) -> Array[String] {
-  let out : Array[String] = Array::new()
+  let out : Array[String] = []
   for seg in path_parse_segments(template) {
     if seg.1 {
       out.push(normalize_param_name_for_ident(seg.0))
@@ -194,7 +194,7 @@ fn append_lit_path_operands(
   for part in trimmed.split("/") {
     if !part.is_empty() {
       operands.push(
-        ("\"" + escape_moonbit_string_lit(part.to_string()) + "\"", true),
+        ("\"" + escape_moonbit_string_lit(part.to_owned()) + "\"", true),
       )
     }
   }
@@ -203,7 +203,7 @@ fn append_lit_path_operands(
 ///|
 fn path_expr_from_template(template : String) -> String {
   let segs = path_parse_segments(template)
-  let operands : Array[(String, Bool)] = Array::new()
+  let operands : Array[(String, Bool)] = []
   for seg in segs {
     if seg.1 {
       operands.push((safe_field_name(seg.0), true))
@@ -214,7 +214,7 @@ fn path_expr_from_template(template : String) -> String {
   if operands.is_empty() {
     return "\"/\""
   }
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   for k in 0..<operands.length() {
     let (op, needs_slash) = operands[k]
     if k == 0 {
@@ -258,7 +258,7 @@ fn path_bindings_ordered(
   template : String,
   params : Map[String, MethodParameter],
 ) -> Array[(String, MethodParameter)] {
-  let out : Array[(String, MethodParameter)] = Array::new()
+  let out : Array[(String, MethodParameter)] = []
   for pname in path_param_names_ordered(template) {
     out.push((pname, lookup_or_synthetic_path_param(params, pname)))
   }
@@ -267,7 +267,7 @@ fn path_bindings_ordered(
 
 ///|
 fn path_name_set(names : Array[String]) -> Map[String, Unit] {
-  let m : Map[String, Unit] = Map::new()
+  let m : Map[String, Unit] = Map([])
   for n in names {
     m.set(n, ())
   }
@@ -278,7 +278,7 @@ fn path_name_set(names : Array[String]) -> Map[String, Unit] {
 
 ///|
 /// Prefer API key `name` first (common Google body pattern), then lexicographic.
-fn compare_body_required_api_key(a : String, b : String) -> Int {
+fn compare_body_required_api_key(a : String, b : String) -> Int32 {
   let ra = if a == "name" { 0 } else { 1 }
   let rb = if b == "name" { 0 } else { 1 }
   if ra != rb {
@@ -291,7 +291,7 @@ fn compare_body_required_api_key(a : String, b : String) -> Int {
 fn sorted_body_required_pairs(
   src : Array[(String, MethodParameter)],
 ) -> Array[(String, MethodParameter)] {
-  let pairs : Array[(String, MethodParameter)] = Array::new()
+  let pairs : Array[(String, MethodParameter)] = []
   for p in src {
     pairs.push(p)
   }
@@ -312,7 +312,7 @@ fn sorted_body_required_pairs(
 fn sorted_param_pairs(
   src : Array[(String, MethodParameter)],
 ) -> Array[(String, MethodParameter)] {
-  let pairs : Array[(String, MethodParameter)] = Array::new()
+  let pairs : Array[(String, MethodParameter)] = []
   for p in src {
     pairs.push(p)
   }
@@ -331,7 +331,7 @@ fn sorted_param_pairs(
 
 ///|
 fn sorted_strings(src : Array[String]) -> Array[String] {
-  let arr : Array[String] = Array::new()
+  let arr : Array[String] = []
   for s in src {
     arr.push(s)
   }
@@ -350,14 +350,14 @@ fn sorted_strings(src : Array[String]) -> Array[String] {
 
 ///|
 fn collect_sorted_resource_keys(m : Map[String, RestResource]) -> Array[String] {
-  let keys : Array[String] = Array::new()
+  let keys : Array[String] = []
   m.each((k, _v) => keys.push(k))
   sorted_strings(keys)
 }
 
 ///|
 fn collect_sorted_method_keys(m : Map[String, RestMethod]) -> Array[String] {
-  let keys : Array[String] = Array::new()
+  let keys : Array[String] = []
   m.each((k, _v) => keys.push(k))
   sorted_strings(keys)
 }
@@ -378,8 +378,8 @@ fn classify_non_path_params(
   http_u : String,
   path_keys : Map[String, Unit],
 ) -> (Array[(String, MethodParameter)], Array[(String, MethodParameter)]) {
-  let query : Array[(String, MethodParameter)] = Array::new()
-  let body : Array[(String, MethodParameter)] = Array::new()
+  let query : Array[(String, MethodParameter)] = []
+  let body : Array[(String, MethodParameter)] = []
   let params = parameters_or_empty(rest_m.parameters)
   params.each((k, p) => {
     if path_keys.contains(k) {
@@ -615,7 +615,7 @@ fn write_body_field_match(
   let json_key = escape_moonbit_string_lit(api_key)
   if param_type_to_moonbit(p.type_) == "Array[String]" {
     b.write_string("  match \{moonbit_arg} {\n    Some(v) => {\n")
-    b.write_string("      let ja : Array[Json] = Array::new()\n")
+    b.write_string("      let ja : Array[Json] = []\n")
     b.write_string(
       "      for x in v {\n        ja.push(Json::string(x))\n      }\n",
     )
@@ -639,7 +639,7 @@ fn write_body_field_required(
 ) -> Unit {
   let json_key = escape_moonbit_string_lit(api_key)
   if param_type_to_moonbit(p.type_) == "Array[String]" {
-    b.write_string("  {\n    let ja : Array[Json] = Array::new()\n")
+    b.write_string("  {\n    let ja : Array[Json] = []\n")
     b.write_string(
       "    for x in \{moonbit_arg} {\n      ja.push(Json::string(x))\n    }\n",
     )
@@ -683,8 +683,8 @@ fn write_rest_method(
   let (query_pairs, body_pairs_mixed) = classify_non_path_params(
     rest_m, http_u, path_keys,
   )
-  let body_req : Array[(String, MethodParameter)] = Array::new()
-  let body_opt : Array[(String, MethodParameter)] = Array::new()
+  let body_req : Array[(String, MethodParameter)] = []
+  let body_opt : Array[(String, MethodParameter)] = []
   for bp in body_pairs_mixed {
     if param_is_required(bp.1) {
       body_req.push(bp)
@@ -709,7 +709,7 @@ fn write_rest_method(
     b.write_string("  \{arg} : \{ty},\n")
   }
   match rest_m.request {
-    Some({ ref_: Some(r) }) => {
+    Some({ ref_: Some(r), }) => {
       let request_type = ref_to_type_name(r)
       b.write_string("  request : \{request_type},\n")
     }
@@ -735,7 +735,7 @@ fn write_rest_method(
   let use_query = query_pairs.length() > 0
   let use_body = is_mutating_http(http_u) || rest_m.request is Some(_)
   if use_query {
-    b.write_string("  let qp : Array[(String, String)] = Array::new()\n")
+    b.write_string("  let qp : Array[(String, String)] = []\n")
     for qp in query_pairs {
       let arg = safe_field_name(qp.0)
       write_query_param_push(b, qp.0, qp.1, arg)
@@ -744,10 +744,12 @@ fn write_rest_method(
   }
   if use_body {
     match rest_m.request {
-      Some({ ref_: Some(_) }) =>
-        b.write_string("  let body = request.to_json().stringify()\n")
+      Some({ ref_: Some(_), }) =>
+        b.write_string(
+          "  let body = @json.ToJson::to_json(request).stringify()\n",
+        )
       _ => {
-        b.write_string("  let meta : Map[String, Json] = Map::new()\n")
+        b.write_string("  let meta : Map[String, Json] = Map([])\n")
         for bp in body_req {
           let arg = safe_field_name(bp.0)
           write_body_field_required(b, bp.0, bp.1, arg)
@@ -759,7 +761,7 @@ fn write_rest_method(
         b.write_string("  let body = Json::object(meta).stringify()\n")
       }
     }
-    b.write_string("  let h : Map[String, String] = {}\n")
+    b.write_string("  let h : Map[String, String] = Map([])\n")
     b.write_string("  h.set(\"Content-Type\", \"application/json\")\n")
   }
   b.write_string("  let path = \{path_expr}\n")
@@ -782,16 +784,16 @@ fn write_rest_method(
       "  let req = @http.HttpRequest::new(url, \{meth}, h, body=Some(body))\n",
     )
   } else {
-    b.write_string("  let req = @http.HttpRequest::new(url, \{meth}, {})\n")
+    b.write_string(
+      "  let req = @http.HttpRequest::new(url, \{meth}, Map([]))\n",
+    )
   }
-  b.write_string(
-    "  let resp = self.client.request(req) catch {\n    e => raise e\n  }\n",
-  )
+  b.write_string("  let resp = self.client.request(req)\n")
   b.write_string(
     "  if resp.status_code >= 400 {\n    raise @http.HttpError::network_message(\n      \"HTTP \" + resp.status_code.to_string() + \": \" + resp.body,\n    )\n  }\n",
   )
   let base_type = match rest_m.response {
-    Some({ ref_: Some(r) }) => ref_to_type_name(r)
+    Some({ ref_: Some(r), }) => ref_to_type_name(r)
     _ => "Json"
   }
   if rest_m.server_streaming.unwrap_or(false) {
@@ -807,7 +809,7 @@ fn write_rest_method(
       "    _ => raise @http.HttpError::network_message(\"expected JSON array for server-streaming response\")\n",
     )
     b.write_string("  }\n")
-    b.write_string("  let items : Array[\{base_type}] = Array::new()\n")
+    b.write_string("  let items : Array[\{base_type}] = []\n")
     b.write_string("  for el in arr {\n")
     b.write_string(
       "    let item : \{base_type} = @json.from_json(el) catch {\n",
@@ -867,7 +869,7 @@ pub fn to_snake_case(s : String) -> String {
   if s.is_empty() {
     return s
   }
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   let mut first = true
   for c in s.iter() {
     if first {
@@ -913,14 +915,14 @@ fn schema_to_field_type(schema : JsonSchema) -> String {
 ///|
 fn ref_to_type_name(r : String) -> String {
   let base = match r.before("#") {
-    Some(v) => v.to_string()
+    Some(v) => v.to_owned()
     None => r
   }
   let parts = base.split("/").to_array()
   let name = if parts.length() == 0 {
     base
   } else {
-    parts[parts.length() - 1].to_string()
+    parts[parts.length() - 1].to_owned()
   }
   moonbit_schema_type_name(name)
 }
@@ -946,7 +948,7 @@ fn sanitize_type_identifier(raw : String) -> String {
   if raw.is_empty() {
     return "Unknown"
   }
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   let it = raw.iter()
   match it.next() {
     Some(head) =>
@@ -1048,11 +1050,11 @@ fn write_schema_struct(
   b.write_string("}")
   if renamed.is_empty() {
     b.write_string(
-      " derive(Eq, Show, FromJson(rename_fields=\"camelCase\"), ToJson(rename_fields=\"camelCase\"))\n\n",
+      " derive(Eq, Debug, FromJson(rename_fields=\"camelCase\"), ToJson(rename_fields=\"camelCase\"))\n\n",
     )
   } else {
     let fields_part = {
-      let fb = StringBuilder::new()
+      let fb = StringBuilder()
       fb.write_string(", fields(")
       for i in 0..<renamed.length() {
         if i > 0 {
@@ -1067,14 +1069,14 @@ fn write_schema_struct(
       fb.to_string()
     }
     b.write_string(
-      " derive(Eq, Show, FromJson(rename_fields=\"camelCase\"\{fields_part}), ToJson(rename_fields=\"camelCase\"\{fields_part}))\n\n",
+      " derive(Eq, Debug, FromJson(rename_fields=\"camelCase\"\{fields_part}), ToJson(rename_fields=\"camelCase\"\{fields_part}))\n\n",
     )
   }
 }
 
 ///|
 pub fn generate_types(desc : RestDescription) -> String {
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   schemas_or_empty(desc.schemas).each((name, sch) => {
     write_schema_struct(b, name, sch)
   })
@@ -1092,7 +1094,7 @@ pub fn generate_client(desc : RestDescription) -> String {
   let base_lit = escape_moonbit_string_lit(
     strip_trailing_slashes(desc.base_url),
   )
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   b.write_string("///| API client for \{desc.name} \{desc.version}\n")
   b.write_string("///| Base URL: \{desc.base_url}\n\n")
   b.write_string("///|\n")
@@ -1139,14 +1141,14 @@ pub fn generate_helpers() -> String {
     #|
     #|///|
     #|fn url_encode(s : String) -> String {
-    #|  let out = StringBuilder::new()
+    #|  let out = StringBuilder()
     #|  for c in s.iter() {
     #|    if is_unreserved(c) {
     #|      out.write_char(c)
     #|    } else if c.is_ascii() {
     #|      append_pct_byte(out, c.to_int().to_byte())
     #|    } else {
-    #|      let buf = @buffer.new()
+    #|      let buf = Buffer()
     #|      buf.write_char_utf8(c)
     #|      for byte in buf.to_bytes().iter() {
     #|        append_pct_byte(out, byte)
@@ -1161,7 +1163,7 @@ pub fn generate_helpers() -> String {
     #|  if params.is_empty() {
     #|    return ""
     #|  }
-    #|  let b = StringBuilder::new()
+    #|  let b = StringBuilder()
     #|  for i in 0..<params.length() {
     #|    let (k, v) = params[i]
     #|    if i > 0 {
@@ -1184,9 +1186,8 @@ pub fn generate_helpers() -> String {
 ///|
 pub fn generate_moon_pkg(module_name : String, api_name : String) -> String {
   let _ : String = api_name
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   b.write_string("import {\n")
-  b.write_string("  \"moonbitlang/core/buffer\" @buffer,\n")
   b.write_string("  \"moonbitlang/core/json\" @json,\n")
   b.write_string("  \"\{module_name}/core\" @core,\n")
   b.write_string("  \"\{module_name}/http\" @http,\n")

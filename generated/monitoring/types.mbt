@@ -1,63 +1,48 @@
 ///|
 /// Schema TypedValue
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TypedValue {
   bool_value : Bool?
   int64_value : String?
   double_value : Double?
   string_value : String?
   distribution_value : Json?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TimeInterval
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TimeInterval {
   end_time : String?
   start_time : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Aggregation
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Aggregation {
   alignment_period : String?
   per_series_aligner : String?
   cross_series_reducer : String?
   group_by_fields : Array[String]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema MutationRecord
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct MutationRecord {
   mutate_time : String?
   mutated_by : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AlertPolicy
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AlertPolicy {
   name : String?
   display_name : String?
   documentation : Documentation?
-  user_labels : Array[UserLabelsEntry]?
+  user_labels : Map[String, String]?
   conditions : Array[Condition]?
   combiner : String?
   enabled : Bool?
@@ -67,41 +52,29 @@ pub(all) struct AlertPolicy {
   mutation_record : MutationRecord?
   alert_strategy : AlertStrategy?
   severity : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Documentation
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Documentation {
   content : String?
   mime_type : String?
   subject : String?
   links : Array[Link]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Link
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Link {
   display_name : String?
   url : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Condition
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Condition {
   name : String?
   display_name : String?
@@ -111,27 +84,19 @@ pub(all) struct Condition {
   condition_monitoring_query_language : MonitoringQueryLanguageCondition?
   condition_prometheus_query_language : PrometheusQueryLanguageCondition?
   condition_sql : SqlCondition?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Trigger
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Trigger {
-  count : Int?
+  count : Int32?
   percent : Double?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema MetricThreshold
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct MetricThreshold {
   filter : String?
   aggregations : Array[Aggregation]?
@@ -143,107 +108,59 @@ pub(all) struct MetricThreshold {
   duration : String?
   trigger : Trigger?
   evaluation_missing_data : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ForecastOptions
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ForecastOptions {
   forecast_horizon : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema MetricAbsence
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct MetricAbsence {
   filter : String?
   aggregations : Array[Aggregation]?
   duration : String?
   trigger : Trigger?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema LogMatch
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct LogMatch {
   filter : String?
-  label_extractors : Array[LabelExtractorsEntry]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
-
-///|
-/// Schema LabelExtractorsEntry
-pub(all) struct LabelExtractorsEntry {
-  key : String?
-  value : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  label_extractors : Map[String, String]?
+}
 
 ///|
 /// Schema MonitoringQueryLanguageCondition
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct MonitoringQueryLanguageCondition {
   query : String?
   duration : String?
   trigger : Trigger?
   evaluation_missing_data : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema PrometheusQueryLanguageCondition
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct PrometheusQueryLanguageCondition {
   query : String?
   duration : String?
   evaluation_interval : String?
-  labels : Array[LabelsEntry]?
+  labels : Map[String, String]?
   rule_group : String?
   alert_rule : String?
   disable_metric_validation : Bool?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
-
-///|
-/// Schema LabelsEntry
-pub(all) struct LabelsEntry {
-  key : String?
-  value : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema SqlCondition
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct SqlCondition {
   query : String?
   minutes : Minutes?
@@ -251,350 +168,222 @@ pub(all) struct SqlCondition {
   daily : Daily?
   row_count_test : RowCountTest?
   boolean_test : BooleanTest?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Minutes
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Minutes {
-  periodicity : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  periodicity : Int32?
+}
 
 ///|
 /// Schema Hourly
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Hourly {
-  periodicity : Int?
-  minute_offset : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  periodicity : Int32?
+  minute_offset : Int32?
+}
 
 ///|
 /// Schema Daily
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Daily {
-  periodicity : Int?
+  periodicity : Int32?
   execution_time : Json?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema RowCountTest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct RowCountTest {
   comparison : String?
   threshold : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema BooleanTest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct BooleanTest {
   column : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema AlertStrategy
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AlertStrategy {
   notification_rate_limit : NotificationRateLimit?
   notification_prompts : Array[String]?
   auto_close : String?
   notification_channel_strategy : Array[NotificationChannelStrategy]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema NotificationRateLimit
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct NotificationRateLimit {
   period : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema NotificationChannelStrategy
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct NotificationChannelStrategy {
   notification_channel_names : Array[String]?
   renotify_interval : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
-
-///|
-/// Schema UserLabelsEntry
-pub(all) struct UserLabelsEntry {
-  key : String?
-  value : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateAlertPolicyRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateAlertPolicyRequest {
   name : String?
   alert_policy : AlertPolicy?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetAlertPolicyRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetAlertPolicyRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListAlertPoliciesRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListAlertPoliciesRequest {
   name : String?
   filter : String?
   order_by : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListAlertPoliciesResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListAlertPoliciesResponse {
   alert_policies : Array[AlertPolicy]?
   next_page_token : String?
-  total_size : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  total_size : Int32?
+}
 
 ///|
 /// Schema UpdateAlertPolicyRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct UpdateAlertPolicyRequest {
   update_mask : String?
   alert_policy : AlertPolicy?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema DeleteAlertPolicyRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct DeleteAlertPolicyRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema DroppedLabels
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct DroppedLabels {
-  label : Array[LabelEntry]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
-
-///|
-/// Schema LabelEntry
-pub(all) struct LabelEntry {
-  key : String?
-  value : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  label : Map[String, String]?
+}
 
 ///|
 /// Schema Group
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Group {
   name : String?
   display_name : String?
   parent_name : String?
   filter : String?
   is_cluster : Bool?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListGroupsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListGroupsRequest {
   name : String?
   children_of_group : String?
   ancestors_of_group : String?
   descendants_of_group : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListGroupsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListGroupsResponse {
   group : Array[Group]?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetGroupRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetGroupRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateGroupRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateGroupRequest {
   name : String?
   group : Group?
   validate_only : Bool?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema UpdateGroupRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct UpdateGroupRequest {
   group : Group?
   validate_only : Bool?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema DeleteGroupRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct DeleteGroupRequest {
   name : String?
   recursive : Bool?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListGroupMembersRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListGroupMembersRequest {
   name : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
   filter : String?
   interval : TimeInterval?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListGroupMembersResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListGroupMembersResponse {
   members : Array[Json]?
   next_page_token : String?
-  total_size : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  total_size : Int32?
+}
 
 ///|
 /// Schema Point
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Point {
   interval : TimeInterval?
   value : TypedValue?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TimeSeries
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TimeSeries {
   metric : Json?
   resource : Json?
@@ -604,215 +393,147 @@ pub(all) struct TimeSeries {
   points : Array[Point]?
   unit : String?
   description : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TimeSeriesDescriptor
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TimeSeriesDescriptor {
   label_descriptors : Array[Json]?
   point_descriptors : Array[ValueDescriptor]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ValueDescriptor
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ValueDescriptor {
   key : String?
   value_type : String?
   metric_kind : String?
   unit : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TimeSeriesData
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TimeSeriesData {
   label_values : Array[LabelValue]?
   point_data : Array[PointData]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema PointData
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct PointData {
   values : Array[TypedValue]?
   time_interval : TimeInterval?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema LabelValue
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct LabelValue {
   bool_value : Bool?
   int64_value : String?
   string_value : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema QueryError
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct QueryError {
   locator : TextLocator?
   message : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TextLocator
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TextLocator {
   source : String?
   start_position : Position?
   end_position : Position?
   nested_locator : TextLocator?
   nesting_reason : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Position
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Position {
-  line : Int?
-  column : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  line : Int32?
+  column : Int32?
+}
 
 ///|
 /// Schema ListMonitoredResourceDescriptorsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListMonitoredResourceDescriptorsRequest {
   name : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListMonitoredResourceDescriptorsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListMonitoredResourceDescriptorsResponse {
   resource_descriptors : Array[Json]?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetMonitoredResourceDescriptorRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetMonitoredResourceDescriptorRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListMetricDescriptorsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListMetricDescriptorsRequest {
   name : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
   active_only : Bool?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListMetricDescriptorsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListMetricDescriptorsResponse {
   metric_descriptors : Array[Json]?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetMetricDescriptorRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetMetricDescriptorRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateMetricDescriptorRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateMetricDescriptorRequest {
   name : String?
   metric_descriptor : Json?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema DeleteMetricDescriptorRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct DeleteMetricDescriptorRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListTimeSeriesRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListTimeSeriesRequest {
   name : String?
   filter : String?
@@ -821,120 +542,84 @@ pub(all) struct ListTimeSeriesRequest {
   secondary_aggregation : Aggregation?
   order_by : String?
   view : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListTimeSeriesResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListTimeSeriesResponse {
   time_series : Array[TimeSeries]?
   next_page_token : String?
   execution_errors : Array[Json]?
   unit : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateTimeSeriesRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateTimeSeriesRequest {
   name : String?
   time_series : Array[TimeSeries]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateTimeSeriesError
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateTimeSeriesError {
   time_series : TimeSeries?
   status : Json?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateTimeSeriesSummary
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateTimeSeriesSummary {
-  total_point_count : Int?
-  success_point_count : Int?
+  total_point_count : Int32?
+  success_point_count : Int32?
   errors : Array[Error_]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Error
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Error_ {
   status : Json?
-  point_count : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  point_count : Int32?
+}
 
 ///|
 /// Schema QueryTimeSeriesRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct QueryTimeSeriesRequest {
   name : String?
   query : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema QueryTimeSeriesResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct QueryTimeSeriesResponse {
   time_series_descriptor : TimeSeriesDescriptor?
   time_series_data : Array[TimeSeriesData]?
   next_page_token : String?
   partial_errors : Array[Json]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema QueryErrorList
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct QueryErrorList {
   errors : Array[QueryError]?
   error_summary : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema NotificationChannelDescriptor
+#derive(Eq, Debug, FromJson(rename_fields="camelCase", fields(type_(rename="type"))), ToJson(rename_fields="camelCase", fields(type_(rename="type"))))
 pub(all) struct NotificationChannelDescriptor {
   name : String?
   type_ : String?
@@ -943,193 +628,133 @@ pub(all) struct NotificationChannelDescriptor {
   labels : Array[Json]?
   supported_tiers : Array[String]?
   launch_stage : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase", fields(type_(rename="type"))),
-  ToJson(rename_fields="camelCase", fields(type_(rename="type"))),
-)
+}
 
 ///|
 /// Schema NotificationChannel
+#derive(Eq, Debug, FromJson(rename_fields="camelCase", fields(type_(rename="type"))), ToJson(rename_fields="camelCase", fields(type_(rename="type"))))
 pub(all) struct NotificationChannel {
   type_ : String?
   name : String?
   display_name : String?
   description : String?
-  labels : Array[LabelsEntry]?
-  user_labels : Array[UserLabelsEntry]?
+  labels : Map[String, String]?
+  user_labels : Map[String, String]?
   verification_status : String?
   enabled : Bool?
   creation_record : MutationRecord?
   mutation_records : Array[MutationRecord]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase", fields(type_(rename="type"))),
-  ToJson(rename_fields="camelCase", fields(type_(rename="type"))),
-)
+}
 
 ///|
 /// Schema ListNotificationChannelDescriptorsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListNotificationChannelDescriptorsRequest {
   name : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListNotificationChannelDescriptorsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListNotificationChannelDescriptorsResponse {
   channel_descriptors : Array[NotificationChannelDescriptor]?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetNotificationChannelDescriptorRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetNotificationChannelDescriptorRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateNotificationChannelRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateNotificationChannelRequest {
   name : String?
   notification_channel : NotificationChannel?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListNotificationChannelsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListNotificationChannelsRequest {
   name : String?
   filter : String?
   order_by : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListNotificationChannelsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListNotificationChannelsResponse {
   notification_channels : Array[NotificationChannel]?
   next_page_token : String?
-  total_size : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  total_size : Int32?
+}
 
 ///|
 /// Schema GetNotificationChannelRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetNotificationChannelRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema UpdateNotificationChannelRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct UpdateNotificationChannelRequest {
   update_mask : String?
   notification_channel : NotificationChannel?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema DeleteNotificationChannelRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct DeleteNotificationChannelRequest {
   name : String?
   force : Bool?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema SendNotificationChannelVerificationCodeRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct SendNotificationChannelVerificationCodeRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetNotificationChannelVerificationCodeRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetNotificationChannelVerificationCodeRequest {
   name : String?
   expire_time : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetNotificationChannelVerificationCodeResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetNotificationChannelVerificationCodeResponse {
   code : String?
   expire_time : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema VerifyNotificationChannelRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct VerifyNotificationChannelRequest {
   name : String?
   code : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Service
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Service {
   name : String?
   display_name : String?
@@ -1145,113 +770,77 @@ pub(all) struct Service {
   gke_service : GkeService?
   basic_service : BasicService?
   telemetry : Telemetry?
-  user_labels : Array[UserLabelsEntry]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  user_labels : Map[String, String]?
+}
 
 ///|
 /// Schema Custom
-pub(all) struct Custom {} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
+pub(all) struct Custom {}
 
 ///|
 /// Schema AppEngine
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct AppEngine {
   module_id : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CloudEndpoints
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CloudEndpoints {
   service : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ClusterIstio
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ClusterIstio {
   location : String?
   cluster_name : String?
   service_namespace : String?
   service_name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema MeshIstio
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct MeshIstio {
   mesh_uid : String?
   service_namespace : String?
   service_name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema IstioCanonicalService
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct IstioCanonicalService {
   mesh_uid : String?
   canonical_service_namespace : String?
   canonical_service : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CloudRun
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CloudRun {
   service_name : String?
   location : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GkeNamespace
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GkeNamespace {
   project_id : String?
   location : String?
   cluster_name : String?
   namespace_name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GkeWorkload
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GkeWorkload {
   project_id : String?
   location : String?
@@ -1259,65 +848,37 @@ pub(all) struct GkeWorkload {
   namespace_name : String?
   top_level_controller_type : String?
   top_level_controller_name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GkeService
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GkeService {
   project_id : String?
   location : String?
   cluster_name : String?
   namespace_name : String?
   service_name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema BasicService
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct BasicService {
   service_type : String?
-  service_labels : Array[ServiceLabelsEntry]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
-
-///|
-/// Schema ServiceLabelsEntry
-pub(all) struct ServiceLabelsEntry {
-  key : String?
-  value : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  service_labels : Map[String, String]?
+}
 
 ///|
 /// Schema Telemetry
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Telemetry {
   resource_name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ServiceLevelObjective
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ServiceLevelObjective {
   name : String?
   display_name : String?
@@ -1325,399 +886,271 @@ pub(all) struct ServiceLevelObjective {
   goal : Double?
   rolling_period : String?
   calendar_period : String?
-  user_labels : Array[UserLabelsEntry]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  user_labels : Map[String, String]?
+}
 
 ///|
 /// Schema ServiceLevelIndicator
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ServiceLevelIndicator {
   basic_sli : BasicSli?
   request_based : RequestBasedSli?
   windows_based : WindowsBasedSli?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema BasicSli
+#derive(Eq, Debug, FromJson(rename_fields="camelCase", fields(method_(rename="method"))), ToJson(rename_fields="camelCase", fields(method_(rename="method"))))
 pub(all) struct BasicSli {
   method_ : Array[String]?
   location : Array[String]?
   version : Array[String]?
   availability : AvailabilityCriteria?
   latency : LatencyCriteria?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase", fields(method_(rename="method"))),
-  ToJson(rename_fields="camelCase", fields(method_(rename="method"))),
-)
+}
 
 ///|
 /// Schema AvailabilityCriteria
-pub(all) struct AvailabilityCriteria {} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
+pub(all) struct AvailabilityCriteria {}
 
 ///|
 /// Schema LatencyCriteria
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct LatencyCriteria {
   threshold : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Range
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Range {
   min : Double?
   max : Double?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema RequestBasedSli
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct RequestBasedSli {
   good_total_ratio : TimeSeriesRatio?
   distribution_cut : DistributionCut?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TimeSeriesRatio
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TimeSeriesRatio {
   good_service_filter : String?
   bad_service_filter : String?
   total_service_filter : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema DistributionCut
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct DistributionCut {
   distribution_filter : String?
   range : Range?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema WindowsBasedSli
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct WindowsBasedSli {
   good_bad_metric_filter : String?
   good_total_ratio_threshold : PerformanceThreshold?
   metric_mean_in_range : MetricRange?
   metric_sum_in_range : MetricRange?
   window_period : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema PerformanceThreshold
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct PerformanceThreshold {
   performance : RequestBasedSli?
   basic_sli_performance : BasicSli?
   threshold : Double?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema MetricRange
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct MetricRange {
   time_series : String?
   range : Range?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateServiceRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateServiceRequest {
   parent : String?
   service_id : String?
   service : Service?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetServiceRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetServiceRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListServicesRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListServicesRequest {
   parent : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListServicesResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListServicesResponse {
   services : Array[Service]?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema UpdateServiceRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct UpdateServiceRequest {
   service : Service?
   update_mask : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema DeleteServiceRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct DeleteServiceRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateServiceLevelObjectiveRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateServiceLevelObjectiveRequest {
   parent : String?
   service_level_objective_id : String?
   service_level_objective : ServiceLevelObjective?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetServiceLevelObjectiveRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetServiceLevelObjectiveRequest {
   name : String?
   view : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListServiceLevelObjectivesRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListServiceLevelObjectivesRequest {
   parent : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
   view : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListServiceLevelObjectivesResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListServiceLevelObjectivesResponse {
   service_level_objectives : Array[ServiceLevelObjective]?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema UpdateServiceLevelObjectiveRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct UpdateServiceLevelObjectiveRequest {
   service_level_objective : ServiceLevelObjective?
   update_mask : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema DeleteServiceLevelObjectiveRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct DeleteServiceLevelObjectiveRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Snooze
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Snooze {
   name : String?
   criteria : Criteria?
   interval : TimeInterval?
   display_name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema Criteria
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct Criteria {
   policies : Array[String]?
   filter : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateSnoozeRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateSnoozeRequest {
   parent : String?
   snooze : Snooze?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListSnoozesRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListSnoozesRequest {
   parent : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListSnoozesResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListSnoozesResponse {
   snoozes : Array[Snooze]?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema GetSnoozeRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetSnoozeRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema UpdateSnoozeRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct UpdateSnoozeRequest {
   snooze : Snooze?
   update_mask : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema SpanContext
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct SpanContext {
   span_name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema InternalChecker
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct InternalChecker {
   name : String?
   display_name : String?
@@ -1725,38 +1158,26 @@ pub(all) struct InternalChecker {
   gcp_zone : String?
   peer_project_id : String?
   state : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema SyntheticMonitorTarget
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct SyntheticMonitorTarget {
   cloud_function_v2 : CloudFunctionV2Target?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CloudFunctionV2Target
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CloudFunctionV2Target {
   name : String?
   cloud_run_revision : Json?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema UptimeCheckConfig
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct UptimeCheckConfig {
   name : String?
   display_name : String?
@@ -1772,47 +1193,35 @@ pub(all) struct UptimeCheckConfig {
   selected_regions : Array[String]?
   is_internal : Bool?
   internal_checkers : Array[InternalChecker]?
-  user_labels : Array[UserLabelsEntry]?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  user_labels : Map[String, String]?
+}
 
 ///|
 /// Schema ResourceGroup
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ResourceGroup {
   group_id : String?
   resource_type : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema PingConfig
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct PingConfig {
-  pings_count : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  pings_count : Int32?
+}
 
 ///|
 /// Schema HttpCheck
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct HttpCheck {
   request_method : String?
   use_ssl : Bool?
   path : String?
-  port : Int?
+  port : Int32?
   auth_info : BasicAuthentication?
   mask_headers : Bool?
-  headers : Array[HeadersEntry]?
+  headers : Map[String, String]?
   content_type : String?
   custom_content_type : String?
   validate_ssl : Bool?
@@ -1820,203 +1229,126 @@ pub(all) struct HttpCheck {
   accepted_response_status_codes : Array[ResponseStatusCode]?
   ping_config : PingConfig?
   service_agent_authentication : ServiceAgentAuthentication?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema BasicAuthentication
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct BasicAuthentication {
   username : String?
   password : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ResponseStatusCode
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ResponseStatusCode {
-  status_value : Int?
+  status_value : Int32?
   status_class : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ServiceAgentAuthentication
+#derive(Eq, Debug, FromJson(rename_fields="camelCase", fields(type_(rename="type"))), ToJson(rename_fields="camelCase", fields(type_(rename="type"))))
 pub(all) struct ServiceAgentAuthentication {
   type_ : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase", fields(type_(rename="type"))),
-  ToJson(rename_fields="camelCase", fields(type_(rename="type"))),
-)
-
-///|
-/// Schema HeadersEntry
-pub(all) struct HeadersEntry {
-  key : String?
-  value : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema TcpCheck
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct TcpCheck {
-  port : Int?
+  port : Int32?
   ping_config : PingConfig?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ContentMatcher
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ContentMatcher {
   content : String?
   matcher : String?
   json_path_matcher : JsonPathMatcher?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema JsonPathMatcher
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct JsonPathMatcher {
   json_path : String?
   json_matcher : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema UptimeCheckIp
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct UptimeCheckIp {
   region : String?
   location : String?
   ip_address : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListUptimeCheckConfigsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListUptimeCheckConfigsRequest {
   parent : String?
   filter : String?
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListUptimeCheckConfigsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListUptimeCheckConfigsResponse {
   uptime_check_configs : Array[UptimeCheckConfig]?
   next_page_token : String?
-  total_size : Int?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+  total_size : Int32?
+}
 
 ///|
 /// Schema GetUptimeCheckConfigRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct GetUptimeCheckConfigRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema CreateUptimeCheckConfigRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct CreateUptimeCheckConfigRequest {
   parent : String?
   uptime_check_config : UptimeCheckConfig?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema UpdateUptimeCheckConfigRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct UpdateUptimeCheckConfigRequest {
   update_mask : String?
   uptime_check_config : UptimeCheckConfig?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema DeleteUptimeCheckConfigRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct DeleteUptimeCheckConfigRequest {
   name : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListUptimeCheckIpsRequest
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListUptimeCheckIpsRequest {
-  page_size : Int?
+  page_size : Int32?
   page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}
 
 ///|
 /// Schema ListUptimeCheckIpsResponse
+#derive(Eq, Debug, FromJson(rename_fields="camelCase"), ToJson(rename_fields="camelCase"))
 pub(all) struct ListUptimeCheckIpsResponse {
   uptime_check_ips : Array[UptimeCheckIp]?
   next_page_token : String?
-} derive (
-  Eq,
-  Show,
-  FromJson(rename_fields="camelCase"),
-  ToJson(rename_fields="camelCase"),
-)
+}

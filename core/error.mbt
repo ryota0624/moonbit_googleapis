@@ -1,9 +1,10 @@
 ///|
+#derive(FromJson(rename_fields="camelCase"))
 pub(all) struct GoogleApiErrorDetail {
-  code : Int
+  code : Int32
   message : String
   status : String?
-} derive(FromJson(rename_fields="camelCase"))
+}
 
 ///|
 pub suberror GoogleApiError {
